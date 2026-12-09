@@ -1,5 +1,7 @@
 # Templates: wiederverwenden und versionieren
 
+![Templates: einmal schreiben, mit Tag festlegen](bilder/templates-und-versionen.svg)
+
 ## Ziel
 
   * Wiederkehrende Job-Teile in ein **Job-Template** auslagern (`extends`)
