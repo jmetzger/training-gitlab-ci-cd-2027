@@ -14,14 +14,18 @@
 |-------|---------|-----------|
 | Was ist es? | Eigener Automatisierungsserver | Teil der GitLab-Plattform |
 | Wo liegt der Code? | Woanders (GitHub, GitLab, Bitbucket ...), Jenkins holt ihn | Im selben System wie die Pipeline |
-| Pipeline-Datei | `Jenkinsfile` (Groovy) | `.gitlab-ci.yml` (YAML) |
+| Pipeline-Datei | `Jenkinsfile`, deklarativ (`pipeline { }`) oder scripted (`node { }`), beides auf Groovy-Basis | `.gitlab-ci.yml` (YAML) |
+| Wege, eine Pipeline zu bauen | Viele (Freestyle-Job als aeltere Form, Declarative, Scripted, Plugins), gewachsen ueber Jahre | Wenige, vorgegebene ("opinionated") |
+| Start der Pipeline | Der Git-Server ruft per Webhook Jenkins auf, Jenkins holt dann den Code | Pipeline entsteht im selben System, in dem der Push ankommt |
 | Ausfuehrung | Controller und Agents (Nodes) | GitLab und Runner |
 | Erweiterung | Plugins | Eingebaute Funktionen, `include`, Templates |
 | Zugangsdaten | Credentials im Jenkins | CI/CD-Variablen (Masked), im Projekt oder in der Gruppe |
 | Betrieb | Du betreibst und aktualisierst Jenkins und die Plugins | Auf gitlab.com betreibt GitLab die Plattform, Runner stellt GitLab oder du |
 | Ergebnis am Merge Request | Ueber Plugin oder Webhook | Direkt im Merge Request |
 
-Die Struktur ist gleich: Stages, Jobs, Schritte. Neu ist vor allem YAML statt Groovy.
+Die Struktur ist gleich: Stages, Jobs, Schritte. Neu ist vor allem YAML statt Groovy-Syntax.
+
+Zu den zwei Formen im Jenkinsfile: Laut Jenkins-Doku ist die **deklarative** Form die neuere und bietet mehr Syntaxhilfen. Die **scripted** Form ist flexibler, weil sie freies Groovy erlaubt. Das Beispiel unten ist deklarativ. Welche Form im eigenen Haus ueblich ist, haengt vom Team ab. Das fragen wir die Teilnehmer.
 
 ## Hintergrund: Jenkinsfile und .gitlab-ci.yml
 
@@ -29,7 +33,7 @@ Die Struktur ist gleich: Stages, Jobs, Schritte. Neu ist vor allem YAML statt Gr
 
 ## Schritt 1: Das Jenkinsfile lesen
 
-Das Jenkinsfile (Datei [01-jenkinsfile-uebersetzen/Jenkinsfile](01-jenkinsfile-uebersetzen/Jenkinsfile)) baut, testet und deployt:
+Das Jenkinsfile (deklarative Form, Datei [01-jenkinsfile-uebersetzen/Jenkinsfile](01-jenkinsfile-uebersetzen/Jenkinsfile)) baut, testet und deployt:
 
 ```
 pipeline {
@@ -129,7 +133,7 @@ Zwei Unterschiede zu Jenkins, die oft ueberraschen:
 
 ## Migration in Schritten
 
-  1. **Bestandsaufnahme:** Welche Jobs gibt es, welche Plugins, welche Credentials, welche Agents?
+  1. **Bestandsaufnahme:** Welche Jobs gibt es (auch aeltere Freestyle-Jobs), welche Plugins, welche Credentials, welche Agents?
   2. **Plugins ersetzen:** Fuer vieles gibt es in GitLab eine eingebaute Funktion (Artefakte, Environments, Merge-Request-Ergebnis). Der Rest wird ein Schritt im `script:`.
   3. **Credentials umziehen:** Als CI/CD-Variablen im Projekt oder in der Gruppe anlegen, Masked und bei Bedarf Protected.
   4. **Gemeinsame Teile auslagern:** Aus einer Jenkins Shared Library werden Templates mit `include` (Block 6).
