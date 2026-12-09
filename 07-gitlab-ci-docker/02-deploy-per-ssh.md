@@ -1,5 +1,7 @@
 # Uebung: Neue Version per SSH und Docker Compose ausrollen
 
+![Neue Version per SSH und Compose ausrollen](bilder/deploy-per-ssh.svg)
+
 ## Ziel
 
 Du aenderst `index.html`, pushst, die Pipeline baut ein neues Image und rollt es auf einer VM aus.

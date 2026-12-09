@@ -1,5 +1,7 @@
 # Docker in der Pipeline
 
+![Docker in der Pipeline](bilder/docker-in-der-pipeline.svg)
+
 ## Ziel
 
   * Jobs in einem Docker-Container laufen lassen (`image:`)
