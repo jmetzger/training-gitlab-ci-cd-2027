@@ -1,0 +1,23 @@
+stages:
+  - build
+
+.basis:
+  image: alpine:3.20
+  before_script:
+    - echo "Vorbereitung aus dem Template"
+  variables:
+    UMGEBUNG: "dev"
+
+job-a:
+  stage: build
+  extends: .basis
+  script:
+    - echo "Job A laeuft in $UMGEBUNG"
+
+job-b:
+  stage: build
+  extends: .basis
+  variables:
+    UMGEBUNG: "prod"
+  script:
+    - echo "Job B laeuft in $UMGEBUNG"

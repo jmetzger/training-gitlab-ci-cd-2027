@@ -16,9 +16,15 @@ Format/Konventionen: Skill `workshop-training` (Uebungsformat, .yml, keine Umlau
 
 ## Agenda (Standard-Agenda von IT-Schulungen, der Kunde hat auf dieser Basis gebucht)
 
-Die Punkte sind kein woertlicher Kundenwunsch, aber der gebuchte Rahmen: alle Themen muessen vorkommen,
-Gewichtung und Tiefe richten sich nach den Teilnehmern. Das sind fast ausschliesslich Entwickler
-(Java, KI/Python), daher: Uebungen sprachneutral (Shell-Jobs), Runner-Installation nur als Demo.
+Die Punkte sind kein woertlicher Kundenwunsch, sondern der gebuchte Rahmen. Der konkrete Bedarf des Kunden
+kann abweichen. Der Trainer geht die Agenda am 1. Tag mit den Teilnehmern durch und entscheidet dann
+pro Block, was gebraucht wird und wie tief (Theorie / kurzer Walkthrough / Uebung).
+
+Konsequenz fuers Material: modular vorbereiten, nicht vorab kuerzen.
+- Pro Block: Theorie + kurzer Walkthrough als Basis, Uebungen als frei waehlbare Module.
+- Teilnehmer sind fast ausschliesslich Entwickler (Java, KI/Python): Uebungen sprachneutral (Shell-Jobs).
+- Infrastruktur (z.B. Bastion-VM fuer die Runner-Installation) erst aufsetzen, wenn der Trainer
+  das Modul am Tag 1 wirklich waehlt. Bis dahin Runner-Installation als vorbereiteter Demo-Ablauf.
 
 1. CI/CD Pipelines und GitLab
    - Continuous Integration und Delivery

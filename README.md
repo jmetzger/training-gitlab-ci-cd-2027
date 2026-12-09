@@ -9,7 +9,7 @@ Hinweis: Block 2 und 3 sind getestet: Die Pipelines liefen auf gitlab.com (Konto
 erwarteten Ergebnis, Trigger, Schedule und Variablen wurden per API geprueft. Die Klickwege in der
 Weboberflaeche (Menuenamen) sind nach der Dokumentation beschrieben, aber noch nicht im Browser nachgeklickt.
 Alle Uebungen sind sprachunabhaengig (Shell-Jobs), damit sie fuer Java- und KI-Entwickler gleichermassen passen.
-Die Beispielanwendungen unter beispiel-app/ sind optionale Zusaetze fuer die Bloecke 5 bis 7.
+Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 sind vor allem Theorie und Walkthrough.
 
   1. CI/CD Pipelines und GitLab
      * Continuous Integration und Delivery
@@ -52,8 +52,7 @@ Die Beispielanwendungen unter beispiel-app/ sind optionale Zusaetze fuer die Blo
      * Best Practices und Beispiele
      * Praktische Uebung
      * Ordner: `05-caches-artefakte/`
-     * [Unit Tests im Merge Request (JUnit-Report als Artefakt)](05-caches-artefakte/01-unit-tests-im-merge-request.md) (uebernommen, noch ungetestet)
-     * Geplant: npm-Cache (Express.js), Artefakte zwischen Jobs, expire_in, Package Registry
+     * [Artefakte, Cache und Package Registry](05-caches-artefakte/01-artefakte-cache-registry.md)
 
   1. GitLab CI Templates
      * Pipeline und Job Templates
@@ -61,7 +60,7 @@ Die Beispielanwendungen unter beispiel-app/ sind optionale Zusaetze fuer die Blo
      * Best Practices und Beispiele
      * Praktische Uebung
      * Ordner: `06-templates/`
-     * Geplante Uebungen: extends/Hidden Jobs, include (local/project/remote), Template-Projekt mit Tags/Versionen, CI/CD Components
+     * [Templates: wiederverwenden und versionieren](06-templates/01-templates.md) (extends, include, Tags, inputs)
 
   1. GitLab CI und Docker
      * CICD-Jobs im Docker Container
@@ -69,8 +68,6 @@ Die Beispielanwendungen unter beispiel-app/ sind optionale Zusaetze fuer die Blo
      * GitLab CI zum Starten und Stoppen von Docker Containern
      * Ordner: `07-gitlab-ci-docker/`
      * [Docker Image bauen und in Registry pushen (Express.js, Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md) (uebernommen, noch ungetestet)
-     * [FastAPI Image bauen](07-gitlab-ci-docker/02-fastapi-image-bauen.md) (uebernommen, noch ungetestet)
-     * [Image Scan mit Trivy](07-gitlab-ci-docker/03-image-scan-trivy.md) (uebernommen, noch ungetestet)
      * Geplant: image/services, Container starten/stoppen
 
   1. GitLab CI und Jenkins
@@ -95,8 +92,8 @@ training-gitlab-cicd/
   07-gitlab-ci-docker/
   08-gitlab-ci-jenkins/
   beispiel-app/
-    express/                 Express.js, Jest, ESLint, Dockerfile, Kaniko-Pipeline
-    fastapi/                 FastAPI, Dockerfile, Kaniko-Pipeline
+    express/                 Express.js, Jest, ESLint, Dockerfile, Kaniko-Pipeline (fuer Block 7)
+  bonus/                     Zusatzuebungen, nicht im Kern (siehe unten)
 ```
 
 Pro Themenblock: eine Datei pro Uebung, z.B. `03-pipelines/01-stages-und-jobs.md`,
@@ -108,3 +105,9 @@ zugehoeriger Code (`.gitlab-ci.yml` usw.) in einem Unterordner `03-pipelines/01-
 * Pro Teilnehmer ein eigener gitlab.com-Account (training.tn1 bis ca. training.tn12, Anzahl noch zu klaeren)
 * Entwicklung und Tests der Uebungen mit training.tn1
 * Eigener Runner ggf. auf einer Bastion-VM (noch zu klaeren)
+
+## Bonus (nicht im Kern, bei Zeit)
+
+* [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md) (uebernommen, noch ungetestet)
+* [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md) (uebernommen, noch ungetestet)
+* [Image Scan mit Trivy](bonus/07-image-scan-trivy.md) (uebernommen, noch ungetestet)

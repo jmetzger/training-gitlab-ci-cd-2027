@@ -1,0 +1,7 @@
+.deploy:
+  image: alpine:3.20
+  variables:
+    DEPLOY_TARGET: "dev"
+  script:
+    - echo "Deploy-Template v1.0.0"
+    - echo "Ziel = $DEPLOY_TARGET"

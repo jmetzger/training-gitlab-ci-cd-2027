@@ -1,0 +1,10 @@
+spec:
+  inputs:
+    nachricht:
+      default: "Hallo"
+---
+notify-job:
+  image: alpine:3.20
+  stage: deploy
+  script:
+    - echo "$[[ inputs.nachricht ]]"

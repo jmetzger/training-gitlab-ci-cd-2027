@@ -62,9 +62,23 @@ nur-bei-zeitplan:
 
 ## Schritt 2: Pipeline mit Parameter starten
 
+### Zuerst: Variablen beim Start erlauben
+
+Neue Projekte erlauben es **nicht**, beim Start einer Pipeline eine Variable mitzugeben
+(Sicherheitseinstellung, kein Tarif-Limit). Das schaltest du im Projekt frei:
+
+  * **Settings** -> **CI/CD** -> Abschnitt **Variables**
+  * **Minimum role to use pipeline variables**: von `No one allowed` auf `Developer` stellen
+    (zur Wahl stehen `No one allowed`, `Owner`, `Maintainer`, `Developer`)
+  * **Save changes**
+
+Diese Einstellung gilt auch fuer Variablen, die du per Trigger-Token oder API mitgibst.
+
+### Dann: Pipeline starten
+
   * **Build** -> **Pipelines** -> **New pipeline**
-  * Branch: `main`
-  * Unter **Variables**: Key `DEPLOY_ENV`, Value `prod`
+  * **Run for branch name or tag**: `main`
+  * Unter **Variables**: **Variable key** `DEPLOY_ENV`, **Variable value** `prod`
   * **New pipeline** klicken
 
 **Erwartet** im Log von `deploy-job`:
@@ -113,7 +127,7 @@ Pipeline-Quelle = trigger
 Description:      nachts
 Interval Pattern: Custom, 0 3 * * *     (jeden Tag um 3:00 Uhr)
 Timezone:         Berlin
-Target branch:    main
+Select target branch or tag:  main
 ```
 
   * **Create pipeline schedule**

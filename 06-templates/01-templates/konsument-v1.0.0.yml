@@ -1,0 +1,17 @@
+include:
+  - project: 'training.tn1/ci-templates'
+    ref: v1.0.0
+    file: '/templates/deploy.yml'
+
+stages:
+  - deploy
+
+deploy-dev:
+  stage: deploy
+  extends: .deploy
+
+deploy-prod:
+  stage: deploy
+  extends: .deploy
+  variables:
+    DEPLOY_TARGET: "prod"

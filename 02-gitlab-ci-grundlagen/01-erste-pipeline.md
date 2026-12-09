@@ -17,22 +17,27 @@
 
   * Bei gitlab.com einloggen
   * Oben links auf **+** -> **New project/repository** -> **Create blank project**
+    (oder direkt: https://gitlab.com/projects/new)
   * Einstellungen:
 
 ```
 Project name:           pipeline-training
+Project URL:            dein Benutzername (unter "Users" auswaehlen, z.B. training.tn5)
 Visibility Level:       Public
 Initialize repository
 with a README:          angehakt
 ```
+
+  * Das Feld **Project URL** ist nicht vorbelegt. Waehle dort **deinen Benutzernamen**, nicht eine Gruppe.
 
   * **Create project** klicken
 
 ## Schritt 2: Pipeline im Pipeline Editor anlegen
 
   * Im Projekt links: **Build** -> **Pipeline editor**
-  * Auf **Configure pipeline** klicken (legt eine Beispieldatei an)
-  * Den gesamten Inhalt ersetzen durch:
+  * Auf der leeren Seite die Karte **Start building** ("Write your own") anklicken
+  * Den gesamten Inhalt ersetzen: im Editor **Strg+A**, dann den folgenden Text **einfuegen (Strg+V)**.
+    Nicht abtippen: Beim Tippen rueckt der Editor automatisch ein und zerstoert dabei die Einrueckung.
 
 ```
 stages:
@@ -60,7 +65,7 @@ Im Log siehst du (gekuerzt):
 
 ```
 Running with gitlab-runner ...
-Preparing the "docker" executor
+Preparing the "docker+machine" executor
 Using Docker executor with image ruby:3.1 ...
 $ echo "Hallo von GitLab CI/CD"
 Hallo von GitLab CI/CD

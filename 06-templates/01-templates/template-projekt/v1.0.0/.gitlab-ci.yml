@@ -1,0 +1,10 @@
+# Test des Templates im Template-Projekt selbst
+include:
+  - local: templates/deploy.yml
+
+stages:
+  - test
+
+test-deploy-template:
+  stage: test
+  extends: .deploy
