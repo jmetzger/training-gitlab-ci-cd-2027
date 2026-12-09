@@ -20,12 +20,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [Pipeline Trigger und Parameter](03-pipelines/05-trigger-und-parameter.md)
 
   1. GitLab Runner
-     * Arten und Verwendung von GitLab Runner
-     * Installation und Konfiguration
-     * Best Practices und Beispiele
-     * Praktische Uebung
-     * Ordner: `04-gitlab-runner/`
-     * Geplante Uebungen: Shared Runner vs. eigener Runner, Runner installieren und registrieren (Bastion-VM, noch zu klaeren), Tags
+     * [Runner, Executors und Tags (stuck Job)](04-gitlab-runner/01-runner-und-tags.md)
 
   1. Caches und Artefakte
      * [Artefakte, Cache und Package Registry](05-caches-artefakte/01-artefakte-cache-registry.md)
@@ -39,11 +34,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * Zusatz: [Express.js Image bauen (Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md)
 
   1. GitLab CI und Jenkins
-     * Unterschiede zum Jenkins Automation Server
-     * GitLab CI und Jenkins Pipelines
-     * Migration von Jenkins zu GitLab CI
-     * Ordner: `08-gitlab-ci-jenkins/`
-     * Geplante Uebungen: Jenkinsfile in .gitlab-ci.yml uebersetzen
+     * [Jenkins und GitLab CI: Unterschiede, Jenkinsfile uebersetzen, Migration](08-gitlab-ci-jenkins/01-jenkins-und-gitlab-ci.md)
 
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)

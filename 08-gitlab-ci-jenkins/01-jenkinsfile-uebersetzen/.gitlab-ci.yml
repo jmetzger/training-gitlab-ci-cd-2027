@@ -1,0 +1,38 @@
+image: alpine:3.20
+
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DEPLOY_ENV: "dev"
+
+build:
+  stage: build
+  script:
+    - echo "Build laeuft"
+    - echo "Version 1" > version.txt
+  artifacts:
+    paths:
+      - version.txt
+
+test:
+  stage: test
+  script:
+    - cat version.txt
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - echo "Deploy nach $DEPLOY_ENV"
+
+# post { always } -> after_script gilt pro Job
+# post { failure } -> Job in der Stage .post, nur wenn ein Job fehlschlug
+meldung-bei-fehler:
+  stage: .post
+  when: on_failure
+  script:
+    - echo "Pipeline ist fehlgeschlagen"

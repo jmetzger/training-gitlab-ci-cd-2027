@@ -1,0 +1,32 @@
+pipeline {
+  agent { docker { image 'alpine:3.20' } }
+
+  environment {
+    DEPLOY_ENV = 'dev'
+  }
+
+  stages {
+    stage('Build') {
+      steps {
+        sh 'echo "Build laeuft"'
+        sh 'echo "Version 1" > version.txt'
+      }
+    }
+    stage('Test') {
+      steps {
+        sh 'cat version.txt'
+      }
+    }
+    stage('Deploy') {
+      when { branch 'main' }
+      steps {
+        sh 'echo "Deploy nach $DEPLOY_ENV"'
+      }
+    }
+  }
+
+  post {
+    always  { echo 'Pipeline ist fertig' }
+    failure { echo 'Pipeline ist fehlgeschlagen' }
+  }
+}

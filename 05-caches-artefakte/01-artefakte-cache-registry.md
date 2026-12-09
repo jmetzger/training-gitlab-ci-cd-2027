@@ -1,5 +1,7 @@
 # Artefakte, Cache und Package Registry
 
+![Artefakt, Cache und Package Registry](bilder/artefakt-cache-registry.svg)
+
 ## Ziel
 
   * Dateien zwischen Jobs weitergeben (**Artefakte**)
