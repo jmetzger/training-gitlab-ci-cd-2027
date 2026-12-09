@@ -35,6 +35,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
 
   1. GitLab CI und Docker
      * [Docker in der Pipeline: image, Kaniko, services, Container starten/stoppen, Environments](07-gitlab-ci-docker/01-docker-in-der-pipeline.md)
+     * [Neue Version per SSH und Docker Compose auf einer VM ausrollen (optional)](07-gitlab-ci-docker/02-deploy-per-ssh.md)
      * Zusatz: [Express.js Image bauen (Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md)
 
   1. GitLab CI und Jenkins
