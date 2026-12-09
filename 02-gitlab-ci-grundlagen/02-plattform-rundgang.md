@@ -1,5 +1,7 @@
 # Rundgang durch die GitLab Plattform
 
+![Die GitLab-Plattform im Ueberblick](bilder/04-plattform-bereiche.svg)
+
 ## Ziel
 
   * Die wichtigsten Bereiche eines GitLab-Projekts kennenlernen

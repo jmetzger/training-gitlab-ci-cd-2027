@@ -88,6 +88,24 @@ publish-job:
 Hinweis zur `curl`-Zeile: Sie steht in einfachen Anfuehrungszeichen, weil sie `: ` enthaelt
 (siehe Tipp "Stolperfalle Doppelpunkt" in der ersten Uebung).
 
+Tipp: Im `cache-job` steht `- |`. Das ist YAML und sagt: Alles, was darunter eingerueckt steht,
+ist **ein** Text, und die Zeilenumbrueche bleiben erhalten. GitLab fuehrt ihn als ein mehrzeiliges
+Shell-Stueck aus. Das braucht man fuer `if/else` und Schleifen, die nicht ueber mehrere
+Listeneintraege verteilt werden koennen.
+
+```
+script:
+  - |
+    if [ -f .cache/daten.txt ]; then
+      echo "Cache-Treffer"
+    else
+      echo "Cache leer"
+    fi
+  - cat .cache/daten.txt
+```
+
+Scheitert ein Befehl im Block, bricht der Job dort ab (so getestet, auch ohne `set -e`).
+
 ## Schritt 2: Artefakte
 
   * Im Log von `test-job` steht:
