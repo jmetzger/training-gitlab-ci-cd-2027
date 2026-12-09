@@ -188,6 +188,37 @@ Es muss **im Projektverzeichnis** liegen, sonst kann GitLab es nicht cachen.
 Warum braucht der Job keine Zugangsdaten? `CI_JOB_TOKEN` ist ein kurzlebiger Token, den GitLab
 fuer jeden Job automatisch erzeugt. Er darf in das eigene Projekt schreiben.
 
+### Wo landet die Datei?
+
+In der **Package Registry deines Projekts**. Das ist ein Speicher, den GitLab bereitstellt und der zum Projekt gehoert.
+Ein Paket hat einen Namen, darunter Versionen, und jede Version enthaelt eine oder mehrere Dateien:
+
+| Teil der URL | In unserem Beispiel | Bedeutung |
+|--------------|---------------------|-----------|
+| `packages/generic` | `generic` | Pakettyp: beliebige Dateien |
+| Paketname | `demo-app` | Name des Pakets |
+| Version | `1.0.<Pipeline-ID>` | Pro Lauf eine neue Version |
+| Dateiname | `version.txt` | Name der Datei in der Registry |
+
+Im Test lag dort `demo-app` in der Version `1.0.3174713404` mit der Datei `version.txt` (23 Bytes).
+
+### Was steht in der curl-Zeile?
+
+| Teil | Bedeutung |
+|------|-----------|
+| `--upload-file build/version.txt` | Diese Datei wird hochgeladen |
+| `--header "JOB-TOKEN: $CI_JOB_TOKEN"` | So weist sich der Job aus |
+| `--fail-with-body` | Bei einem HTTP-Fehler endet `curl` mit Fehlercode, der Job wird rot |
+| `$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/...` | Adresse in der Registry deines Projekts |
+
+### Was kann man ablegen?
+
+  * Beim Typ `generic`: beliebige Dateien, z.B. eine gebaute `.jar`, ein ZIP, ein Installer oder ein Testbericht.
+    Mehrere Dateien pro Version gehen mit mehreren `curl`-Aufrufen und verschiedenen Dateinamen.
+  * GitLab hat ausserdem eigene Registries fuer Maven, npm, PyPI, NuGet, Helm und weitere
+    (in dieser Uebung nicht benutzt).
+  * Container-Images liegen in einer eigenen Registry: **Deploy** -> **Container Registry**.
+
 Das Gegenstueck zu Artefakten: Artefakte laufen ab (`expire_in`), ein Paket in der Registry bleibt,
 bis man es loescht. Fuer "Release-Dateien", die dauerhaft abrufbar sein sollen, ist die Registry richtig.
 
