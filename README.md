@@ -45,37 +45,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * Ordner: `08-gitlab-ci-jenkins/`
      * Geplante Uebungen: Jenkinsfile in .gitlab-ci.yml uebersetzen
 
-## Ordnerstruktur (Vorschlag)
-
-```
-training-gitlab-cicd/
-  README.md                  Agenda + Links auf Uebungen
-  CLAUDE.md
-  01-cicd-grundlagen/
-  02-gitlab-ci-grundlagen/
-  03-pipelines/
-  04-gitlab-runner/
-  05-caches-artefakte/
-  06-templates/
-  07-gitlab-ci-docker/
-  08-gitlab-ci-jenkins/
-  beispiel-app/
-    express/                 Express.js, Jest, ESLint, Dockerfile, Kaniko-Pipeline (fuer Block 7)
-  bonus/                     Zusatzuebungen, nicht im Kern (siehe unten)
-```
-
-Pro Themenblock: eine Datei pro Uebung, z.B. `03-pipelines/01-stages-und-jobs.md`,
-zugehoeriger Code (`.gitlab-ci.yml` usw.) in einem Unterordner `03-pipelines/01-stages-und-jobs/`.
-
-## Testumgebung
-
-* gitlab.com mit dem Standard-Shared-Runner
-* Pro Teilnehmer ein eigener gitlab.com-Account (training.tn1 bis ca. training.tn12, Anzahl noch zu klaeren)
-* Entwicklung und Tests der Uebungen mit training.tn1
-* Eigener Runner ggf. auf einer Bastion-VM (noch zu klaeren)
-
-## Bonus (nicht im Kern, bei Zeit)
-
-* [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
-* [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
-* [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)
+  1. Bonus (nicht im Kern, bei Zeit)
+     * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
+     * [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
+     * [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)

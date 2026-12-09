@@ -24,6 +24,8 @@ sagt dem Job, was der Ausloeser war:
 | Per Trigger-Token | `trigger` |
 | Zeitplan | `schedule` |
 
+![Fuenf Wege, eine Pipeline zu starten](bilder/12-fuenf-wege-pipeline-starten.svg)
+
 ## Schritt 1: Pipeline-Datei
 
   * **Build** -> **Pipeline editor**, Inhalt ersetzen:

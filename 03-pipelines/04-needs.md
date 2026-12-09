@@ -16,6 +16,8 @@
   * Die Pipeline wird dadurch ein Graph (DAG) statt einer starren Abfolge von Stages
   * Die Stages bleiben in der Datei erhalten, sie bestimmen nur noch die Darstellung
 
+![Stages gegen needs](bilder/10-stages-gegen-needs.svg)
+
 ## Schritt 1: Pipeline mit einem langsamen und einem schnellen Zweig
 
   * **Build** -> **Pipeline editor**, Inhalt ersetzen:
@@ -76,6 +78,8 @@ test-schnell    start 11:08:55   ende 11:09:20    <- startet NACH build-schnell,
 test-langsam    start 11:09:23   ende 11:09:48
 deploy-job      start 11:09:50   ende 11:10:04
 ```
+
+![Zeitachse mit needs](bilder/11-needs-zeitachse.svg)
 
   * `test-schnell` startet, sobald `build-schnell` fertig ist, und muss **nicht** auf `build-langsam` warten
   * Ohne `needs` haetten beide Test-Jobs erst nach `build-langsam` gestartet
