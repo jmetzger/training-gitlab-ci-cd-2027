@@ -2,12 +2,6 @@
 
 ## Agenda
 
-Status: Entwurf. Vorhandene Uebungen und Beispielcode aus den Repos training-build-test-ci-cd-gitlab,
-training-gitlab-cicd-php-with-hello-world, containerisierung-docker-kubernetes und training-kubernetes-security
-wurden uebernommen, sind aber noch nicht auf gitlab.com getestet.
-Hinweis: Block 2 und 3 sind getestet: Die Pipelines liefen auf gitlab.com (Konto training.tn1) mit dem
-erwarteten Ergebnis, Trigger, Schedule und Variablen wurden per API geprueft. Die Klickwege in der
-Weboberflaeche (Menuenamen) sind nach der Dokumentation beschrieben, aber noch nicht im Browser nachgeklickt.
 Alle Uebungen sind sprachunabhaengig (Shell-Jobs), damit sie fuer Java- und KI-Entwickler gleichermassen passen.
 Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 sind vor allem Theorie und Walkthrough.
 
@@ -15,6 +9,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * Continuous Integration und Delivery
      * Continuous Delivery
      * Der Git Workflow
+     * [CI/CD und der Git Workflow (Theorie mit Grafiken)](01-cicd-grundlagen/01-cicd-und-git-workflow.md)
      * Ordner: `01-cicd-grundlagen/`
 
   1. GitLab CI Grundlagen
@@ -67,8 +62,8 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * GitLab CI Pipelines zum Erstellen von Docker Images
      * GitLab CI zum Starten und Stoppen von Docker Containern
      * Ordner: `07-gitlab-ci-docker/`
-     * [Docker Image bauen und in Registry pushen (Express.js, Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md) (uebernommen, noch ungetestet)
-     * Geplant: image/services, Container starten/stoppen
+     * [Docker in der Pipeline: image, Kaniko, services, Container starten/stoppen, Environments](07-gitlab-ci-docker/01-docker-in-der-pipeline.md)
+     * Zusatz: [Express.js Image bauen (Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md)
 
   1. GitLab CI und Jenkins
      * Unterschiede zum Jenkins Automation Server
@@ -108,6 +103,6 @@ zugehoeriger Code (`.gitlab-ci.yml` usw.) in einem Unterordner `03-pipelines/01-
 
 ## Bonus (nicht im Kern, bei Zeit)
 
-* [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md) (uebernommen, noch ungetestet)
-* [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md) (uebernommen, noch ungetestet)
-* [Image Scan mit Trivy](bonus/07-image-scan-trivy.md) (uebernommen, noch ungetestet)
+* [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
+* [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
+* [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)

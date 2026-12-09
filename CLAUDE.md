@@ -65,3 +65,8 @@ Konsequenz fuers Material: modular vorbereiten, nicht vorab kuerzen.
 
 ## Erster Schritt
 README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vorschlagen, dann Block fuer Block Inhalte schreiben und auf gitlab.com testen.
+
+## Teststand (intern, nicht in die README)
+- Getestet auf gitlab.com (training.tn1): Block 2, 3, 5, 6, 7 (inkl. Environments). Block 4 Tags-Uebung in Arbeit.
+- Aus anderen Repos uebernommen, noch ungetestet: 07-gitlab-ci-docker/01-image-bauen-und-registry.md, bonus/*.
+- Klickwege in der Weboberflaeche teilweise nur nach Doku beschrieben (z.B. Operate > Environments).
