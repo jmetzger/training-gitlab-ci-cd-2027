@@ -1,0 +1,25 @@
+stages:
+  - deploy
+
+variables:
+  DEPLOY_ENV: "dev"
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Deploy nach $DEPLOY_ENV"
+    - echo "Pipeline-Quelle = $CI_PIPELINE_SOURCE"
+
+nur-bei-trigger:
+  stage: deploy
+  script:
+    - echo "Diese Pipeline wurde von aussen angestossen (Trigger-Token)"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+
+nur-bei-zeitplan:
+  stage: deploy
+  script:
+    - echo "Diese Pipeline kommt aus einem Zeitplan (Schedule)"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"

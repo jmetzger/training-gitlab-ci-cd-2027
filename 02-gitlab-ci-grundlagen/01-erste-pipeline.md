@@ -1,0 +1,123 @@
+# Erste Pipeline
+
+## Ziel
+
+  * Ein Projekt auf gitlab.com anlegen
+  * Die erste Pipeline mit dem Pipeline Editor schreiben und starten
+  * Pipeline, Job und Job-Log kennenlernen
+
+## Hintergrund
+
+  * Eine Pipeline wird in der Datei `.gitlab-ci.yml` im Hauptverzeichnis des Repositories beschrieben
+  * Sobald die Datei existiert, startet bei jedem Push automatisch eine Pipeline
+  * Ein **Runner** fuehrt die Jobs aus. Auf gitlab.com stehen dafuer **Shared Runner** bereit,
+    du musst nichts installieren
+
+## Schritt 1: Projekt anlegen
+
+  * Bei gitlab.com einloggen
+  * Oben links auf **+** -> **New project/repository** -> **Create blank project**
+  * Einstellungen:
+
+```
+Project name:           pipeline-training
+Visibility Level:       Public
+Initialize repository
+with a README:          angehakt
+```
+
+  * **Create project** klicken
+
+## Schritt 2: Pipeline im Pipeline Editor anlegen
+
+  * Im Projekt links: **Build** -> **Pipeline editor**
+  * Auf **Configure pipeline** klicken (legt eine Beispieldatei an)
+  * Den gesamten Inhalt ersetzen durch:
+
+```
+stages:
+  - build
+
+hallo-job:
+  stage: build
+  script:
+    - echo "Hallo von GitLab CI/CD"
+    - pwd
+    - ls -la
+    - echo "Commit $CI_COMMIT_SHORT_SHA auf Branch $CI_COMMIT_REF_NAME"
+```
+
+  * Unten auf **Commit changes** klicken (Branch **main**)
+
+## Schritt 3: Pipeline beobachten
+
+  * Links: **Build** -> **Pipelines**
+  * Die Pipeline laeuft automatisch an (Status: **running**, dann **passed**)
+  * Auf die Pipeline-Nummer klicken -> du siehst den Job `hallo-job` in der Stage `build`
+  * Auf den Job klicken -> das **Job-Log** oeffnet sich
+
+Im Log siehst du (gekuerzt):
+
+```
+Running with gitlab-runner ...
+Preparing the "docker" executor
+Using Docker executor with image ruby:3.1 ...
+$ echo "Hallo von GitLab CI/CD"
+Hallo von GitLab CI/CD
+$ pwd
+/builds/training.tn1/pipeline-training
+$ ls -la
+...
+Job succeeded
+```
+
+Was fuer Fragen kann man damit beantworten?
+
+  * Welcher Runner hat den Job ausgefuehrt? (oben im Log)
+  * In welchem Docker-Image lief der Job? (`ruby:3.1` ist der Standard, wenn kein `image:` angegeben ist)
+  * Wo liegt dein Code im Job? (`/builds/<user>/<projekt>`, das Repository ist bereits ausgecheckt)
+
+## Schritt 4: Eigene Aenderung
+
+  * **Code** -> **Repository** -> `.gitlab-ci.yml` -> **Edit**
+  * Fuege unter `script:` eine weitere Zeile hinzu:
+
+```
+    - echo "Das ist meine eigene Zeile"
+```
+
+  * Committen -> es startet automatisch eine neue Pipeline
+  * Pruefe im Job-Log, dass deine Zeile erscheint
+
+## Zusammenfassung
+
+| Begriff | Bedeutung |
+|---------|-----------|
+| Pipeline | Ein kompletter Durchlauf, wird bei einem Push automatisch gestartet |
+| Stage | Ein Abschnitt der Pipeline (hier: `build`) |
+| Job | Eine Aufgabe in einer Stage (hier: `hallo-job`) |
+| script | Die Shell-Befehle, die der Job ausfuehrt |
+| Runner | Der Rechner, der den Job ausfuehrt (hier: Shared Runner von gitlab.com) |
+
+## Tipp: Stolperfalle Doppelpunkt
+
+  * In YAML bedeutet `: ` (Doppelpunkt mit Leerzeichen) "Schluessel: Wert"
+  * Steht so etwas in einem `script`-Eintrag ohne Anfuehrungszeichen um die ganze Zeile,
+    meldet GitLab einen Fehler
+
+```
+# Fehler: wird als Schluessel/Wert gelesen
+    - echo "Branch: $CI_COMMIT_BRANCH"
+
+# Richtig: die ganze Zeile in einfache Anfuehrungszeichen
+    - 'echo "Branch: $CI_COMMIT_BRANCH"'
+
+# Oder: ohne Doppelpunkt-Leerzeichen
+    - echo "Branch = $CI_COMMIT_BRANCH"
+```
+
+Fehler dieser Art zeigt der Pipeline Editor direkt an (Reiter **Validate**).
+
+## Aufraeumen
+
+Nichts zu tun. Das Projekt `pipeline-training` benutzen wir in den folgenden Uebungen weiter.

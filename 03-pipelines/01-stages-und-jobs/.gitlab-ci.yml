@@ -1,0 +1,27 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Baue die Anwendung ..."
+    - sleep 5
+
+test-unit:
+  stage: test
+  script:
+    - echo "Unit-Tests laufen ..."
+    - sleep 3
+
+test-lint:
+  stage: test
+  script:
+    - echo "Lint laeuft ..."
+    - sleep 3
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Deploy ..."

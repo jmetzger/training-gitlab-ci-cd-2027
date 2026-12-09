@@ -1,0 +1,26 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Baue die Anwendung ..."
+
+test-unit:
+  stage: test
+  script:
+    - echo "Unit-Tests laufen ..."
+
+test-lint:
+  stage: test
+  allow_failure: true
+  script:
+    - echo "Lint findet Fehler"
+    - exit 1
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Deploy ..."

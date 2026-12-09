@@ -1,0 +1,23 @@
+stages:
+  - test
+
+variables:
+  GREETING: "Hallo"
+  TARGET: "Welt"
+
+ohne-override:
+  stage: test
+  script:
+    - echo "$GREETING $TARGET"
+
+mit-override:
+  stage: test
+  variables:
+    TARGET: "Training"
+  script:
+    - echo "$GREETING $TARGET"
+    - echo "Branch = $CI_COMMIT_BRANCH"
+    - echo "Projekt = $CI_PROJECT_NAME"
+    - echo "Pipeline-ID = $CI_PIPELINE_ID"
+    - echo "MY_SECRET gesetzt = ${MY_SECRET:+ja}"
+    - echo "MY_SECRET Wert = $MY_SECRET"

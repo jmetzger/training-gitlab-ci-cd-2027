@@ -1,0 +1,40 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build-langsam:
+  stage: build
+  script:
+    - echo "Langsamer Build"
+    - sleep 40
+
+build-schnell:
+  stage: build
+  script:
+    - echo "Schneller Build"
+    - sleep 2
+
+test-schnell:
+  stage: test
+  needs:
+    - build-schnell
+  script:
+    - echo "Test hinter dem schnellen Build"
+    - sleep 2
+
+test-langsam:
+  stage: test
+  needs:
+    - build-langsam
+  script:
+    - echo "Test hinter dem langsamen Build"
+    - sleep 2
+
+deploy-job:
+  stage: deploy
+  needs:
+    - test-schnell
+    - test-langsam
+  script:
+    - echo "Deploy"

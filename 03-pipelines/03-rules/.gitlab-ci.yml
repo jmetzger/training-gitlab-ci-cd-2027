@@ -1,0 +1,33 @@
+stages:
+  - test
+  - deploy
+
+test-job:
+  stage: test
+  script:
+    - echo "Laeuft immer"
+
+deploy-review:
+  stage: deploy
+  script:
+    - echo "Review-Deploy fuer Branch $CI_COMMIT_BRANCH"
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+
+deploy-prod:
+  stage: deploy
+  script:
+    - echo "Produktiv-Deploy"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+
+docs-job:
+  stage: test
+  script:
+    - echo "Docs wurden geaendert"
+  rules:
+    - changes:
+        paths:
+          - docs/**/*
+        compare_to: refs/heads/main

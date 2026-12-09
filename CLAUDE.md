@@ -1,0 +1,61 @@
+# Schulung GitLab CI/CD
+
+Ziel: Schulungsdokumentation (README.md mit Agenda + Uebungen) fuer ein Training "CI/CD Pipelines und GitLab".
+Format/Konventionen: Skill `workshop-training` (Uebungsformat, .yml, keine Umlaute in Dateien, Code-Bloecke ohne Sprach-Annotation, Agenda in README pflegen, TEST-PFLICHT).
+
+## Testumgebung
+- gitlab.com mit dem Standard-Shared-Runner von gitlab.com
+- Jeder Teilnehmer hat einen eigenen gitlab.com-Account: training.tn1 bis ca. training.tn12 (genaue Namen/Anzahl noch klaeren)
+- Eigener Runner (Uebung "GitLab Runner Installation") ggf. auf einer Bastion-VM; noch zu klaeren
+- Uebungen muessen auf gitlab.com wirklich durchlaufen (Pipeline gruen), bevor sie als fertig gelten
+
+## Beispiel-Code (vorhandene Repos als Vorlage)
+- ../training-build-test-ci-cd-gitlab  (Express.js, Jest, ESLint, Dockerfile, Kaniko)
+- ../training-gitlab-cicd-php-with-hello-world  (FastAPI, Dockerfile)
+- ../training-microservices-docker-kubernetes/gitlab-ci-cd
+
+## Agenda (Standard-Agenda von IT-Schulungen, der Kunde hat auf dieser Basis gebucht)
+
+Die Punkte sind kein woertlicher Kundenwunsch, aber der gebuchte Rahmen: alle Themen muessen vorkommen,
+Gewichtung und Tiefe richten sich nach den Teilnehmern. Das sind fast ausschliesslich Entwickler
+(Java, KI/Python), daher: Uebungen sprachneutral (Shell-Jobs), Runner-Installation nur als Demo.
+
+1. CI/CD Pipelines und GitLab
+   - Continuous Integration und Delivery
+   - Continuous Delivery
+   - Der Git Workflow
+2. GitLab CI Grundlagen
+   - Grundlegendes Konzept (Git Repository, CICD-Pipelines, Runner)
+   - Wichtige Komponenten der GitLab Plattform
+   - .gitlab-ci.yml file
+3. Pipelines in GitLab CI
+   - Aufbau / Bestandteile des .gitlab-ci.yml
+   - wichtige Schluesselwoerter
+   - Pipeline Builds, Steps
+   - Pipeline Trigger und Parameter
+4. GitLab Runner
+   - Arten und Verwendung von GitLab Runner
+   - Installation und Konfiguration
+   - Best Practices und Beispiele
+   - Praktische Uebung
+5. Caches und Artefakte
+   - Pipeline Caches
+   - Artefakt Repository
+   - Best Practices und Beispiele
+   - Praktische Uebung
+6. GitLab CI Templates
+   - Pipeline und Job Templates
+   - Templates versionieren und testen
+   - Best Practices und Beispiele
+   - Praktische Uebung
+7. GitLab CI und Docker
+   - CICD-Jobs im Docker Container
+   - GitLab CI Pipelines zum Erstellen von Docker Images
+   - GitLab CI zum Starten und Stoppen von Docker Containern
+8. GitLab CI und Jenkins
+   - Unterschiede zum Jenkins Automation Server
+   - GitLab CI und Jenkins Pipelines
+   - Migration von Jenkins zu GitLab CI
+
+## Erster Schritt
+README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vorschlagen, dann Block fuer Block Inhalte schreiben und auf gitlab.com testen.

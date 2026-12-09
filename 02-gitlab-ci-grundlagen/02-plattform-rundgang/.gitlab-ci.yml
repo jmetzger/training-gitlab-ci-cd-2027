@@ -1,0 +1,16 @@
+stages:
+  - info
+
+runner-info:
+  stage: info
+  image: alpine:3.20
+  script:
+    - echo "Projekt = $CI_PROJECT_PATH"
+    - echo "Projekt-URL = $CI_PROJECT_URL"
+    - echo "Pipeline-URL = $CI_PIPELINE_URL"
+    - echo "Runner = $CI_RUNNER_DESCRIPTION"
+    - echo "Runner-Tags = $CI_RUNNER_TAGS"
+    - echo "Image/OS:"
+    - head -2 /etc/os-release
+    - uname -a
+    - echo "Registry = $CI_REGISTRY_IMAGE"
