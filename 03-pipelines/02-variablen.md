@@ -20,6 +20,8 @@ Variablen kann man an drei Stellen setzen:
 | `variables:` im Job | nur diesen Job | Ueberschreiben fuer einen Job |
 | **Settings** -> **CI/CD** -> **Variables** | das ganze Projekt | Passwoerter, Tokens (nicht im Repository!) |
 
+![Woher kommen Variablen?](bilder/04-variablen-quellen.svg)
+
 ## Schritt 1: Geheime Variable in den Einstellungen anlegen
 
   * **Settings** -> **CI/CD** -> **Variables** -> **Add variable**
@@ -90,6 +92,8 @@ MY_SECRET gesetzt = ja
 MY_SECRET Wert = [MASKED]
 ```
 
+![Job-Variable schlaegt globale Variable](bilder/05-variable-ueberschreiben.svg)
+
 Was lernen wir daraus?
 
   * Die Job-Variable `TARGET` ueberschreibt die globale (`Hallo Training` statt `Hallo Welt`)
@@ -102,6 +106,8 @@ Was lernen wir daraus?
   * Aendere `MY_SECRET` in den Einstellungen auf **Visible** (Variable bearbeiten) und starte eine neue Pipeline
   * Der Wert steht jetzt im Klartext im Log
   * Stelle `MY_SECRET` danach wieder auf **Masked**
+
+![Masked oder Visible](bilder/06-masked-oder-visible.svg)
 
 Merke: Maskierung ist ein Schutz gegen versehentliches Ausgeben, **kein** Schutz gegen jemanden,
 der die Pipeline-Datei veraendern darf (er kann den Wert z.B. ueber Umwege ausgeben).

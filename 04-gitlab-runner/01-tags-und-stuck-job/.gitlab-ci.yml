@@ -1,0 +1,27 @@
+stages:
+  - test
+
+# 1) Ohne Tags: nimmt irgendeinen passenden Runner
+ohne-tag:
+  stage: test
+  script:
+    - echo "Ich laufe auf einem Shared Runner"
+    - echo "Runner-Beschreibung = $CI_RUNNER_DESCRIPTION"
+    - echo "Runner-Tags = $CI_RUNNER_TAGS"
+
+# 2) Mit dem Tag der gitlab.com Shared Runner: laeuft
+mit-passendem-tag:
+  stage: test
+  tags:
+    - saas-linux-small-amd64
+  script:
+    - echo "Ich habe den Tag saas-linux-small-amd64"
+    - echo "Runner-Tags = $CI_RUNNER_TAGS"
+
+# 3) Mit einem Tag, den kein Runner hat: bleibt haengen (stuck)
+mit-fehlendem-tag:
+  stage: test
+  tags:
+    - gpu
+  script:
+    - echo "Das siehst du nie, bis ein Runner mit Tag gpu existiert"

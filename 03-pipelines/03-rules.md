@@ -25,6 +25,8 @@
 
 `only:` und `except:` sind aeltere Schreibweisen und werden nicht mehr empfohlen. Wir nutzen `rules`.
 
+![Wie GitLab rules auswertet](bilder/07-rules-auswertung.svg)
+
 ## Schritt 1: Pipeline-Datei
 
   * **Build** -> **Pipeline editor**, Inhalt ersetzen:
@@ -81,6 +83,8 @@ deploy-prod   manual     (wartet auf Klick)
   * Die Pipeline bleibt im Status **manual** (blockiert), bis jemand bei `deploy-prod` auf **Play** klickt
   * Klicke auf **Play**: der Produktiv-Deploy laeuft, die Pipeline wird **passed**
 
+![Dieselbe Datei, zwei Branches](bilder/08-main-gegen-feature-branch.svg)
+
 ## Schritt 3: Verhalten auf einem Feature-Branch
 
   * **Code** -> **Branches** -> **New branch**, Name `feature-1`, Quelle `main`
@@ -109,6 +113,8 @@ deploy-review   passed
 ```
 
 ## Stolperfalle: changes ohne compare_to
+
+![changes und compare_to](bilder/09-changes-und-compare-to.svg)
 
 Lass einmal `compare_to: refs/heads/main` weg und lege einen **neuen** Branch an.
 Beim ersten Push auf einen neuen Branch hat GitLab keinen Vergleichsstand und wertet

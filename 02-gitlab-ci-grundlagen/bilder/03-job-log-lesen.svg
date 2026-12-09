@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="960" height="440" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Das Job-Log lesen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Vier Fragen, die das Log in Sekunden beantwortet</text>
+
+  <rect x="30" y="92" width="560" height="320" rx="12" fill="#1f2430"/>
+  <g xml:space="preserve" font-family="Consolas, Menlo, monospace" font-size="14" fill="#d6e4ff">
+    <text x="48" y="122">Running with gitlab-runner ...</text>
+    <text x="48" y="148">Preparing the "docker+machine" executor</text>
+    <text x="48" y="174">Using Docker executor with image ruby:3.1 ...</text>
+    <text x="48" y="212" fill="#9ca3af">Cloning repository ...</text>
+    <text x="48" y="238">$ echo "Hallo von GitLab CI/CD"</text>
+    <text x="48" y="260" fill="#a7f3d0">Hallo von GitLab CI/CD</text>
+    <text x="48" y="286">$ pwd</text>
+    <text x="48" y="308" fill="#a7f3d0">/builds/training.tn1/pipeline-training</text>
+    <text x="48" y="346" fill="#a7f3d0">Job succeeded</text>
+  </g>
+
+  <!-- Markierungen -->
+  <g fill="none" stroke-width="2.5">
+    <rect x="40" y="132" width="540" height="22" rx="4" stroke="#fc6d26"/>
+    <rect x="40" y="158" width="540" height="22" rx="4" stroke="#1f75cb"/>
+    <rect x="40" y="222" width="540" height="22" rx="4" stroke="#6b4fbb"/>
+    <rect x="40" y="292" width="540" height="22" rx="4" stroke="#2da160"/>
+  </g>
+
+  <!-- Erkl&#228;rungen -->
+  <g font-size="14" fill="#1f2430">
+    <rect x="620" y="120" width="310" height="62" rx="10" fill="#fff3e8" stroke="#fc6d26" stroke-width="2"/>
+    <text x="634" y="143" font-weight="bold" fill="#9a3412">Welcher Runner, welcher Executor?</text>
+    <text x="634" y="164" font-size="13">docker+machine = Shared Runner</text>
+
+    <rect x="620" y="196" width="310" height="62" rx="10" fill="#e1f0ff" stroke="#1f75cb" stroke-width="2"/>
+    <text x="634" y="219" font-weight="bold" fill="#0b4a8a">In welchem Image lief der Job?</text>
+    <text x="634" y="240" font-size="13">ruby:3.1 ist der Standard ohne image:</text>
+
+    <rect x="620" y="272" width="310" height="62" rx="10" fill="#efe6ff" stroke="#6b4fbb" stroke-width="2"/>
+    <text x="634" y="295" font-weight="bold" fill="#43308a">Welcher Befehl lief gerade?</text>
+    <text x="634" y="316" font-size="13">Zeilen mit $ sind deine script:-Befehle</text>
+
+    <rect x="620" y="348" width="310" height="62" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+    <text x="634" y="371" font-weight="bold" fill="#14683a">Wo liegt mein Code?</text>
+    <text x="634" y="392" font-size="13">/builds/&lt;user&gt;/&lt;projekt&gt;, bereits ausgecheckt</text>
+  </g>
+</svg>

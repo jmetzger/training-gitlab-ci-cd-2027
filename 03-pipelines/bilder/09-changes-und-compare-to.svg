@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="960" height="420" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">changes und compare_to</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Wann l&#228;uft der docs-job? Er l&#228;uft nur, wenn sich etwas in docs/ ge&#228;ndert hat</text>
+
+  <!-- Karte 1 -->
+  <rect x="30" y="95" width="290" height="230" rx="12" fill="#f8f9fb" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="48" y="124" font-size="16" font-weight="bold" fill="#1f2430">1  Nichts in docs/</text>
+  <text x="48" y="150" font-size="13" fill="#1f2430">Branch feature-1, ge&#228;ndert:</text>
+  <text x="48" y="170" font-size="13" font-family="Consolas, Menlo, monospace" fill="#5b6475">README.md</text>
+  <text x="48" y="200" font-size="13" fill="#1f2430">compare_to:</text>
+  <text x="48" y="220" font-size="13" font-family="Consolas, Menlo, monospace" fill="#0b4a8a">refs/heads/main</text>
+  <rect x="48" y="248" width="254" height="56" rx="12" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="175" y="273" font-size="15" font-weight="bold" fill="#5b6475" text-anchor="middle">docs-job fehlt</text>
+  <text x="175" y="293" font-size="12" fill="#5b6475" text-anchor="middle">richtig, nichts in docs/</text>
+
+  <!-- Karte 2 -->
+  <rect x="335" y="95" width="290" height="230" rx="12" fill="#f8f9fb" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="353" y="124" font-size="16" font-weight="bold" fill="#1f2430">2  docs/info.md neu</text>
+  <text x="353" y="150" font-size="13" fill="#1f2430">Branch feature-1, ge&#228;ndert:</text>
+  <text x="353" y="170" font-size="13" font-family="Consolas, Menlo, monospace" fill="#14683a">docs/info.md</text>
+  <text x="353" y="200" font-size="13" fill="#1f2430">compare_to:</text>
+  <text x="353" y="220" font-size="13" font-family="Consolas, Menlo, monospace" fill="#0b4a8a">refs/heads/main</text>
+  <rect x="353" y="248" width="254" height="56" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <circle cx="378" cy="276" r="9" fill="#2da160"/>
+  <text x="396" y="273" font-size="15" font-weight="bold" fill="#14683a">docs-job l&#228;uft</text>
+  <text x="396" y="293" font-size="12" fill="#14683a">richtig, docs/ ge&#228;ndert</text>
+
+  <!-- Karte 3 -->
+  <rect x="640" y="95" width="290" height="230" rx="12" fill="#fdecec" stroke="#e24329" stroke-width="2"/>
+  <text x="658" y="124" font-size="16" font-weight="bold" fill="#9b1c1c">3  Stolperfalle</text>
+  <text x="658" y="150" font-size="13" fill="#1f2430">Neuer Branch, ge&#228;ndert:</text>
+  <text x="658" y="170" font-size="13" font-family="Consolas, Menlo, monospace" fill="#5b6475">README.md</text>
+  <text x="658" y="200" font-size="13" fill="#1f2430">compare_to:</text>
+  <text x="658" y="220" font-size="13" font-weight="bold" fill="#9b1c1c">fehlt</text>
+  <rect x="658" y="248" width="254" height="56" rx="12" fill="#fdecec" stroke="#e24329" stroke-width="2"/>
+  <circle cx="683" cy="276" r="9" fill="#e24329"/>
+  <text x="701" y="273" font-size="15" font-weight="bold" fill="#9b1c1c">docs-job l&#228;uft trotzdem</text>
+  <text x="701" y="293" font-size="12" fill="#9b1c1c">falsch, nichts in docs/</text>
+
+  <rect x="30" y="342" width="900" height="56" rx="10" fill="#fff8d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="48" y="366" font-size="14" fill="#744210"><tspan font-weight="bold">Warum?</tspan> Beim ersten Push auf einen neuen Branch hat GitLab keinen Vergleichsstand und wertet changes als wahr.</text>
+  <text x="48" y="386" font-size="14" fill="#744210"><tspan font-weight="bold">Abhilfe:</tspan> <tspan font-family="Consolas, Menlo, monospace">compare_to: refs/heads/main</tspan> vergleicht gegen main, dann stimmt das Ergebnis.</text>
+</svg>

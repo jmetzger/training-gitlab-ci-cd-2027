@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="430" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Von der Datei zur Pipeline</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Jede Zeile der .gitlab-ci.yml hat eine Entsprechung in der Pipeline-Ansicht</text>
+
+  <!-- YAML -->
+  <rect x="30" y="95" width="450" height="285" rx="12" fill="#f4f6fa" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="48" y="120" font-size="13" fill="#5b6475">.gitlab-ci.yml</text>
+  <g xml:space="preserve" font-family="Consolas, Menlo, monospace" font-size="15" fill="#1f2430">
+    <rect x="42" y="132" width="426" height="46" rx="6" fill="#fff8d6"/>
+    <text x="54" y="153">stages:</text>
+    <text x="54" y="172">  - build</text>
+    <rect x="42" y="188" width="426" height="24" rx="6" fill="#e6f4ea"/>
+    <text x="54" y="206">hallo-job:</text>
+    <rect x="42" y="212" width="426" height="24" rx="6" fill="#efe6ff"/>
+    <text x="54" y="230">  stage: build</text>
+    <rect x="42" y="236" width="426" height="112" rx="6" fill="#e1f0ff"/>
+    <text x="54" y="254">  script:</text>
+    <text x="54" y="274">    - echo "Hallo von GitLab CI/CD"</text>
+    <text x="54" y="294">    - pwd</text>
+    <text x="54" y="314">    - ls -la</text>
+    <text x="54" y="334">    - echo "Commit $CI_COMMIT_SHORT_SHA ..."</text>
+  </g>
+
+  <!-- Pipeline-Ansicht -->
+  <rect x="540" y="95" width="390" height="285" rx="12" fill="#ffffff" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="558" y="120" font-size="13" fill="#5b6475">Build &gt; Pipelines &gt; Pipeline-Nummer</text>
+  <rect x="560" y="140" width="130" height="30" rx="6" fill="#fff8d6" stroke="#b7791f"/>
+  <text x="625" y="160" font-size="14" font-weight="bold" fill="#744210" text-anchor="middle">build</text>
+  <rect x="560" y="180" width="130" height="44" rx="22" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <circle cx="584" cy="202" r="9" fill="#2da160"/>
+  <text x="596" y="207" font-size="14" font-weight="bold" fill="#14683a">hallo-job</text>
+  <text x="700" y="160" font-size="13" fill="#744210">Stage = Spalte</text>
+  <text x="700" y="198" font-size="13" fill="#14683a">Job = Kapsel mit Status</text>
+  <text x="700" y="216" font-size="13" fill="#14683a">gr&#252;ner Punkt = passed</text>
+
+  <rect x="560" y="250" width="350" height="110" rx="8" fill="#1f2430"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#d6e4ff">
+    <text x="574" y="272">$ echo "Hallo von GitLab CI/CD"</text>
+    <text x="574" y="290" fill="#a7f3d0">Hallo von GitLab CI/CD</text>
+    <text x="574" y="308">$ pwd</text>
+    <text x="574" y="326" fill="#a7f3d0">/builds/training.tn1/pipeline-training</text>
+    <text x="574" y="348" fill="#a7f3d0">Job succeeded</text>
+  </g>
+
+  <!-- Pfeile -->
+  <g stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)" fill="none">
+    <path d="M470,155 C500,155 520,155 558,155"/>
+    <path d="M470,200 C500,200 520,200 558,200"/>
+    <path d="M470,300 C500,300 520,305 558,305"/>
+  </g>
+  <text x="40" y="408" font-size="14" fill="#1f2430"><tspan font-weight="bold" fill="#744210">Gelb</tspan> = Stage,  <tspan font-weight="bold" fill="#14683a">Gr&#252;n</tspan> = Jobname,  <tspan font-weight="bold" fill="#43308a">Lila</tspan> = Zuordnung zur Stage,  <tspan font-weight="bold" fill="#0b4a8a">Blau</tspan> = Befehle, die im Log erscheinen</text>
+</svg>

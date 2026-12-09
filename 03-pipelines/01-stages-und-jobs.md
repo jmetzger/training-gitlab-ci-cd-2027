@@ -16,6 +16,8 @@
   * Jobs **innerhalb einer Stage** laufen **parallel**
   * Die naechste Stage startet erst, wenn **alle** Jobs der vorigen Stage erfolgreich waren
 
+![Aufbau einer Pipeline](bilder/01-stages-aufbau.svg)
+
 ## Schritt 1: Eine Pipeline mit drei Stages
 
   * **Build** -> **Pipeline editor**, Inhalt ersetzen:
@@ -84,6 +86,8 @@ deploy-job   skipped
   * `deploy-job` wurde **uebersprungen** (skipped), weil die Stage davor nicht fehlerfrei war
   * Das Job-Log von `test-lint` endet mit `ERROR: Job failed: exit code 1`
 
+![Ein Job schlaegt fehl](bilder/02-job-fehlgeschlagen.svg)
+
 Ein Skript-Befehl, der mit einem Exit-Code ungleich 0 endet, laesst den Job fehlschlagen.
 
 ## Schritt 3: Fehler erlauben mit allow_failure
@@ -112,6 +116,8 @@ deploy-job   passed
 
   * Pipeline Status: **passed** (bei GitLab mit Warnhinweis)
   * `deploy-job` laeuft trotzdem
+
+![allow_failure](bilder/03-allow-failure.svg)
 
 ## Zusammenfassung
 

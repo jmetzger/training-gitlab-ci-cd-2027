@@ -2,23 +2,37 @@
 
 ![CI/CD auf einen Blick](bilder/cicd-ueberblick.svg)
 
-## Continuous Integration (CI)
+## Die Begriffe im Vergleich
 
-Jede Aenderung wird **sofort und automatisch** gebaut und getestet.
+| Begriff | Frage, die er beantwortet | Was passiert | Wer loest es aus |
+|---------|---------------------------|--------------|------------------|
+| **Continuous Integration (CI)** | Laesst sich die Aenderung bauen, und funktioniert sie noch? | Code bauen, Tests laufen lassen, Image oder Artefakt erzeugen | automatisch bei jedem Push |
+| **Continuous Delivery (CD)** | Ist das Ergebnis jederzeit bereit fuer die Produktion? | Das Ergebnis wird automatisch auf Testing und Staging ausgerollt. Nach Produktion geht es per **Klick** | Pipeline bis Staging, dann ein Mensch |
+| **Continuous Deployment (CD)** | Geht jede gruene Aenderung sofort live? | Wie Delivery, aber auch Produktion **ohne Klick** | komplett automatisch |
 
-  * Entwickler pushen oft und in kleinen Schritten
-  * Die Pipeline meldet in Minuten: Geht noch alles?
-  * Fehler werden gefunden, solange die Aenderung frisch ist
+Beide "CD" teilen sich die Abkuerzung. Der einzige Unterschied ist der letzte Schritt: **Klick oder kein Klick**.
 
-## Continuous Delivery und Continuous Deployment
+## Kleine Begriffe, die staendig vorkommen
 
-| | Delivery | Deployment |
-|---|----------|------------|
-| Ergebnis | jederzeit **releasefaehig** | jederzeit **live** |
-| Letzter Schritt in Produktion | bewusster **Klick** (manuell) | **automatisch** |
-| Voraussetzung | gute Tests | sehr gute Tests, Monitoring, schnelles Zurueckrollen |
+| Begriff | Bedeutung |
+|---------|-----------|
+| Pipeline | Die ganze Kette von Schritten, von Commit bis Deployment |
+| Stage | Ein Abschnitt der Pipeline (z. B. build, test, deploy). Die Jobs einer Stage laufen parallel |
+| Job | Ein einzelner Schritt mit Skript, z. B. "Tests ausfuehren" |
+| Build | Aus dem Quellcode etwas Lauffaehiges machen (kompilieren, Image bauen) |
+| Artefakt / Image | Das Ergebnis des Builds. Wird **einmal** gebaut und dann unveraendert ausgerollt |
+| Umgebung (Environment) | Ein Ziel fuer das Ausrollen: Testing, Staging, Produktion |
+| Deployment | Das Ausrollen eines Ergebnisses auf eine Umgebung |
+| Release | Eine freigegebene, benannte Version (z. B. 1.4.0) |
 
-In GitLab ist der Unterschied eine Zeile: `when: manual` am Deploy-Job (siehe Block 3).
+## Beispiel: Eine Aenderung von Anfang bis Ende
+
+  1. Du pushst eine Aenderung. **CI** startet: bauen, testen, Image `app:1.4.0` erzeugen.
+  2. Alles gruen: Das Image wird auf **Testing** ausgerollt, danach auf **Staging** (Kopie der Produktion).
+  3. **Delivery:** Die Pipeline wartet. Ein Mensch klickt auf "Deploy to production".
+  4. **Deployment:** Es gibt keinen Klick. Nach Staging geht dasselbe Image direkt nach Produktion.
+
+Dasselbe Image wandert durch alle Umgebungen. Es wird nie pro Umgebung neu gebaut, sonst testet man etwas anderes, als man ausliefert.
 
 ## Der Git Workflow
 

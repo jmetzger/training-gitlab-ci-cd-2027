@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="400" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Vom Push zum Job-Log</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Was passiert, wenn du eine Datei ins Repository schiebst</text>
+
+  <!-- 1 Entwickler -->
+  <rect x="30" y="110" width="170" height="120" rx="12" fill="#f4f6fa" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="115" y="142" font-size="17" font-weight="bold" fill="#1f2430" text-anchor="middle">Du</text>
+  <text x="115" y="166" font-size="14" fill="#1f2430" text-anchor="middle">&#228;nderst Code oder</text>
+  <text x="115" y="186" font-size="14" fill="#1f2430" text-anchor="middle">.gitlab-ci.yml</text>
+  <text x="115" y="210" font-size="13" fill="#5b6475" text-anchor="middle">Commit + Push</text>
+
+  <!-- 2 GitLab -->
+  <rect x="260" y="110" width="200" height="120" rx="12" fill="#fff3e8" stroke="#fc6d26" stroke-width="2"/>
+  <text x="360" y="142" font-size="17" font-weight="bold" fill="#1f2430" text-anchor="middle">GitLab</text>
+  <text x="360" y="166" font-size="14" fill="#1f2430" text-anchor="middle">findet .gitlab-ci.yml</text>
+  <text x="360" y="186" font-size="14" fill="#1f2430" text-anchor="middle">und legt eine Pipeline an</text>
+  <text x="360" y="210" font-size="13" fill="#9a3412" text-anchor="middle">Jobs warten in der Schlange</text>
+
+  <!-- 3 Runner -->
+  <rect x="520" y="110" width="200" height="120" rx="12" fill="#e1f0ff" stroke="#1f75cb" stroke-width="2"/>
+  <text x="620" y="142" font-size="17" font-weight="bold" fill="#0b4a8a" text-anchor="middle">Shared Runner</text>
+  <text x="620" y="166" font-size="14" fill="#1f2430" text-anchor="middle">holt sich einen Job</text>
+  <text x="620" y="186" font-size="14" fill="#1f2430" text-anchor="middle">und startet einen Container</text>
+  <text x="620" y="210" font-size="13" fill="#0b4a8a" text-anchor="middle">von GitLab betrieben</text>
+
+  <!-- 4 Container -->
+  <rect x="780" y="110" width="150" height="120" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="855" y="142" font-size="17" font-weight="bold" fill="#14683a" text-anchor="middle">Container</text>
+  <text x="855" y="166" font-size="14" fill="#1f2430" text-anchor="middle">image: ruby:3.1</text>
+  <text x="855" y="186" font-size="14" fill="#1f2430" text-anchor="middle">f&#252;hrt script: aus</text>
+  <text x="855" y="210" font-size="13" fill="#14683a" text-anchor="middle">danach gel&#246;scht</text>
+
+  <g stroke="#4a5568" stroke-width="2.5" marker-end="url(#pfeil)">
+    <line x1="202" y1="170" x2="258" y2="170"/>
+    <line x1="462" y1="170" x2="518" y2="170"/>
+    <line x1="722" y1="170" x2="778" y2="170"/>
+  </g>
+  <g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <circle cx="231" cy="146" r="12" fill="#6b4fbb"/><text x="231" y="151">1</text>
+    <circle cx="491" cy="146" r="12" fill="#6b4fbb"/><text x="491" y="151">2</text>
+    <circle cx="751" cy="146" r="12" fill="#6b4fbb"/><text x="751" y="151">3</text>
+  </g>
+
+  <!-- R&#252;ckweg -->
+  <path d="M855,232 L855,290 L360,290 L360,232" fill="none" stroke="#4a5568" stroke-width="2.5" marker-end="url(#pfeil)"/>
+  <circle cx="610" cy="290" r="12" fill="#6b4fbb"/>
+  <text x="610" y="295" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+
+  <g font-size="15" fill="#1f2430">
+    <text x="40" y="335"><tspan font-weight="bold" fill="#6b4fbb">1</tspan>  Der Push l&#246;st die Pipeline automatisch aus. Du musst nichts starten.</text>
+    <text x="40" y="358"><tspan font-weight="bold" fill="#6b4fbb">2</tspan>  Der Runner fragt bei GitLab nach Arbeit (er wird nicht von GitLab angerufen).</text>
+    <text x="40" y="381"><tspan font-weight="bold" fill="#6b4fbb">3</tspan>  Ohne image: l&#228;uft jeder Job im Standard-Image.   <tspan font-weight="bold" fill="#6b4fbb">4</tspan>  Log und Ergebnis gehen zur&#252;ck an GitLab.</text>
+  </g>
+</svg>

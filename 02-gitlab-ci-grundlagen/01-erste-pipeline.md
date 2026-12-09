@@ -13,6 +13,8 @@
   * Ein **Runner** fuehrt die Jobs aus. Auf gitlab.com stehen dafuer **Shared Runner** bereit,
     du musst nichts installieren
 
+![Vom Push zum Job-Log](bilder/01-vom-push-zum-job.svg)
+
 ## Schritt 1: Projekt anlegen
 
   * Bei gitlab.com einloggen
@@ -54,12 +56,18 @@ hallo-job:
 
   * Unten auf **Commit changes** klicken (Branch **main**)
 
+So wird aus der Datei eine Pipeline:
+
+![Von der Datei zur Pipeline](bilder/02-von-der-datei-zur-pipeline.svg)
+
 ## Schritt 3: Pipeline beobachten
 
   * Links: **Build** -> **Pipelines**
   * Die Pipeline laeuft automatisch an (Status: **running**, dann **passed**)
   * Auf die Pipeline-Nummer klicken -> du siehst den Job `hallo-job` in der Stage `build`
   * Auf den Job klicken -> das **Job-Log** oeffnet sich
+
+![Das Job-Log lesen](bilder/03-job-log-lesen.svg)
 
 Im Log siehst du (gekuerzt):
 
