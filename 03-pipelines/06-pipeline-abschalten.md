@@ -44,6 +44,7 @@ Welche Schreibweisen greifen (getestet, jeweils ein Commit auf `main`):
 | `Test skip-ci` (ohne Klammern) | laeuft normal |
 
   * Es zaehlen die eckigen Klammern. Ohne Klammern passiert nichts
+  * Auch der Titel eines Merge Requests kann `[skip ci]` enthalten (nur ab GitLab 19.5, nicht getestet)
   * Gross- und Kleinschreibung ist egal, zwischen den Woertern geht auch ein Bindestrich
 
 ## Schritt 3: Einen Push ueberspringen (optional)
@@ -116,24 +117,53 @@ Was sich dadurch aendert (per API getestet):
 
 Zum Wiedereinschalten denselben Schalter wieder anmachen.
 
-## Skip verbieten: Push Rule (Premium, nicht getestet)
+## Wer darf ueberspringen, und wie verbietet man es? (nicht getestet)
 
-Einen Schalter, der `[skip ci]` und `[ci skip]` wirkungslos macht, haben wir nicht gefunden.
-`workflow: rules` hilft nicht (getestet: der Commit mit `[skip ci]` wurde trotz der Regel `when: always` uebersprungen).
-Man kann es nur verbieten, mit einer **Push Rule**:
+Dieser Abschnitt stammt aus der GitLab-Doku und dem Quellcode (`lib/gitlab/ci/pipeline/chain/skip.rb`), wir haben ihn **nicht getestet**. Ein Free-Account hat die Funktionen nicht.
 
-  * Eine Push Rule prueft beim Push auf dem Server. Besteht ein Commit die Pruefung nicht, wird der ganze Push abgelehnt
-  * Push Rules gibt es laut Doku ab Premium. Auf unserem Free-Account liefert die API `404 Not Found`, deshalb ist dieser Abschnitt **nicht getestet**
-  * Einstellung (Klickweg aus der Doku): **Settings** -> **Repository** -> **Push rules**, Feld "Reject expression in commit messages":
+### Wer darf?
+
+  * Jeder, der pushen darf, kann `[skip ci]` in die Commit-Nachricht schreiben oder `-o ci.skip` angeben. Eine eigene Berechtigung dafuer gibt es nicht
+  * Auch der **Titel eines Merge Requests** zaehlt: steht dort `[skip ci]`, werden die Merge-Request-Pipelines uebersprungen (neu in GitLab 19.5, ab 19.7 allgemein verfuegbar). Ein MR im Merge Train wird dann aus dem Zug entfernt
+  * Das Muster im Quellcode lautet `/\[(ci[ _-]skip|skip[ _-]ci)\]/i`, genau wie unsere Tests gezeigt haben
+
+### Verbieten
+
+| Weg | Tarif | Wirkung |
+|---|---|---|
+| Pipeline Execution Policy mit `skip_ci` (ab 17.7) | Ultimate | Steuert, wer `[skip ci]` benutzen darf. Ohne das Schluesselwort `skip_ci` wird die Direktive ignoriert, also darf es keiner |
+| Scan Execution Policy mit `skip_ci` (ab 17.9) | Ultimate | Dasselbe fuer Pipelines mit erzwungenen Scans |
+| Server Hook | self-managed, alle Tarife | Bekommt die Push-Optionen als Umgebungsvariablen (`GIT_PUSH_OPTION_<i>`) und kann so z.B. `ci.skip` ablehnen (Schluss aus der Doku) |
+
+Beispiel aus der Doku: `[skip ci]` ist verboten, nur der Benutzer mit der ID 75 darf es:
 
 ```
-(?i)\[(ci[ _-]skip|skip[ _-]ci)\]
+skip_ci:
+  allowed: false
+  allowlist:
+    users:
+      - id: 75
 ```
 
-  * `(?i)` ignoriert Gross- und Kleinschreibung, `ci[ _-]skip` und `skip[ _-]ci` decken beide Reihenfolgen und die Trenner Leerzeichen, Unterstrich und Bindestrich ab. Die Klammern sind maskiert (`\[` und `\]`)
-  * Wirkung: `git commit -m "Doku angepasst [skip ci]"` und `git push` werden abgelehnt (Meldung sinngemaess "Commit message contains the forbidden pattern ..."). Die Nachricht aendern (`git commit --amend`) und neu pushen
-  * `git commit -m "skip-ci erklaert"` geht durch, weil die Klammern fehlen
-  * `git push -o ci.skip` erfasst die Push Rule nicht, sie prueft nur die Commit-Nachricht
+  * `workflow: rules` hilft nicht (getestet: der Commit mit `[skip ci]` wurde trotz der Regel `when: always` uebersprungen)
+
+### Weitere Direktiven
+
+  * `git push -o ci.skip` ueberspringt nur Branch-Pipelines, **keine** Merge-Request-Pipelines (Doku). Die Push-Option steht nicht in der Commit-Nachricht
+  * `git push -o ci.no_pipeline` erzeugt **gar keine** Pipeline, nicht einmal die leere mit Status `Skipped`. Die Policy-Einstellung dazu heisst `no_pipeline`
+  * `git push -o integrations.skip_ci` ueberspringt CI/CD-Integrationen wie Jenkins. `ci.skip` tut das nicht
+
+### Ab welcher GitLab-Version?
+
+| Funktion | Seit |
+|---|---|
+| Pipeline Execution Policy mit `skip_ci` | 17.7 |
+| Scan Execution Policy mit `skip_ci` | 17.9 |
+| `[skip ci]` im Titel eines Merge Requests | eingefuehrt in 19.5, allgemein verfuegbar ab 19.7 |
+
+  * Gelesen wurde die Doku zu **GitLab 19.7**. gitlab.com meldete beim Test `19.7.0-pre`
+  * 19.7 ist laut Doku noch "Upcoming release", ein offizielles Datum haben wir nicht gefunden. GitLab veroeffentlicht monatlich am dritten Donnerstag. Daraus folgt voraussichtlich **Donnerstag, 17.12.2026**
+  * Bei self-managed-Kunden mit aelterer Version kann der Merge-Request-Titel fehlen
 
 ## Welcher Weg wann?
 
@@ -143,7 +173,7 @@ Man kann es nur verbieten, mit einer **Push Rule**:
 | Einzelner Push ohne Pipeline, Nachricht sauber halten | `git push -o ci.skip` |
 | Bestimmte Branches dauerhaft ohne Pipeline | `workflow: rules` mit `when: never` |
 | Projekt stilllegen | CI/CD in den Projekt-Einstellungen ausschalten |
-| `[skip ci]` im Team verbieten | Push Rule auf die Commit-Nachricht (Premium) |
+| `[skip ci]` im Team verbieten | Pipeline Execution Policy `skip_ci` (Ultimate) |
 
 ## Hinweise
 
