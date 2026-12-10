@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Perl-Skripte nach GitLab CI umziehen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Die Skripte bleiben, nur der Aufrufer und die Umgebung aendern sich</text>
+
+  <text x="60" y="108" font-size="14" font-weight="bold" fill="#8a4b00">Jenkins</text>
+  <text x="520" y="108" font-size="14" font-weight="bold" fill="#4a3490">GitLab CI</text>
+
+  <rect x="40" y="120" width="400" height="56" rx="8" fill="#fff3e0" stroke="#e08a00" stroke-width="1.5"/>
+  <text x="54" y="143" font-size="13" font-weight="bold" fill="#1f2430">Agent mit installiertem Perl</text>
+  <text x="54" y="163" font-size="12.5" fill="#5b6475">Module von Hand per CPAN, jeder Agent ein bisschen anders</text>
+  <line x1="444" y1="148" x2="498" y2="148" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <rect x="502" y="120" width="418" height="56" rx="8" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="1.5"/>
+  <text x="516" y="143" font-size="13" font-weight="bold" fill="#1f2430">Perl-Image aus ci/Dockerfile + cpanfile</text>
+  <text x="516" y="163" font-size="12.5" fill="#5b6475">In der Registry, versioniert, jeder Job nutzt dasselbe</text>
+
+  <rect x="40" y="196" width="400" height="56" rx="8" fill="#fff3e0" stroke="#e08a00" stroke-width="1.5"/>
+  <text x="54" y="219" font-size="13" font-weight="bold" fill="#1f2430">$BUILD_NUMBER, $WORKSPACE, $GIT_COMMIT</text>
+  <text x="54" y="239" font-size="12.5" fill="#5b6475">Setzt Jenkins automatisch, die Skripte lesen sie</text>
+  <line x1="444" y1="224" x2="498" y2="224" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <rect x="502" y="196" width="418" height="56" rx="8" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="1.5"/>
+  <text x="516" y="219" font-size="13" font-weight="bold" fill="#1f2430">variables: BUILD_NUMBER: $CI_PIPELINE_IID ...</text>
+  <text x="516" y="239" font-size="12.5" fill="#5b6475">Gleiche Namen, neue Quelle: Skripte bleiben unveraendert</text>
+
+  <rect x="40" y="272" width="400" height="56" rx="8" fill="#fff3e0" stroke="#e08a00" stroke-width="1.5"/>
+  <text x="54" y="295" font-size="13" font-weight="bold" fill="#1f2430">sh 'perl ci/scripts/build.pl'</text>
+  <text x="54" y="315" font-size="12.5" fill="#5b6475">Je Stage ein Aufruf eines Skripts</text>
+  <line x1="444" y1="300" x2="498" y2="300" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <rect x="502" y="272" width="418" height="56" rx="8" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="1.5"/>
+  <text x="516" y="295" font-size="13" font-weight="bold" fill="#1f2430">script: - perl ci/scripts/build.pl</text>
+  <text x="516" y="315" font-size="12.5" fill="#5b6475">Je Job ein Aufruf, gemeinsame Basis per extends: .perl</text>
+
+  <rect x="40" y="348" width="400" height="56" rx="8" fill="#fff3e0" stroke="#e08a00" stroke-width="1.5"/>
+  <text x="54" y="371" font-size="13" font-weight="bold" fill="#1f2430">Workspace bleibt auf dem Agent</text>
+  <text x="54" y="391" font-size="12.5" fill="#5b6475">dist/ aus dem Build ist im Test einfach da</text>
+  <line x1="444" y1="376" x2="498" y2="376" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <rect x="502" y="348" width="418" height="56" rx="8" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="1.5"/>
+  <text x="516" y="371" font-size="13" font-weight="bold" fill="#1f2430">artifacts: paths: [dist/]</text>
+  <text x="516" y="391" font-size="12.5" fill="#5b6475">Jeder Job startet frisch, Dateien wandern als Artefakt</text>
+
+  <rect x="40" y="424" width="400" height="56" rx="8" fill="#fff3e0" stroke="#e08a00" stroke-width="1.5"/>
+  <text x="54" y="447" font-size="13" font-weight="bold" fill="#1f2430">junit 'report.xml'</text>
+  <text x="54" y="467" font-size="12.5" fill="#5b6475">Testergebnis im Jenkins-Build</text>
+  <line x1="444" y1="452" x2="498" y2="452" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <rect x="502" y="424" width="418" height="56" rx="8" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="1.5"/>
+  <text x="516" y="447" font-size="13" font-weight="bold" fill="#1f2430">artifacts: reports: junit: report.xml</text>
+  <text x="516" y="467" font-size="12.5" fill="#5b6475">Testergebnis im Tab Tests der Pipeline</text>
+</svg>

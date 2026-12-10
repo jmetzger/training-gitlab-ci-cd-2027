@@ -35,6 +35,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
 
   1. GitLab CI und Jenkins
      * [Jenkins und GitLab CI: Unterschiede, Jenkinsfile uebersetzen, Migration](08-gitlab-ci-jenkins/01-jenkins-und-gitlab-ci.md)
+     * [Uebung: Jenkins-Pipeline mit Perl-Skripten migrieren](08-gitlab-ci-jenkins/02-perl-pipeline-migrieren.md)
 
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)

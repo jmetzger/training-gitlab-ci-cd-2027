@@ -1,0 +1,30 @@
+pipeline {
+  agent { label 'perl' }
+
+  environment {
+    DEPLOY_TARGET = 'dev'
+  }
+
+  stages {
+    stage('Build') {
+      steps {
+        sh 'perl ci/scripts/build.pl'
+        archiveArtifacts artifacts: 'dist/**'
+      }
+    }
+    stage('Test') {
+      steps {
+        sh 'perl ci/scripts/test.pl'
+      }
+      post {
+        always { junit 'report.xml' }
+      }
+    }
+    stage('Deploy') {
+      when { branch 'main' }
+      steps {
+        sh 'perl ci/scripts/deploy.pl --target $DEPLOY_TARGET'
+      }
+    }
+  }
+}
