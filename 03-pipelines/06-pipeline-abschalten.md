@@ -33,6 +33,19 @@ hallo:
 
   * Die Pipeline taucht in der Liste auf, hat aber keine Jobs. Der Commit wird sichtbar als uebersprungen markiert
 
+Welche Schreibweisen greifen (getestet, jeweils ein Commit auf `main`):
+
+| Commit-Nachricht | Pipeline |
+|---|---|
+| `Test [skip ci]` | `Skipped` |
+| `Test [ci skip]` | `Skipped` |
+| `Test [SKIP CI]` | `Skipped` |
+| `Test [skip-ci]` | `Skipped` |
+| `Test skip-ci` (ohne Klammern) | laeuft normal |
+
+  * Es zaehlen die eckigen Klammern. Ohne Klammern passiert nichts
+  * Gross- und Kleinschreibung ist egal, zwischen den Woertern geht auch ein Bindestrich
+
 ## Schritt 3: Einen Push ueberspringen (optional)
 
 Mit einem lokalen Klon des Projekts:
@@ -103,6 +116,25 @@ Was sich dadurch aendert (per API getestet):
 
 Zum Wiedereinschalten denselben Schalter wieder anmachen.
 
+## Skip verbieten: Push Rule (Premium, nicht getestet)
+
+Einen Schalter, der `[skip ci]` und `[ci skip]` wirkungslos macht, haben wir nicht gefunden.
+`workflow: rules` hilft nicht (getestet: der Commit mit `[skip ci]` wurde trotz der Regel `when: always` uebersprungen).
+Man kann es nur verbieten, mit einer **Push Rule**:
+
+  * Eine Push Rule prueft beim Push auf dem Server. Besteht ein Commit die Pruefung nicht, wird der ganze Push abgelehnt
+  * Push Rules gibt es laut Doku ab Premium. Auf unserem Free-Account liefert die API `404 Not Found`, deshalb ist dieser Abschnitt **nicht getestet**
+  * Einstellung (Klickweg aus der Doku): **Settings** -> **Repository** -> **Push rules**, Feld "Reject expression in commit messages":
+
+```
+(?i)\[(ci[ _-]skip|skip[ _-]ci)\]
+```
+
+  * `(?i)` ignoriert Gross- und Kleinschreibung, `ci[ _-]skip` und `skip[ _-]ci` decken beide Reihenfolgen und die Trenner Leerzeichen, Unterstrich und Bindestrich ab. Die Klammern sind maskiert (`\[` und `\]`)
+  * Wirkung: `git commit -m "Doku angepasst [skip ci]"` und `git push` werden abgelehnt (Meldung sinngemaess "Commit message contains the forbidden pattern ..."). Die Nachricht aendern (`git commit --amend`) und neu pushen
+  * `git commit -m "skip-ci erklaert"` geht durch, weil die Klammern fehlen
+  * `git push -o ci.skip` erfasst die Push Rule nicht, sie prueft nur die Commit-Nachricht
+
 ## Welcher Weg wann?
 
 | Wunsch | Weg |
@@ -111,6 +143,7 @@ Zum Wiedereinschalten denselben Schalter wieder anmachen.
 | Einzelner Push ohne Pipeline, Nachricht sauber halten | `git push -o ci.skip` |
 | Bestimmte Branches dauerhaft ohne Pipeline | `workflow: rules` mit `when: never` |
 | Projekt stilllegen | CI/CD in den Projekt-Einstellungen ausschalten |
+| `[skip ci]` im Team verbieten | Push Rule auf die Commit-Nachricht (Premium) |
 
 ## Hinweise
 
