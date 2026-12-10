@@ -1,5 +1,7 @@
 # Uebung: Unit Tests im GitLab Merge Request Dashboard
 
+![Unit Tests im Merge Request](bilder/unit-tests-im-merge-request.svg)
+
 ## Hintergrund
 
 GitLab kann Test-Ergebnisse direkt im **Merge Request Dashboard** anzeigen -
@@ -214,10 +216,6 @@ Auf einen Test klicken zeigt den genauen Fehler:
 assert False is True
  +  where False = is_even(4)
 ```
-
-Im "Changes"-Tab des MR sind die geaenderten Zeilen in `calculator.py`
-mit dem Coverage-Status annotiert - Zeile 16 ist rot markiert, da der Bug
-dazu fuehrt dass ein Code-Pfad nicht korrekt durchlaufen wird.
 
 ## Schritt 7: Bug fixen
 

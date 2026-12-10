@@ -67,6 +67,14 @@ Konsequenz fuers Material: modular vorbereiten, nicht vorab kuerzen.
 README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vorschlagen, dann Block fuer Block Inhalte schreiben und auf gitlab.com testen.
 
 ## Teststand (intern, nicht in die README)
-- Getestet auf gitlab.com (training.tn1): Block 2, 3, 4 (Tags, stuck Job), 5, 6, 7 (inkl. Environments und 02-deploy-per-ssh gegen die Bastion-VM), 8 (Jenkinsfile-Uebersetzung inkl. Fehlerfall).
-- Aus anderen Repos uebernommen, noch ungetestet: 07-gitlab-ci-docker/01-image-bauen-und-registry.md, bonus/*.
+- Getestet auf gitlab.com (training.tn1): Block 2, 3, 4 (Tags, stuck Job), 5, 6, 7 (inkl. Environments und 02-deploy-per-ssh gegen die Bastion-VM, 01-image-bauen-und-registry), 8 (Jenkinsfile-Uebersetzung inkl. Fehlerfall), Bonus (Unit Tests im MR inkl. Bug und Fix, FastAPI-Image inkl. docker run, Trivy inkl. Fehlerfall CRITICAL).
+- Befund Trivy: trivy v0.45.1 gibt es beim Download nicht mehr (404), Seite nutzt jetzt trivy v0.77.0 und crane v0.22.1. Feste Versionen ab und zu anheben.
+- Nicht getestet: der Klick auf Merge im MR (Unit-Test-Uebung, Schritt 9).
 - Klickwege in der Weboberflaeche teilweise nur nach Doku beschrieben (z.B. Operate > Environments).
+
+## Stand 2026-12-10
+- Alle Seiten (Block 1-8 und Bonus) haben eine SVG-Grafik und sind auf gitlab.com getestet. Kurse: 10./11.12. und 17./18.12.2026.
+- Offen:
+  - Guacamole-Zugaenge fuer 10./11.12. sind per Mail eingetroffen (2026-12-09), Desktop-Ordner/pCloud dafuer noch nicht angelegt.
+  - Bastion-VM `client-sab` laeuft noch (Kosten); Abbau nur nach Freigabe des Trainers (`destroy-client.sh sab`).
+  - Klickwege in der Weboberflaeche nur nach Doku (Operate > Environments, Settings > CI/CD > Runners, Variables-Typ File).

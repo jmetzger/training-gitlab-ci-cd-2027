@@ -1,5 +1,7 @@
 # GitLab CI/CD - Docker Image bauen und in Registry pushen
 
+![Image bauen und in die Registry legen](bilder/image-bauen-und-registry.svg)
+
 ## Ziel
 
   * Ein Docker-Image mit GitLab CI/CD automatisch bauen
