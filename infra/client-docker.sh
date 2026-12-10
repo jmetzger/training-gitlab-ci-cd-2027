@@ -40,6 +40,10 @@ systemctl restart ssh
 apt-get update
 apt-get install -y docker.io docker-compose-v2 tree curl
 systemctl enable --now docker
+
+# kubectl und helm (fuer Uebungen mit dem Kubernetes-Runner)
+snap install --classic kubectl
+snap install --classic helm
 for USER in $USERS
 do
   usermod -aG docker $USER

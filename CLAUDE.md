@@ -67,7 +67,7 @@ Konsequenz fuers Material: modular vorbereiten, nicht vorab kuerzen.
 README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vorschlagen, dann Block fuer Block Inhalte schreiben und auf gitlab.com testen.
 
 ## Teststand (intern, nicht in die README)
-- Getestet auf gitlab.com (training.tn1): Block 2, 3, 4 (Tags, stuck Job), 5, 6, 7 (inkl. Environments und 02-deploy-per-ssh gegen die Bastion-VM, 01-image-bauen-und-registry), 8 (Jenkinsfile-Uebersetzung inkl. Fehlerfall; Perl-Pipeline-Migration inkl. Fehlerfall GIT_COMMIT fehlt, Testprojekt training.tn1/t-perl-migration), Bonus (Unit Tests im MR inkl. Bug und Fix, FastAPI-Image inkl. docker run, Trivy inkl. Fehlerfall CRITICAL, Zertifikat pruefen inkl. Fehlerfall expired.badssl.com und Gegenprobe gitlab.com; Testprojekt training.tn1/t-zertifikat, TICKET_TOKEN laeuft am 2026-12-20 ab).
+- Getestet auf gitlab.com (training.tn1): Block 2, 3, 4 (Tags, stuck Job, Kubernetes-Runner per Helm auf DOKS sab-training als tln1), 5, 6, 7 (inkl. Environments und 02-deploy-per-ssh gegen die Bastion-VM, 01-image-bauen-und-registry), 8 (Jenkinsfile-Uebersetzung inkl. Fehlerfall; Perl-Pipeline-Migration inkl. Fehlerfall GIT_COMMIT fehlt, Testprojekt training.tn1/t-perl-migration), Bonus (Unit Tests im MR inkl. Bug und Fix, FastAPI-Image inkl. docker run, Trivy inkl. Fehlerfall CRITICAL, Zertifikat pruefen inkl. Fehlerfall expired.badssl.com und Gegenprobe gitlab.com; Testprojekt training.tn1/t-zertifikat, TICKET_TOKEN laeuft am 2026-12-20 ab).
 - Befund Trivy: trivy v0.45.1 gibt es beim Download nicht mehr (404), Seite nutzt jetzt trivy v0.77.0 und crane v0.22.1. Feste Versionen ab und zu anheben.
 - Nicht getestet: der Klick auf Merge im MR (Unit-Test-Uebung, Schritt 9).
 - Klickwege in der Weboberflaeche teilweise nur nach Doku beschrieben (z.B. Operate > Environments).
@@ -75,6 +75,7 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 ## Stand 2026-12-10
 - Alle Seiten (Block 1-8 und Bonus) haben eine SVG-Grafik und sind auf gitlab.com getestet. Kurse: 10./11.12. und 17./18.12.2026.
 - Offen:
+  - DOKS-Cluster `sab-training` (3 Nodes s-4vcpu-8gb, fra1) laeuft seit 2026-12-10 (Kosten); Abbau nur nach Freigabe: `destroy-doks-cluster.sh sab`. Kubeconfig liegt auf client-sab unter /tmp/config, kubectl und helm dort per snap nachinstalliert (Template infra/client-docker.sh ergaenzt).
   - Guacamole-Zugaenge fuer 10./11.12. sind per Mail eingetroffen (2026-12-09), Desktop-Ordner/pCloud dafuer noch nicht angelegt.
   - Bastion-VM `client-sab` laeuft noch (Kosten); Abbau nur nach Freigabe des Trainers (`destroy-client.sh sab`).
   - Klickwege in der Weboberflaeche nur nach Doku (Operate > Environments, Settings > CI/CD > Runners, Variables-Typ File).
