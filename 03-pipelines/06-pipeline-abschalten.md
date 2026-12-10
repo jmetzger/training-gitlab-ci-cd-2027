@@ -165,6 +165,19 @@ skip_ci:
   * 19.7 ist laut Doku noch "Upcoming release", ein offizielles Datum haben wir nicht gefunden. GitLab veroeffentlicht monatlich am dritten Donnerstag. Daraus folgt voraussichtlich **Donnerstag, 17.12.2026**
   * Bei self-managed-Kunden mit aelterer Version kann der Merge-Request-Titel fehlen
 
+### Quellen
+
+  * Pipeline ueberspringen (`[skip ci]`, `[ci skip]`, MR-Titel, Hinweis auf die Policies): https://docs.gitlab.com/ci/pipelines/
+  * Push-Optionen (`ci.skip`, `ci.no_pipeline`, `integrations.skip_ci`): https://docs.gitlab.com/topics/git/commit/
+  * Merge-Request-Pipelines: https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/
+  * Pipeline Execution Policies, Abschnitt `skip_ci` und `no_pipeline` (Ultimate): https://docs.gitlab.com/user/application_security/policies/pipeline_execution_policies/
+  * Scan Execution Policies, Abschnitt `skip_ci`: https://docs.gitlab.com/user/application_security/policies/scan_execution_policies/
+  * Server Hooks (self-managed): https://docs.gitlab.com/administration/server_hooks/
+  * CI/CD im Projekt ausschalten: https://docs.gitlab.com/user/project/settings/
+  * Release-Rhythmus (dritter Donnerstag): https://docs.gitlab.com/policy/maintenance/
+  * GitLab 19.7 (noch "Upcoming release"): https://docs.gitlab.com/releases/19/gitlab-19-7-released/
+  * Quellcode, Muster und Bedingungen fuer das Ueberspringen: https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/pipeline/chain/skip.rb
+
 ## Welcher Weg wann?
 
 | Wunsch | Weg |
