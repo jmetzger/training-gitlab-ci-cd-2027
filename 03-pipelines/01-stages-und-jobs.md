@@ -24,6 +24,7 @@
 
 ```
 stages:
+  - pretest
   - build
   - test
   - deploy
@@ -35,7 +36,7 @@ build-job:
     - sleep 5
 
 test-unit:
-  stage: test
+  stage: pretest
   script:
     - echo "Unit-Tests laufen ..."
     - sleep 3
@@ -45,6 +46,12 @@ test-lint:
   script:
     - echo "Lint laeuft ..."
     - sleep 3
+
+test-security:
+  stage: test
+  script:
+    - echo "Security Test laeuft ..."
+    - sleep 10
 
 deploy-job:
   stage: deploy
