@@ -68,6 +68,14 @@ mit-override:
     - echo "Pipeline-ID = $CI_PIPELINE_ID"
     - echo "MY_SECRET gesetzt = ${MY_SECRET:+ja}"
     - echo "MY_SECRET Wert = $MY_SECRET"
+
+# Variablen aus Settings -> CICD -> können nicht überschrieben werden 
+cicd-variable:
+  stage: test
+  variables: 
+    MY_SECRET: "neu neu neu"
+  script:
+    - echo "MY_SECRET Wert = $MY_SECRET"
 ```
 
   * Committen und beide Job-Logs oeffnen
@@ -90,6 +98,13 @@ Projekt = pipeline-training
 Pipeline-ID = 3174422478
 MY_SECRET gesetzt = ja
 MY_SECRET Wert = [MASKED]
+```
+
+Log von `cicd-variable`:
+
+```
+$ echo "MY_SECRET Wert = $MY_SECRET"
+MY_SECRET Wert = geheim12345
 ```
 
 ![Job-Variable schlaegt globale Variable](bilder/05-variable-ueberschreiben.svg)
