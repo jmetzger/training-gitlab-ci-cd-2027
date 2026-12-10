@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="450" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Pipeline abschalten: vier Wege, vom Commit bis zum Projekt</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Je gr&#246;&#223;er die Reichweite, desto mehr wird gestoppt</text>
+
+  <line x1="40" y1="102" x2="918" y2="102" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <text x="44" y="90" font-size="12" fill="#5b6475" font-weight="bold">ein Commit</text>
+  <text x="890" y="90" font-size="12" fill="#5b6475" font-weight="bold" text-anchor="end">ganzes Projekt</text>
+
+  <!-- 1 skip ci -->
+  <rect x="40" y="116" width="205" height="290" rx="10" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="54" y="142" font-size="14" font-weight="bold" fill="#244fa0">1  [skip ci]</text>
+  <text x="54" y="168" font-size="12" font-weight="bold" fill="#1f2430">Reichweite</text>
+  <text x="54" y="186" font-size="12" fill="#1f2430">ein einzelner Commit</text>
+  <text x="54" y="214" font-size="12" font-weight="bold" fill="#1f2430">Wo</text>
+  <text x="54" y="232" font-size="11.5" fill="#1f2430">Commit-Nachricht</text>
+  <text x="54" y="250" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">Doku [skip ci]</text>
+  <text x="54" y="278" font-size="12" font-weight="bold" fill="#1f2430">Ergebnis</text>
+  <text x="54" y="296" font-size="12" fill="#1f2430">Pipeline mit Status</text>
+  <text x="54" y="314" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">skipped</text>
+  <text x="54" y="342" font-size="12" font-weight="bold" fill="#1f2430">Typisch</text>
+  <text x="54" y="360" font-size="12" fill="#1f2430">nur Doku ge&#228;ndert</text>
+
+  <!-- 2 push option -->
+  <rect x="265" y="116" width="205" height="290" rx="10" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="279" y="142" font-size="14" font-weight="bold" fill="#244fa0">2  Push-Option</text>
+  <text x="279" y="168" font-size="12" font-weight="bold" fill="#1f2430">Reichweite</text>
+  <text x="279" y="186" font-size="12" fill="#1f2430">ein einzelner Push</text>
+  <text x="279" y="214" font-size="12" font-weight="bold" fill="#1f2430">Wo</text>
+  <text x="279" y="232" font-size="11.5" fill="#1f2430">beim Push</text>
+  <text x="279" y="250" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">git push -o ci.skip</text>
+  <text x="279" y="278" font-size="12" font-weight="bold" fill="#1f2430">Ergebnis</text>
+  <text x="279" y="296" font-size="12" fill="#1f2430">Pipeline mit Status</text>
+  <text x="279" y="314" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">skipped</text>
+  <text x="279" y="342" font-size="12" font-weight="bold" fill="#1f2430">Typisch</text>
+  <text x="279" y="360" font-size="12" fill="#1f2430">Commit-Nachricht bleibt</text>
+  <text x="279" y="378" font-size="12" fill="#1f2430">sauber</text>
+
+  <!-- 3 workflow rules -->
+  <rect x="490" y="116" width="205" height="290" rx="10" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="2"/>
+  <text x="504" y="142" font-size="14" font-weight="bold" fill="#4a3490">3  workflow: rules</text>
+  <text x="504" y="168" font-size="12" font-weight="bold" fill="#1f2430">Reichweite</text>
+  <text x="504" y="186" font-size="12" fill="#1f2430">alle Branches, auf die</text>
+  <text x="504" y="204" font-size="12" fill="#1f2430">die Regel zutrifft</text>
+  <text x="504" y="232" font-size="12" font-weight="bold" fill="#1f2430">Wo</text>
+  <text x="504" y="250" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">.gitlab-ci.yml</text>
+  <text x="504" y="278" font-size="12" font-weight="bold" fill="#1f2430">Ergebnis</text>
+  <text x="504" y="296" font-size="12" fill="#1f2430">gar keine Pipeline,</text>
+  <text x="504" y="314" font-size="12" fill="#1f2430">auch nicht im MR</text>
+  <text x="504" y="342" font-size="12" font-weight="bold" fill="#1f2430">Typisch</text>
+  <text x="504" y="360" font-size="12" fill="#1f2430">feature/* ausschlie&#223;en</text>
+
+  <!-- 4 CI/CD aus -->
+  <rect x="715" y="116" width="205" height="290" rx="10" fill="#fdecea" stroke="#d9534f" stroke-width="2"/>
+  <text x="729" y="142" font-size="14" font-weight="bold" fill="#8f1d1a">4  CI/CD aus</text>
+  <text x="729" y="168" font-size="12" font-weight="bold" fill="#1f2430">Reichweite</text>
+  <text x="729" y="186" font-size="12" fill="#1f2430">das ganze Projekt</text>
+  <text x="729" y="214" font-size="12" font-weight="bold" fill="#1f2430">Wo</text>
+  <text x="729" y="232" font-size="11.5" fill="#1f2430">Settings &gt; General &gt;</text>
+  <text x="729" y="250" font-size="11.5" fill="#1f2430">Visibility, project features</text>
+  <text x="729" y="278" font-size="12" font-weight="bold" fill="#1f2430">Ergebnis</text>
+  <text x="729" y="296" font-size="12" fill="#1f2430">Pipelines, Jobs, Variables</text>
+  <text x="729" y="314" font-size="12" fill="#1f2430">gesperrt (403)</text>
+  <text x="729" y="342" font-size="12" font-weight="bold" fill="#1f2430">Typisch</text>
+  <text x="729" y="360" font-size="12" fill="#1f2430">Projekt stilllegen</text>
+</svg>

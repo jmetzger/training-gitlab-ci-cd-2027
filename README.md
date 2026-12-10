@@ -18,6 +18,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [Rules: Wann laeuft ein Job?](03-pipelines/03-rules.md)
      * [Needs: Jobs ohne Stage-Wartezeit starten](03-pipelines/04-needs.md)
      * [Pipeline Trigger und Parameter](03-pipelines/05-trigger-und-parameter.md)
+     * [Pipeline abschalten](03-pipelines/06-pipeline-abschalten.md)
 
   1. GitLab Runner
      * [Runner, Executors und Tags (stuck Job)](04-gitlab-runner/01-runner-und-tags.md)
