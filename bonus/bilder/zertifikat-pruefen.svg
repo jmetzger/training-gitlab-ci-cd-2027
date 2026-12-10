@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Zertifikat pr&#252;fen, bevor deployt wird</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Der Job liest das Zertifikat direkt von der Zieladresse. Bei Ablauf stoppt das Deploy und ein Ticket entsteht.</text>
+
+  <text x="125" y="100" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Zieladresse</text>
+  <text x="365" y="100" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage pretest</text>
+  <text x="605" y="100" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage deploy</text>
+  <text x="835" y="100" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage ticket</text>
+
+  <!-- Zeile 1: Zertifikat gueltig -->
+  <text x="40" y="124" font-size="14" font-weight="bold" fill="#14683a">Fall 1: Zertifikat g&#252;ltig</text>
+  <rect x="40" y="134" width="170" height="80" rx="10" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="54" y="160" font-size="14" font-weight="bold" fill="#1f2430">gitlab.com</text>
+  <text x="54" y="180" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">Port 443</text>
+  <text x="54" y="198" font-size="11.5" fill="#5b6475">l&#228;uft bis Mai 2027</text>
+  <line x1="212" y1="174" x2="268" y2="174" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <rect x="270" y="134" width="190" height="80" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="284" y="158" font-size="14" font-weight="bold" fill="#14683a">cert-check</text>
+  <text x="284" y="178" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">will not expire</text>
+  <text x="284" y="198" font-size="12" font-weight="bold" fill="#14683a">success</text>
+  <line x1="462" y1="174" x2="518" y2="174" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <rect x="520" y="134" width="170" height="80" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="534" y="158" font-size="14" font-weight="bold" fill="#14683a">deploy</text>
+  <text x="534" y="178" font-size="11.5" fill="#1f2430">l&#228;uft durch</text>
+  <text x="534" y="198" font-size="12" font-weight="bold" fill="#14683a">success</text>
+  <rect x="750" y="134" width="170" height="80" rx="10" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="764" y="158" font-size="14" font-weight="bold" fill="#5b6475">cert-ticket</text>
+  <text x="764" y="178" font-size="11.5" fill="#5b6475">nur bei Fehler</text>
+  <text x="764" y="198" font-size="12" font-weight="bold" fill="#5b6475">skipped</text>
+
+  <!-- Zeile 2: Zertifikat laeuft ab -->
+  <text x="40" y="284" font-size="14" font-weight="bold" fill="#8f1d1a">Fall 2: Zertifikat l&#228;uft in weniger als 14 Tagen ab</text>
+  <rect x="40" y="294" width="170" height="80" rx="10" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="54" y="320" font-size="14" font-weight="bold" fill="#1f2430">expired.badssl.com</text>
+  <text x="54" y="340" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">Port 443</text>
+  <text x="54" y="358" font-size="11.5" fill="#5b6475">abgelaufen seit 2015</text>
+  <line x1="212" y1="334" x2="268" y2="334" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <rect x="270" y="294" width="190" height="80" rx="10" fill="#fdecea" stroke="#d9534f" stroke-width="2"/>
+  <text x="284" y="318" font-size="14" font-weight="bold" fill="#8f1d1a">cert-check</text>
+  <text x="284" y="338" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">Certificate will expire</text>
+  <text x="284" y="358" font-size="12" font-weight="bold" fill="#8f1d1a">failed (Exit 1)</text>
+  <line x1="462" y1="334" x2="518" y2="334" stroke="#9aa3b2" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#pfeil)"/>
+  <rect x="520" y="294" width="170" height="80" rx="10" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="534" y="318" font-size="14" font-weight="bold" fill="#5b6475">deploy</text>
+  <text x="534" y="338" font-size="11.5" fill="#5b6475">wird nicht erreicht</text>
+  <text x="534" y="358" font-size="12" font-weight="bold" fill="#5b6475">skipped</text>
+  <rect x="750" y="294" width="170" height="80" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="764" y="318" font-size="14" font-weight="bold" fill="#14683a">cert-ticket</text>
+  <text x="764" y="338" font-size="11.5" fill="#1f2430">legt ein Issue an</text>
+  <text x="764" y="358" font-size="12" font-weight="bold" fill="#14683a">success</text>
+  <path d="M365,376 L365,398 L835,398 L835,378" fill="none" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <text x="600" y="392" font-size="11.5" fill="#5b6475" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace">rules: when: on_failure</text>
+
+  <rect x="40" y="420" width="880" height="72" rx="10" fill="#fff8e6" stroke="#e0a800" stroke-width="2"/>
+  <text x="56" y="444" font-size="13" font-weight="bold" fill="#8a6200">Merken</text>
+  <text x="56" y="464" font-size="12.5" fill="#1f2430">Das Zertifikat muss nicht bei dir liegen: openssl s_client liest, was die Zieladresse ausliefert.</text>
+  <text x="56" y="482" font-size="12.5" fill="#1f2430">Der Shared Runner erreicht nur &#246;ffentliche Ziele. F&#252;r interne Adressen braucht es einen eigenen Runner.</text>
+</svg>

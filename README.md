@@ -40,3 +40,4 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
      * [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
      * [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)
+     * [Zertifikat pruefen, bevor deployt wird](bonus/08-zertifikat-pruefen.md)
