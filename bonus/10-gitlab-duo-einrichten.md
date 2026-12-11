@@ -1,5 +1,7 @@
 # GitLab Duo einrichten: Fix CI/CD Pipeline Flow aktivieren
 
+![GitLab Duo repariert eine kaputte Pipeline](bilder/duo-fix-pipeline.svg)
+
 ## Hintergrund
 
 GitLab Duo ist kein Schluesselwort in der `.gitlab-ci.yml`. Duo laeuft neben der Pipeline:
@@ -20,7 +22,10 @@ Voraussetzungen:
 
 ## Schritt 2: Flow aktivieren
 
+![Duo-Flow in der Gruppe einschalten](bilder/duo-einstellung.svg)
+
 Standardmaessig ist nur "Code Review" angehakt. Der Flow, den wir brauchen, ist aus.
+So sieht die Seite in der Oberflaeche aus:
 
 ![Foundational flows: Fix CI/CD Pipeline ist standardmaessig nicht angehakt](bilder/duo-foundational-flows.png)
 
