@@ -8,6 +8,8 @@
 
 ## Die Kurzfassung
 
+![YAML: | gegen >](bilder/14-yaml-literal-folded.svg)
+
 | Zeichen | Name | Zeilenumbrueche | Merksatz |
 |---------|------|-----------------|----------|
 | `\|` | literal | bleiben erhalten | "Pipe" = Rohr: der Text kommt genau so raus, wie er drinsteht |

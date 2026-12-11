@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="440" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">YAML: | gegen &gt;</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Gleicher Text, anderes Zeichen, anderes Ergebnis</text>
+
+  <text x="40" y="104" font-size="13" font-weight="bold" fill="#5b6475">Das schreibst du</text>
+  <text x="640" y="104" font-size="13" font-weight="bold" fill="#5b6475">Das bekommt der Runner</text>
+
+  <!-- Zeile 1: literal -->
+  <rect x="30" y="115" width="400" height="125" rx="12" fill="#e1f0ff" stroke="#1f75cb" stroke-width="2"/>
+  <text x="46" y="140" font-size="16" font-weight="bold" fill="#0b4a8a">| literal: Umbr&#252;che bleiben</text>
+  <rect x="46" y="152" width="368" height="76" rx="8" fill="#1f2430"/>
+  <g xml:space="preserve" font-family="Consolas, Menlo, monospace" font-size="14" fill="#d6e4ff">
+    <text x="60" y="174">script: |</text>
+    <text x="60" y="194">  echo "a"</text>
+    <text x="60" y="214">  echo "b"</text>
+  </g>
+  <path d="M432,177 L538,177" stroke="#4a5568" stroke-width="2.5" fill="none" marker-end="url(#pfeil)"/>
+  <rect x="540" y="115" width="390" height="125" rx="12" fill="#f8f9fb" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="556" y="140" font-size="16" font-weight="bold" fill="#1f2430">Zwei Zeilen</text>
+  <rect x="556" y="152" width="358" height="76" rx="8" fill="#1f2430"/>
+  <g xml:space="preserve" font-family="Consolas, Menlo, monospace" font-size="14" fill="#a7f3d0">
+    <text x="570" y="180">echo "a"</text>
+    <text x="570" y="204">echo "b"</text>
+  </g>
+
+  <!-- Zeile 2: folded -->
+  <rect x="30" y="255" width="400" height="125" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="46" y="280" font-size="16" font-weight="bold" fill="#14683a">&gt; folded: Zeilen werden verbunden</text>
+  <rect x="46" y="292" width="368" height="76" rx="8" fill="#1f2430"/>
+  <g xml:space="preserve" font-family="Consolas, Menlo, monospace" font-size="14" fill="#d6e4ff">
+    <text x="60" y="314">script: &gt;</text>
+    <text x="60" y="334">  echo "a"</text>
+    <text x="60" y="354">  echo "b"</text>
+  </g>
+  <path d="M432,317 L538,317" stroke="#4a5568" stroke-width="2.5" fill="none" marker-end="url(#pfeil)"/>
+  <rect x="540" y="255" width="390" height="125" rx="12" fill="#fff3e8" stroke="#fc6d26" stroke-width="2"/>
+  <text x="556" y="280" font-size="16" font-weight="bold" fill="#9a3412">Eine Zeile (Achtung!)</text>
+  <rect x="556" y="292" width="358" height="76" rx="8" fill="#1f2430"/>
+  <g xml:space="preserve" font-family="Consolas, Menlo, monospace" font-size="14" fill="#fcd9b6">
+    <text x="570" y="326">echo "a" echo "b"</text>
+    <text x="570" y="350" font-size="12" fill="#a7b0c0">echo gibt: a echo b</text>
+  </g>
+
+  <text x="480" y="412" font-size="14" fill="#1f2430" text-anchor="middle">Skripte mit <tspan font-weight="bold">|</tspan>, lange Einzelbefehle mit <tspan font-weight="bold">&gt;</tspan>. Mehrere Befehle nie mit &gt;.</text>
+  <text x="480" y="430" font-size="12" fill="#5b6475" text-anchor="middle">Mit - am Ende (|- oder &gt;-) entf&#228;llt der letzte Zeilenumbruch</text>
+</svg>
