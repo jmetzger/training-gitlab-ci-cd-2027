@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="440" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Zwei Zeiten pro Job: Warten und Laufen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Eine &#8222;langsame Pipeline&#8220; hat zwei m&#246;gliche Ursachen. Die Zahl sagt dir, welche.</text>
+
+  <!-- Zeitachse -->
+  <line x1="40" y1="170" x2="920" y2="170" stroke="#9aa3b2" stroke-width="2" marker-end="url(#pfeil)"/>
+  <text x="880" y="192" font-size="12" fill="#5b6475">Zeit</text>
+
+  <!-- Marker -->
+  <line x1="80" y1="108" x2="80" y2="176" stroke="#9aa3b2" stroke-dasharray="4 4"/>
+  <line x1="460" y1="108" x2="460" y2="176" stroke="#9aa3b2" stroke-dasharray="4 4"/>
+  <line x1="820" y1="108" x2="820" y2="176" stroke="#9aa3b2" stroke-dasharray="4 4"/>
+  <text x="80" y="100" font-size="12" text-anchor="middle" fill="#1f2430">Job wird erzeugt</text>
+  <text x="80" y="214" font-size="11.5" text-anchor="middle" fill="#5b6475" font-family="Consolas, Menlo, monospace">pending</text>
+  <text x="460" y="100" font-size="12" text-anchor="middle" fill="#1f2430">Runner &#252;bernimmt</text>
+  <text x="460" y="214" font-size="11.5" text-anchor="middle" fill="#5b6475" font-family="Consolas, Menlo, monospace">running</text>
+  <text x="820" y="100" font-size="12" text-anchor="middle" fill="#1f2430">Job fertig</text>
+  <text x="820" y="214" font-size="11.5" text-anchor="middle" fill="#5b6475" font-family="Consolas, Menlo, monospace">success</text>
+
+  <!-- Balken -->
+  <rect x="80" y="130" width="380" height="30" rx="6" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="270" y="151" font-size="13" font-weight="bold" text-anchor="middle" fill="#8a5300">queued_duration</text>
+  <rect x="460" y="130" width="360" height="30" rx="6" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="640" y="151" font-size="13" font-weight="bold" text-anchor="middle" fill="#14683a">duration</text>
+
+  <!-- Ursachen links -->
+  <rect x="40" y="250" width="420" height="150" rx="12" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="56" y="276" font-size="15" font-weight="bold" fill="#8a5300">Hohe Wartezeit: der Runner ist das Problem</text>
+  <text x="56" y="302" font-size="13" fill="#1f2430">&#8226; zu wenige Runner oder concurrent zu klein</text>
+  <text x="56" y="324" font-size="13" fill="#1f2430">&#8226; Tag passt zu keinem Runner (stuck)</text>
+  <text x="56" y="346" font-size="13" fill="#1f2430">&#8226; Runner offline oder dem Projekt nicht zugewiesen</text>
+  <text x="56" y="368" font-size="13" fill="#1f2430">&#8226; Autoscaling startet erst eine VM oder einen Pod</text>
+  <text x="56" y="390" font-size="12" font-weight="bold" fill="#8a5300">Hilft: mehr Kapazit&#228;t, richtige Tags</text>
+
+  <!-- Ursachen rechts -->
+  <rect x="500" y="250" width="420" height="150" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="516" y="276" font-size="15" font-weight="bold" fill="#14683a">Hohe Laufzeit: der Job ist das Problem</text>
+  <text x="516" y="302" font-size="13" fill="#1f2430">&#8226; langsames Skript oder lange Tests</text>
+  <text x="516" y="324" font-size="13" fill="#1f2430">&#8226; Image oder Abh&#228;ngigkeiten jedes Mal neu laden</text>
+  <text x="516" y="346" font-size="13" fill="#1f2430">&#8226; Jobs warten unn&#246;tig auf die Stage davor</text>
+  <text x="516" y="368" font-size="13" fill="#1f2430">&#8226; Runner zu schwach (CPU, RAM)</text>
+  <text x="516" y="390" font-size="12" font-weight="bold" fill="#14683a">Hilft: Cache, needs, schnellerer Runner</text>
+</svg>

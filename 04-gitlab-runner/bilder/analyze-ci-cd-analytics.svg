@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="960" height="600" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Analyze &#8594; CI/CD analytics: der schnelle Blick im Browser</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Schematisch nach der echten Seite im Projekt pipeline-training (Werte vom 11.12.2026)</text>
+
+  <!-- Seitenleiste -->
+  <rect x="40" y="96" width="190" height="470" rx="10" fill="#f7f8fa" stroke="#9aa3b2"/>
+  <text x="56" y="124" font-size="13" font-weight="bold" fill="#5b6475">Seitenleiste</text>
+  <text x="56" y="152" font-size="12.5" fill="#5b6475">...</text>
+  <rect x="48" y="266" width="174" height="26" rx="6" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="56" y="284" font-size="13" font-weight="bold" fill="#8a5300">Analyze</text>
+  <text x="68" y="312" font-size="12" fill="#1f2430">Value stream analytics</text>
+  <text x="68" y="334" font-size="12" fill="#1f2430">Contributor analytics</text>
+  <rect x="60" y="344" width="162" height="26" rx="6" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="68" y="362" font-size="12.5" font-weight="bold" fill="#244fa0">CI/CD analytics</text>
+
+  <!-- Inhalt -->
+  <rect x="250" y="96" width="670" height="470" rx="10" fill="#ffffff" stroke="#9aa3b2"/>
+  <text x="266" y="124" font-size="16" font-weight="bold" fill="#1f2430">CI/CD analytics</text>
+
+  <!-- Filter -->
+  <rect x="266" y="138" width="638" height="40" rx="8" fill="#f1f3f6" stroke="#d6dbe3"/>
+  <rect x="276" y="146" width="150" height="24" rx="5" fill="#ffffff" stroke="#9aa3b2"/>
+  <text x="286" y="163" font-size="11.5" fill="#1f2430">Source: Any source</text>
+  <rect x="436" y="146" width="120" height="24" rx="5" fill="#ffffff" stroke="#9aa3b2"/>
+  <text x="446" y="163" font-size="11.5" fill="#1f2430">Branch: main</text>
+  <rect x="566" y="146" width="200" height="24" rx="5" fill="#ffffff" stroke="#9aa3b2"/>
+  <text x="576" y="163" font-size="11.5" fill="#1f2430">Date range: Last week</text>
+
+  <!-- Kennzahlen -->
+  <rect x="266" y="192" width="150" height="70" rx="8" fill="#f7f8fa" stroke="#9aa3b2"/>
+  <text x="278" y="212" font-size="11.5" fill="#5b6475">Total pipeline runs</text>
+  <text x="278" y="248" font-size="26" font-weight="bold" fill="#1f2430">13</text>
+  <rect x="426" y="192" width="150" height="70" rx="8" fill="#f7f8fa" stroke="#9aa3b2"/>
+  <text x="438" y="212" font-size="11.5" fill="#5b6475">Median duration</text>
+  <text x="438" y="248" font-size="26" font-weight="bold" fill="#1f2430">0m</text>
+  <rect x="586" y="192" width="150" height="70" rx="8" fill="#f7f8fa" stroke="#9aa3b2"/>
+  <text x="598" y="212" font-size="11.5" fill="#5b6475">Failure rate</text>
+  <text x="598" y="248" font-size="26" font-weight="bold" fill="#a12a23">15 %</text>
+  <rect x="746" y="192" width="158" height="70" rx="8" fill="#f7f8fa" stroke="#9aa3b2"/>
+  <text x="758" y="212" font-size="11.5" fill="#5b6475">Success rate</text>
+  <text x="758" y="248" font-size="26" font-weight="bold" fill="#14683a">85 %</text>
+
+  <!-- Duration -->
+  <text x="266" y="292" font-size="13" font-weight="bold" fill="#1f2430">Duration (Minuten)</text>
+  <line x1="290" y1="300" x2="290" y2="400" stroke="#9aa3b2"/>
+  <line x1="290" y1="400" x2="900" y2="400" stroke="#9aa3b2"/>
+  <polyline points="290,400 400,400 510,400 620,400 730,400 810,400 880,372" fill="none" stroke="#e4572e" stroke-width="3"/>
+  <polyline points="290,400 400,400 510,400 620,400 730,400 810,400 880,392" fill="none" stroke="#3b6fd4" stroke-width="3"/>
+  <text x="290" y="416" font-size="10.5" fill="#5b6475">04.12.</text>
+  <text x="850" y="416" font-size="10.5" fill="#5b6475">10.12.</text>
+  <rect x="640" y="302" width="10" height="10" fill="#3b6fd4"/>
+  <text x="656" y="311" font-size="11" fill="#1f2430">Median (50th percentile)</text>
+  <rect x="640" y="320" width="10" height="10" fill="#e4572e"/>
+  <text x="656" y="329" font-size="11" fill="#1f2430">95th percentile</text>
+
+  <!-- Status -->
+  <text x="266" y="446" font-size="13" font-weight="bold" fill="#1f2430">Status (Anzahl Pipelines pro Tag)</text>
+  <line x1="290" y1="454" x2="290" y2="540" stroke="#9aa3b2"/>
+  <line x1="290" y1="540" x2="900" y2="540" stroke="#9aa3b2"/>
+  <rect x="840" y="476" width="30" height="64" fill="#2da160"/>
+  <rect x="840" y="466" width="30" height="10" fill="#d6453d"/>
+  <rect x="840" y="460" width="30" height="6" fill="#9aa3b2"/>
+  <text x="290" y="556" font-size="10.5" fill="#5b6475">04.12.</text>
+  <text x="850" y="556" font-size="10.5" fill="#5b6475">10.12.</text>
+  <rect x="640" y="456" width="10" height="10" fill="#2da160"/>
+  <text x="656" y="465" font-size="11" fill="#1f2430">Successful</text>
+  <rect x="640" y="474" width="10" height="10" fill="#d6453d"/>
+  <text x="656" y="483" font-size="11" fill="#1f2430">Failed</text>
+  <rect x="640" y="492" width="10" height="10" fill="#9aa3b2"/>
+  <text x="656" y="501" font-size="11" fill="#1f2430">Other (Cancelled, Skipped)</text>
+</svg>

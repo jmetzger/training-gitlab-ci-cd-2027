@@ -4,13 +4,51 @@
 
 ## Ziel
 
+  * Die Zahlen in der Weboberflaeche (**Analyze** -> **CI/CD analytics**) lesen
   * Den Unterschied zwischen **duration** und **queued_duration** kennen
-  * Die Zahlen in der Weboberflaeche (**Analyze**) finden
   * Die Zahlen ueber die **REST API** abfragen (`curl` + `jq`)
   * Ein Monitoring aufbauen: **Exporter**, **Prometheus**, **Grafana**, Alarm
   * Wissen, dass GitLab selbst keinen Alarm "Job dauert laenger als sonst" mitbringt
 
-## Hintergrund
+## Schritt 1: Analyze - CI/CD analytics (der schnelle Blick)
+
+![CI/CD analytics im Ueberblick](bilder/analyze-ci-cd-analytics.svg)
+
+  * Projekt oeffnen, in der linken Seitenleiste **Analyze** -> **CI/CD analytics**
+  * Fuer den Einstieg nimm ein Projekt mit Historie, zum Beispiel `pipeline-training` aus Block 2
+
+Die Seite zeigt (so auf gitlab.com gelesen):
+
+| Bereich | Inhalt |
+|---------|--------|
+| Filter | **Source** (Any source), **Branch** (main), **Date range** |
+| Kennzahlen | **Total pipeline runs**, **Median duration**, **Failure rate**, **Success rate** |
+| Diagramm **Duration** | Linien fuer **Median (50th percentile)** und **95th percentile** in Minuten ueber die Zeit |
+| Diagramm **Status** | Anzahl Pipelines pro Tag: **Successful**, **Failed**, **Other (Cancelled, Skipped)** |
+
+Beispiel aus `pipeline-training` am 11.12.2026: 13 Pipeline-Runs, Failure rate 15 %, Success rate 85 %.
+
+Was du daraus ablesen kannst:
+
+  * Wird die Pipeline im Schnitt langsamer? Dann steigt die Linie **Median** in **Duration**.
+  * Gibt es einzelne Ausreisser? Dann liegt das **95th percentile** weit ueber dem Median.
+  * Haeufen sich Fehler? Dann waechst der rote Anteil in **Status**.
+
+Was die Seite **nicht** zeigt (so gelesen, Stand Free-Tarif):
+
+  * Keine Auswertung pro Job (keine Liste der langsamsten Jobs) und keine Wartezeit (`queued_duration`)
+  * Keinen Alarm
+  * Fuer Jobs brauchst du die API oder das Monitoring weiter unten
+
+Stolpersteine, die wir beobachtet haben:
+
+  * Date range bietet nur **Last week**, **Last 30 days**, **Last 90 days**, **Last 180 days**
+  * Im neuen Testprojekt `t-monitoring` zeigte die Seite am selben Tag **0 Runs**, obwohl 5 Pipelines gelaufen waren. Die Zeitachse endet am Vortag. Pipelines von heute siehst du wohl erst am naechsten Tag. Darum der Einstieg mit einem Projekt mit Historie.
+  * **Median duration** wird gerundet angezeigt. Bei kurzen Pipelines steht dort `0m`. Das Diagramm **Duration** ist genauer (Minuten mit Nachkommastellen).
+  * Abgebrochene Pipelines zaehlen unter **Other**.
+  * Die Seitenleiste enthaelt unter **Analyze** auch **Value stream analytics** und **Contributor analytics**. Das sind andere Auswertungen (Lieferzeit und Beitraege) und gehoeren nicht zu diesem Thema.
+
+## Hintergrund: duration und queued_duration
 
 | Begriff | Bedeutung |
 |---------|-----------|
@@ -25,7 +63,9 @@ Eine "langsame Pipeline" hat zwei verschiedene Ursachen:
 
 Ohne beide Zahlen weisst du nicht, welches von beiden dein Problem ist.
 
-## Schritt 1: Testprojekt mit unterschiedlichen Jobs
+![Warten und Laufen: zwei Zeiten pro Job](bilder/queued-vs-duration.svg)
+
+## Schritt 2: Testprojekt mit unterschiedlichen Jobs
 
   * Neues Projekt `t-monitoring`, **Build** -> **Pipeline editor**:
 
@@ -49,30 +89,37 @@ mittel:
   script:
     - sleep 15
 
+# Nur wenn die Pipeline nicht per Push startet (z.B. New pipeline im Browser): haengt in der Queue
 wartet-auf-runner:
   stage: test
   tags:
     - gpu
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "push"
   script:
     - echo "haengt in der Queue"
 ```
 
-  * Committen. Der Job `wartet-auf-runner` bleibt auf `pending` (kein Runner hat den Tag `gpu`)
-  * Warte, bis die anderen drei Jobs gruen sind
-  * Pipeline **abbrechen** (Cancel), sonst bleibt sie offen
+  * Committen. Die Pipeline per Push hat nur drei Jobs und wird gruen (so getestet, vier Pushes liefen gruen durch)
+  * Fuer die Queue-Demo: **Build** -> **Pipelines** -> **New pipeline**. Diese Pipeline startet nicht per Push, deshalb kommt der vierte Job dazu. Er bleibt auf `pending`, weil kein Runner den Tag `gpu` hat
+  * Warte, bis die anderen drei Jobs gruen sind (etwa eine Minute) und lass die Queue-Zeit ein paar Minuten wachsen
+  * Dann die Pipeline **abbrechen** (Cancel), sonst bleibt sie offen
 
-## Schritt 2: Zahlen in der Weboberflaeche
+Auf der Pipeline-Seite steht danach `Canceled`, obwohl drei Jobs `Passed` sind. Das ist richtig: der vierte Job wurde abgebrochen.
 
-  * Pipeline oeffnen: oben stehen `Duration` und `Queued`, jeder Job zeigt seine Dauer
-  * Einen Job oeffnen: in der rechten Spalte steht `Queued for ... seconds`
-  * Tab **Needs** in der Pipeline: zeigt den kritischen Pfad, also die Jobs, die die Gesamtdauer bestimmen
-  * **Analyze** -> **CI/CD analytics** (im Projekt und in der Gruppe): Erfolgsquote und Pipeline-Dauer ueber die Zeit
+## Schritt 3: Zahlen auf der Pipeline- und Job-Seite
 
-Was die Seite **Analyze** genau anzeigt (zum Beispiel Auswertung pro Job oder die langsamsten Jobs),
-haengt von GitLab-Version und Tarif ab. Schau auf deiner Instanz nach, was dort steht.
-Einen Alarm bei zu langen Jobs gibt es dort nicht, die Seite ist nur eine Auswertung.
+  * Pipeline oeffnen: in der Kopfzeile steht die Dauer samt Wartezeit, zum Beispiel `1 minute 12 seconds, queued for 0 seconds`
+  * Tabs der Pipeline: **Pipeline** (Graph mit den Jobs) und **Jobs**
+  * Einen Job oeffnen: in der rechten Spalte stehen `Duration` (zum Beispiel `49 seconds`), `Queued` (zum Beispiel `0 seconds`) und `Timeout` (`1h (from project)`)
+  * **Build** -> **Jobs**: die Liste zeigt pro Job die Dauer (zum Beispiel `00:00:38`) unter dem Status. Die Wartezeit steht dort nicht, dafuer brauchst du die Job-Seite oder die API.
 
-## Schritt 3: Zahlen ueber die API
+Das ist gut fuer einzelne Jobs. Fuer Vergleiche ueber viele Jobs und Tage reicht es nicht.
+Dafuer kommt jetzt die API.
+
+## Schritt 4: Zahlen ueber die API
+
+![API-Abfrage in drei Schritten](bilder/api-ablauf.svg)
 
 ### Token anlegen
 
@@ -140,7 +187,7 @@ Solange die Pipeline laeuft, sind `duration` und `queued_duration` `null`.
 Mit dem Token geht das auch in einem Skript oder Cronjob. Das ist die einfachste Form von Monitoring,
 aber ohne Verlauf und ohne Alarm.
 
-## Schritt 4: Monitoring mit Exporter, Prometheus und Grafana
+## Schritt 5: Monitoring mit Exporter, Prometheus und Grafana
 
 ### Welche Komponenten
 
@@ -283,6 +330,8 @@ Einen laufenden Prometheus mit Alarm haben wir nicht aufgebaut.
 
 ### Grafana
 
+![Beispiel-Dashboard in Grafana](bilder/grafana-dashboard.svg)
+
   * Datenquelle: Prometheus
   * Diagramm "Langsamste Jobs": `topk(5, gitlab_ci_pipeline_job_duration_seconds)`
   * Diagramm "Wartezeit": `max(gitlab_ci_pipeline_job_queued_duration_seconds)`
@@ -290,7 +339,7 @@ Einen laufenden Prometheus mit Alarm haben wir nicht aufgebaut.
 
 Fuer den Exporter gibt es fertige Dashboards in der Grafana-Dashboard-Suche. Importiere eines und passe es an.
 
-## Schritt 5: Zu lange Jobs hart begrenzen
+## Schritt 6: Zu lange Jobs hart begrenzen
 
 Monitoring meldet. Ein Limit bricht ab. Beides zusammen ist sinnvoll:
 
@@ -321,7 +370,7 @@ docker rm -f exporter
 |-------|---------|
 | Wie lange lief ein Job? | `duration` (Job-Seite, API, Metrik `..._job_duration_seconds`) |
 | Wie lange hat er gewartet? | `queued_duration` (Job-Seite, API, Metrik `..._job_queued_duration_seconds`) |
-| Schneller Blick im Browser | **Analyze** -> **CI/CD analytics**, Tab **Needs** |
+| Schneller Blick im Browser | **Analyze** -> **CI/CD analytics** (Pipelines, nicht Jobs), Job-Seite fuer Dauer und Queued |
 | Skript oder Cronjob | REST API mit `curl` und `jq` |
 | Verlauf und Alarm | Exporter + Prometheus + Grafana + Alertmanager |
 | Zu lange Jobs stoppen | `timeout:` im Job |

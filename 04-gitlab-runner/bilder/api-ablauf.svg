@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="330" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">API-Abfrage in drei Schritten</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Token, Endpunkt, Auswertung mit jq</text>
+
+  <rect x="40" y="110" width="250" height="150" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="136" font-size="15" font-weight="bold" fill="#244fa0">1. Token</text>
+  <text x="56" y="160" font-size="12.5" fill="#1f2430">User Settings &#8594; Access tokens</text>
+  <text x="56" y="180" font-size="12.5" fill="#1f2430">Scope read_api, mit Ablaufdatum</text>
+  <text x="56" y="208" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">export GITLAB_TOKEN=...</text>
+  <line x1="292" y1="185" x2="338" y2="185" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <rect x="340" y="110" width="290" height="150" rx="12" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="356" y="136" font-size="15" font-weight="bold" fill="#8a5300">2. Endpunkt abfragen</text>
+  <text x="356" y="162" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">curl --header "PRIVATE-TOKEN: ..."</text>
+  <text x="356" y="182" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">gitlab.com/api/v4/projects/:id</text>
+  <text x="356" y="202" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">  /jobs?per_page=100</text>
+  <text x="356" y="232" font-size="12" fill="#5b6475">Antwort: JSON mit duration und</text>
+  <text x="356" y="250" font-size="12" fill="#5b6475">queued_duration pro Job</text>
+  <line x1="632" y1="185" x2="678" y2="185" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <rect x="680" y="110" width="240" height="150" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="696" y="136" font-size="15" font-weight="bold" fill="#14683a">3. Mit jq auswerten</text>
+  <text x="696" y="162" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">sort_by(-.duration)</text>
+  <text x="696" y="182" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">| .[:5][]</text>
+  <text x="696" y="216" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">49s  langsam</text>
+  <text x="696" y="236" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">28s  mittel</text>
+  <text x="696" y="256" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">22s  schnell</text>
+</svg>
