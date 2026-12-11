@@ -36,6 +36,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
   1. GitLab CI und Docker
      * [Docker in der Pipeline: image, Kaniko, services, Container starten/stoppen, Environments](#docker-in-der-pipeline-image-kaniko-services-container-startenstoppen-environments)
      * [Neue Version per SSH und Docker Compose auf einer VM ausrollen (optional)](#neue-version-per-ssh-und-docker-compose-auf-einer-vm-ausrollen-optional)
+     * [Mit Kustomize auf den Kubernetes-Cluster ausrollen (dev und prod)](#mit-kustomize-auf-den-kubernetes-cluster-ausrollen-dev-und-prod)
      * Zusatz: [Express.js Image bauen (Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md)
 
   1. GitLab CI und Jenkins
@@ -44,10 +45,12 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
 
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](#unit-tests-im-merge-request-junit-report)
+     * [Reports, Links und Meldungen im Merge Request](#reports-links-und-meldungen-im-merge-request)
      * [FastAPI Image bauen](#fastapi-image-bauen)
      * [Image Scan mit Trivy](#image-scan-mit-trivy)
      * [Zertifikat pruefen, bevor deployt wird](#zertifikat-pruefen-bevor-deployt-wird)
      * [Eigene CA fuer Node.js (Pod zu Pod), Zertifikat vor dem Rollout pruefen](#eigene-ca-fuer-nodejs-pod-zu-pod-zertifikat-vor-dem-rollout-pruefen)
+     * [CA-Zertifikate und Chain pruefen (auch aus OpenShift)](#ca-zertifikate-und-chain-pruefen-auch-aus-openshift)
      * [GitLab Duo einrichten: Fix CI/CD Pipeline Flow](#gitlab-duo-einrichten-fix-cicd-pipeline-flow)
      * [SVN mit GitLab CI/CD integrieren](#svn-mit-gitlab-cicd-integrieren)
 
@@ -2814,6 +2817,294 @@ cd ~/app
 docker compose -p web-$USER down
 ```
 
+### Mit Kustomize auf den Kubernetes-Cluster ausrollen (dev und prod)
+
+
+### Ziel
+
+Du rollst eine kleine Web-Seite (nginx) mit Kustomize auf den Kubernetes-Cluster aus: erst von Hand,
+dann per Pipeline. Es gibt eine gemeinsame `base` und zwei Varianten (`overlays`): `dev` und `prod`.
+
+| Schritt | Wer | Womit |
+|---------|-----|-------|
+| Manifeste pruefen | Job `validate` | `kubectl kustomize` |
+| dev ausrollen | Job `deploy-dev` | `kubectl apply -k`, automatisch |
+| prod ausrollen | Job `deploy-prod` | `kubectl apply -k`, per Klick (manual) |
+
+### Hintergrund: Was ist Kustomize?
+
+Kustomize erzeugt aus einer **Base** (gemeinsame YAML-Dateien) und **Overlays** (nur die Unterschiede)
+fertige Manifeste. Es braucht keine Vorlagensprache, die YAML-Dateien bleiben normales Kubernetes-YAML.
+`kubectl` kann es direkt: `kubectl kustomize <ordner>` zeigt das Ergebnis, `kubectl apply -k <ordner>` rollt es aus.
+
+| Overlay | Name | Replicas | nginx-Version |
+|---------|------|----------|---------------|
+| `dev` | `dev-web` | 1 | 1.27-alpine (aus der Base) |
+| `prod` | `prod-web` | 2 | 1.28-alpine (im Overlay ueberschrieben) |
+
+Beide Varianten laufen in deinem Namespace nebeneinander. Der Namensprefix (`dev-`, `prod-`) verhindert Kollisionen.
+
+### Voraussetzung
+
+  * Kubernetes-Runner aus Block 4 ("Kubernetes-Runner im Cluster installieren") mit Tag `k8s-training`, dem Projekt zugewiesen
+  * Zugang zur Bastion mit `kubectl` (Benutzer `tlnN`, Kubeconfig in `~/.kube/config`)
+  * Ein neues Projekt `kustomize-training`
+
+### Pro Teilnehmer ein Namespace
+
+Alle arbeiten auf demselben Cluster (`sab-training`), aber jeder in seinem eigenen Namespace `tln1` bis `tln12`
+(`$USER` auf der Bastion). Die Namen `dev-web` und `prod-web` gibt es deshalb bei jedem Teilnehmer, ohne dass es kollidiert.
+Der Job laeuft im Runner-Namespace des Teilnehmers und rollt auch dorthin aus. Das Projekt muss dem **eigenen** Runner zugewiesen sein.
+Pro Teilnehmer entstehen 3 kleine nginx-Pods (1 dev, 2 prod).
+
+### Schritt 1: Dateien anlegen
+
+Lege im Projekt diese Dateien an (Web IDE oder `git`). Die Struktur:
+
+```
+base/
+  deployment.yml
+  service.yml
+  index.html
+  kustomization.yml
+overlays/
+  dev/kustomization.yml
+  prod/kustomization.yml
+```
+
+`base/index.html`
+
+```
+<h1>Hallo aus Kustomize</h1>
+<p>Version: base</p>
+```
+
+`base/deployment.yml`
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html
+          configMap:
+            name: web-html
+```
+
+`base/service.yml`
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
+```
+
+`base/kustomization.yml`
+
+```
+resources:
+  - deployment.yml
+  - service.yml
+configMapGenerator:
+  - name: web-html
+    files:
+      - index.html
+```
+
+Der `configMapGenerator` macht aus `index.html` eine ConfigMap und haengt einen Hash an den Namen
+(`web-html-9922g9h2h7`). Aendert sich die Datei, aendert sich der Hash, und Kubernetes startet die Pods neu.
+
+`overlays/dev/kustomization.yml`
+
+```
+resources:
+  - ../../base
+namePrefix: dev-
+labels:
+  - pairs:
+      umgebung: dev
+    includeSelectors: true
+```
+
+`overlays/prod/kustomization.yml`
+
+```
+resources:
+  - ../../base
+namePrefix: prod-
+labels:
+  - pairs:
+      umgebung: prod
+    includeSelectors: true
+replicas:
+  - name: web
+    count: 2
+images:
+  - name: nginx
+    newTag: 1.28-alpine
+```
+
+### Schritt 2: Von Hand ausrollen (Bastion)
+
+Hole die Dateien auf die Bastion (`git clone` mit deinem Projekt) und wechsle in den Ordner.
+
+Erst anschauen, was Kustomize erzeugt:
+
+```
+kubectl kustomize overlays/dev
+kubectl kustomize overlays/prod | grep -E "name:|replicas|image:"
+```
+
+Dann ausrollen und pruefen:
+
+```
+kubectl apply -k overlays/dev
+kubectl apply -k overlays/prod
+kubectl rollout status deploy/dev-web
+kubectl rollout status deploy/prod-web
+kubectl get deploy,svc,pods -L umgebung
+```
+
+Erwartet: `dev-web` mit 1 Pod, `prod-web` mit 2 Pods, jeweils mit eigenem Service.
+
+Antwort pruefen (Test-Pod im Cluster):
+
+```
+kubectl run curl --rm -i --restart=Never --image=alpine:3.20 -- wget -qO- http://dev-web
+```
+
+Erwartet: `<h1>Hallo aus Kustomize</h1>`
+
+Aufraeumen vor dem naechsten Schritt:
+
+```
+kubectl delete -k overlays/dev
+kubectl delete -k overlays/prod
+```
+
+### Schritt 3: Rechte fuer die Pipeline
+
+Der Job laeuft als Pod in deinem Namespace und nutzt dessen ServiceAccount `default`. Der darf standardmaessig
+nichts. Gib ihm im eigenen Namespace die Rolle `edit` (einmalig, auf der Bastion):
+
+```
+kubectl create rolebinding ci-deploy --clusterrole=edit --serviceaccount=$USER:default
+```
+
+Pruefen, ohne Pipeline:
+
+```
+kubectl auth can-i create deployments --as=system:serviceaccount:$USER:default
+```
+
+Erwartet: `yes`
+
+`kubectl` im Job findet den Cluster und den Namespace von selbst (In-Cluster-Konfiguration). Es braucht
+keine Kubeconfig und kein Passwort in GitLab.
+
+### Schritt 4: Pipeline
+
+Datei `.gitlab-ci.yml`:
+
+```
+stages:
+  - validate
+  - deploy
+
+default:
+  image: alpine/k8s:1.35.10
+  tags:
+    - k8s-training
+
+validate:
+  stage: validate
+  script:
+    - kubectl kustomize overlays/dev > /dev/null
+    - kubectl kustomize overlays/prod > /dev/null
+
+deploy-dev:
+  stage: deploy
+  script:
+    - kubectl apply -k overlays/dev
+    - kubectl rollout status deploy/dev-web --timeout=120s
+
+deploy-prod:
+  stage: deploy
+  when: manual
+  script:
+    - kubectl apply -k overlays/prod
+    - kubectl rollout status deploy/prod-web --timeout=120s
+```
+
+`alpine/k8s` enthaelt `kubectl`, `kustomize` und `helm`. Die Version passt zum Cluster (1.35).
+
+### Schritt 5: Ergebnis pruefen
+
+  * Pipeline starten (Push). `validate` und `deploy-dev` laufen, `deploy-prod` wartet auf den Klick
+  * Im Log von `deploy-dev`: `deployment "dev-web" successfully rolled out`
+  * Bei `deploy-prod` auf Play klicken
+  * Auf der Bastion: `kubectl get deploy,pods -L umgebung`
+
+### Schritt 6: Neue Version ausrollen
+
+  * `base/index.html` aendern, z. B. `<p>Version: 2</p>`
+  * Push, `deploy-dev` laeuft
+  * Auf der Bastion: `kubectl get cm`. Es gibt jetzt eine **zweite** ConfigMap `dev-web-html-<neuer Hash>`
+  * `kubectl rollout history deploy/dev-web` zeigt eine neue Revision, die Pods wurden ersetzt
+
+### Fehlerfall: Fehler im Manifest
+
+  * In `overlays/dev/kustomization.yml` den Pfad `../../base` auf `../../basis` aendern, Push
+  * Der Job `validate` schlaegt fehl, die Deploy-Jobs starten nicht. `kubectl kustomize` meldet, dass der Ordner nicht existiert
+  * Wieder zurueckaendern
+
+### Fehlerfall: Rechte fehlen
+
+  * Auf der Bastion: `kubectl delete rolebinding ci-deploy`, dann den Job `deploy-dev` erneut starten
+  * Der Job schlaegt fehl mit `forbidden: User "system:serviceaccount:tlnN:default" cannot ...`
+  * Mit dem Befehl aus Schritt 3 die Rolle wieder anlegen und Job wiederholen
+
+### Hinweise
+
+  * Alte ConfigMaps (frueherer Hash) bleiben stehen. Kustomize raeumt sie nicht auf. Mit `kubectl apply -k ... --prune -l umgebung=dev` laesst sich das automatisieren, das ist aber nur mit Vorsicht einzusetzen
+  * Die Rolle `edit` fuer den ServiceAccount `default` gilt fuer **alle** Pods im Namespace. Fuer echte Projekte einen eigenen ServiceAccount mit minimalen Rechten anlegen
+  * Statt `kubectl kustomize` kann man auch das Programm `kustomize build` nehmen (im Image `alpine/k8s` enthalten)
+  * Die Image-Version laesst sich in der Pipeline setzen: `cd overlays/prod && kustomize edit set image nginx=nginx:1.28-alpine`
+
+### Aufraeumen
+
+```
+kubectl delete -k overlays/dev
+kubectl delete -k overlays/prod
+kubectl delete rolebinding ci-deploy
+```
+
 ## GitLab CI und Jenkins
 
 ### Jenkins und GitLab CI: Unterschiede, Jenkinsfile uebersetzen, Migration
@@ -3546,6 +3837,315 @@ Pipeline-Status: gruen.
 | Feature-Branch mit Bug | 2 newly failed tests (rot) |
 | Bug gefixt, neuer Commit | 2 fixed tests (gruen), Coverage 100% |
 | Alle Tests gruen | Pipeline gruen, Merge moeglich |
+
+### Aufraeumen
+
+```
+Settings -> General -> Advanced -> Delete project
+```
+
+### Reports, Links und Meldungen im Merge Request
+
+
+![Reports, Links und Meldungen im Merge Request](bonus/bilder/mr-reports-und-meldungen.svg)
+
+### Hintergrund
+
+Ein Job kann mehr liefern als "gruen" oder "rot". Es gibt vier Wege, wie ein Ergebnis
+im Merge Request (MR) sichtbar wird, und zwei Wege, wie GitLab jemanden benachrichtigt.
+
+| Weg | Keyword / Einstellung | Tier |
+|-----|-----------------------|------|
+| Test-Widget | `artifacts: reports: junit:` | Free |
+| Code-Quality-Widget | `artifacts: reports: codequality:` | Free (Tab "Reports") |
+| Link auf eine Datei (z.B. HTML-Bericht) | `artifacts: expose_as:` | Free |
+| Metrics-Widget | `artifacts: reports: metrics:` | Premium, Ultimate |
+| Kommentar im MR-Verlauf | API-Aufruf aus dem Job | Free |
+| To-Do-Eintrag "Build failed" | Auto-merge am MR setzen | Free |
+| E-Mail, Slack, Teams, Webhook | Settings > Integrations | Free |
+
+Die JUnit- und Coverage-Variante mit Bug und Fix steht in
+[Unit Tests im Merge Request](05-unit-tests-im-merge-request.md). Diese Seite zeigt den Rest.
+
+### Wichtig: Merge-Request-Pipeline
+
+Die Widgets vergleichen den Stand des Feature-Branches mit dem Ziel-Branch. Dafuer braucht
+GitLab auf **beiden Seiten** eine Pipeline. Mit diesen Regeln laeuft eine Pipeline im MR
+und eine auf main:
+
+```
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+```
+
+Ohne Pipeline auf main gibt es nichts zu vergleichen.
+
+### Schritt 1: Projekt anlegen
+
+```
+1. https://gitlab.com einloggen als training.tn<X>
+
+2. New project -> Create blank project
+   - Project name: mr-reports-<dein-name>
+   - Visibility: Private
+   - Haken bei "Initialize repository with a README" setzen
+
+3. Create project
+```
+
+### Schritt 2: Pipeline mit vier Reports
+
+```
+Code -> Repository -> New file -> Dateiname: .gitlab-ci.yml
+```
+
+```
+## .gitlab-ci.yml
+stages:
+  - test
+  - report
+
+variables:
+  DEMO_FEHLER: "0"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+tests:
+  stage: test
+  image: alpine:3.20
+  script:
+    - |
+      if [ "$DEMO_FEHLER" = "1" ]; then
+        FEHLER='<failure message="erwartet 4, bekommen 5">add(2,2) lieferte 5</failure>'
+        N=1
+      else
+        FEHLER=''
+        N=0
+      fi
+      cat > report.xml <<XML
+      <?xml version="1.0" encoding="UTF-8"?>
+      <testsuite name="rechner" tests="2" failures="$N">
+        <testcase classname="rechner" name="test_add">$FEHLER</testcase>
+        <testcase classname="rechner" name="test_sub"/>
+      </testsuite>
+      XML
+    - cat report.xml
+    - test "$N" = "0"
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+qualitaet:
+  stage: test
+  image: alpine:3.20
+  script:
+    - |
+      cat > gl-code-quality-report.json <<JSON
+      [
+        {
+          "description": "README.md: Ueberschrift fehlt",
+          "check_name": "demo-regel",
+          "fingerprint": "demo-regel-readme-1",
+          "severity": "minor",
+          "location": { "path": "README.md", "lines": { "begin": 1 } }
+        }
+      ]
+      JSON
+  artifacts:
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json
+
+bericht:
+  stage: test
+  image: alpine:3.20
+  script:
+    - echo "<h1>Testbericht Pipeline $CI_PIPELINE_ID</h1>" > bericht.html
+  artifacts:
+    expose_as: "Testbericht"
+    paths:
+      - bericht.html
+
+metriken:
+  stage: test
+  image: alpine:3.20
+  script:
+    - echo "build_dauer_sekunden 42" > metrics.txt
+  artifacts:
+    reports:
+      metrics: metrics.txt
+```
+
+Commit auf **main**. Die Pipeline muss gruen werden (ca. 1 Minute).
+
+Was die Jobs machen: Sie erzeugen die Report-Dateien von Hand. In einem echten Projekt
+schreibt das Test-Tool bzw. der Linter die Datei (z.B. `pytest --junitxml=report.xml`,
+`eslint -f gitlab`, `golangci-lint --out-format code-climate`).
+
+Wichtig beim Code-Quality-Report:
+
+| Feld | Bedeutung |
+|------|-----------|
+| `fingerprint` | Identitaet des Findings. Gleicher Fingerprint = gleiches Finding. Ein anderer Fingerprint zaehlt als "neu" und das alte als "fixed" |
+| `location.path` | Pfad relativ zum Repo-Root |
+| `severity` | `info`, `minor`, `major`, `critical` oder `blocker` |
+
+### Schritt 3: Feature-Branch mit Fehler und Merge Request
+
+```
+1. Datei .gitlab-ci.yml oeffnen -> Edit -> Edit single file
+
+2. Zeile aendern:
+   VORHER:  DEMO_FEHLER: "0"
+   NACHHER: DEMO_FEHLER: "1"
+
+3. Commit changes:
+   - Haken bei "Create a new branch"
+   - Branch name: feature/fehler
+   - Commit changes
+
+4. Create merge request -> Create merge request
+```
+
+### Schritt 4: Was im MR zu sehen ist (getestet auf gitlab.com Free)
+
+Nach ca. 1 Minute ist die Pipeline rot (der Job `tests` ist absichtlich fehlgeschlagen).
+
+Im MR unter der Beschreibung:
+
+```
+Merge request pipeline #... failed
+View exposed artifact                      <- aufklappen: Link "Testbericht"
+Code Quality scans found 1 ...             <- View report
+Test summary: 1 failed, 2 total tests      <- Full report / View report
+Metrics report scanning detected no new changes
+```
+
+Details:
+
+1. **Test summary**: "View report" oeffnet den Tab **Reports** (`.../reports/test-summary`).
+   Dort steht `test_add` mit rotem Symbol und dem Badge "New". "View details" zeigt die
+   Fehlermeldung aus dem XML.
+2. **Code Quality**: im Tab Reports unter "Code quality" mit Datei, Zeile und Schweregrad.
+   Auf Free gibt es die Liste im MR, aber **keine Markierung im Diff** (Tab Changes).
+3. **Exposed artifact**: aufklappen, auf "Testbericht" klicken, `bericht.html` oeffnet sich.
+   Ein Link pro Job, maximal 10 Jobs pro MR, keine Wildcards im Pfad.
+4. **Metrics**: auf Free steht nur "no new changes". Die Datei wird ignoriert, es erscheint
+   keine Fehlermeldung. Das ist eine Premium-Funktion.
+
+### Schritt 5: Kommentar im MR-Verlauf
+
+Ein Job kann selbst einen Kommentar schreiben (Verlauf unter "Activity"). Der Token
+`CI_JOB_TOKEN` darf das nicht, deshalb braucht man einen **Project Access Token**.
+
+```
+1. Settings -> Access tokens -> Add new token
+   - Token name: mr-kommentar
+   - Role: Reporter
+   - Scope: api
+   - Create project access token -> Wert kopieren
+
+2. Settings -> CI/CD -> Variables -> Add variable
+   - Key: MR_TOKEN
+   - Value: (der kopierte Token)
+   - Haken bei "Mask variable"
+```
+
+Neuer Job in der `.gitlab-ci.yml` (auf dem Branch feature/fehler):
+
+```
+mr-kommentar:
+  stage: report
+  image: alpine:3.20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
+  script:
+    - apk add --no-cache curl > /dev/null
+    - |
+      curl --fail --silent --request POST \
+        --header "PRIVATE-TOKEN: $MR_TOKEN" \
+        --data-urlencode "body=Pipeline $CI_PIPELINE_ID ist durch. Details: $CI_PIPELINE_URL" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" > /dev/null
+```
+
+`when: always` sorgt dafuer, dass der Kommentar auch kommt, wenn `tests` rot ist.
+Ohne diese Zeile wird die Stage `report` uebersprungen.
+
+Ergebnis im MR unter Activity:
+
+```
+Pipeline 3185463136 ist durch. Details: https://gitlab.com/.../pipelines/3185463136
+```
+
+Der Kommentar erscheint unter dem Namen des Token-Besitzers (beim Project Access Token ein
+Bot-User). Jede neue Pipeline schreibt einen **neuen** Kommentar. Nur ein bestehender
+Kommentar laesst sich per `PUT .../notes/<id>` aendern, das braucht man aber selten.
+
+### Schritt 6: Meldung in GitLab (To-Do-Liste)
+
+```
+1. Im MR den Button "Set to auto-merge" klicken (waehrend die Pipeline laeuft)
+
+2. Pipeline wird rot
+
+3. Oben rechts das Haekchen-Symbol (To-Do-Liste) zeigt eine neue Zahl
+   Eintrag: "Build failed" fuer den MR
+```
+
+Die Meldung geht an die Person, die Auto-merge gesetzt hat. Das ist die einzige
+eingebaute In-App-Meldung fuer eine fehlgeschlagene Pipeline. Ohne Auto-merge gibt es
+den To-Do-Eintrag nicht.
+
+### Schritt 7: E-Mail, Slack, Teams, Webhook
+
+Nicht auf gitlab.com ausprobiert (braucht Zugriff auf Postfach bzw. Slack), nur nach Doku:
+
+| Was | Wo | Tier |
+|-----|----|------|
+| E-Mail an den Pipeline-Ersteller | Profilbild -> Preferences -> Notifications. Level "Watch" meldet Failed und Successful, bei "Custom" auch "Fixed pipeline". Pro Projekt einstellbar | Free |
+| E-Mail an eine Liste von Adressen | Projekt -> Settings -> Integrations -> Pipeline status emails. Optionen: nur fehlgeschlagene, nur bei Statuswechsel, Branch-Auswahl | Free |
+| Slack | Settings -> Integrations -> GitLab for Slack app (Installation ueber den Slack Marketplace). Optionen "Notify only broken pipelines" und "Notify only when pipeline status changes" | Free |
+| Microsoft Teams | Settings -> Integrations -> Microsoft Teams notifications (Power-Automate-Workflow-URL) | Free |
+| Eigenes System | Settings -> Webhooks, Trigger "Pipeline events" | Free (Gruppen-Webhooks: Premium) |
+
+Hinweis: Die alte Integration "Slack notifications" ist deprecated, die neue Slack-App
+ersetzt sie.
+
+### Was es erst mit Premium oder Ultimate gibt
+
+Nicht getestet, hier nur Screenshots und Beschreibung aus der GitLab-Doku:
+
+| Funktion | Tier | Bild in der GitLab-Doku |
+|----------|------|-------------------------|
+| Code Quality in der Pipeline-Detailansicht | Premium | https://docs.gitlab.com/ci/testing/img/code_quality_pipeline_details_view_v18_2.png |
+| Code Quality als Markierung im Diff (Tab Changes) | Ultimate | https://docs.gitlab.com/ci/testing/img/code_quality_changes_view_v18_2.png |
+| Metrics-Widget im MR | Premium | https://docs.gitlab.com/ci/testing/img/metrics_report_v18_3.png |
+| Security-Widgets (SAST, Dependency Scanning, Container Scanning, DAST, Secret Detection) | Ultimate | https://docs.gitlab.com/user/application_security/ |
+| Browser Performance, Load Performance | Premium | https://docs.gitlab.com/ci/testing/browser_performance_testing/ |
+
+Doku zu den Keywords: https://docs.gitlab.com/ci/yaml/artifacts_reports/
+
+Wer ohne Premium ein Dashboard braucht, kann die Daten selbst als Kommentar (Schritt 5)
+oder als exposed artifact (HTML-Bericht) in den MR bringen.
+
+### Zusammenfassung
+
+| Was | Sichtbar im MR auf Free |
+|-----|-------------------------|
+| JUnit-Report | ja, Test summary mit "New"-Badge |
+| Code Quality | ja, im Tab Reports, nicht im Diff |
+| Datei als Link (`expose_as`) | ja, "View exposed artifact" |
+| Metrics | nein, nur "no new changes" |
+| Kommentar aus dem Job | ja, mit Project Access Token |
+| To-Do "Build failed" | ja, nur mit Auto-merge |
+| E-Mail, Slack, Teams, Webhook | ja (nach Doku) |
 
 ### Aufraeumen
 
@@ -4302,6 +4902,219 @@ deploy:
 kubectl -n $USER delete deploy/backend svc/backend pod/client-ohne pod/client-mit pod/client-zu-frueh
 kubectl -n $USER delete configmap/node-code configmap/firmen-ca configmap/firmen-ca-neu secret/backend-tls
 ```
+
+### CA-Zertifikate und Chain pruefen (auch aus OpenShift)
+
+
+![CA-Zertifikate und Chain pruefen](bonus/bilder/ca-chain-pruefen.svg)
+
+### Hintergrund
+
+Die Seite "Zertifikat pruefen" liest das Zertifikat eines Servers. Hier geht es um die
+**CA-Datei** (Root und Intermediates), der ein Pod oder ein Job vertraut. Ein
+abgelaufenes oder fehlendes Glied in dieser Kette bricht TLS-Verbindungen, obwohl das
+Serverzertifikat selbst gueltig ist.
+
+Das Serverzertifikat wird dafuer nicht gebraucht. Alles steht in der CA-Datei.
+
+Geprueft wird fuer jedes Zertifikat der Datei:
+
+  * Gueltigkeitszeitraum (nicht abgelaufen, nicht erst in der Zukunft gueltig)
+  * Warnung, wenn es in weniger als 30 Tagen ablaeuft
+  * Verkettung: Das Zertifikat ist bis zu einem Anker in derselben Datei signiert (`openssl verify`)
+
+Nicht geprueft wird der Widerruf (CRL/OCSP).
+
+### Was wir bauen
+
+  1. Stage `holen`: Job `ca-holen` liest die CA-Datei und gibt sie als Artefakt weiter
+     * Variante A: aus einer File-Variable
+     * Variante B: aus einer ConfigMap in OpenShift, per `curl` und `jq`
+  1. Stage `pruefen`: Job `ca-chain-pruefen` zerlegt die Datei und prueft jedes Zertifikat
+  1. Der Job wird rot, wenn ein Zertifikat abgelaufen ist, bald ablaeuft oder die Chain nicht verkettet ist
+
+### Schritt 1: Projekt anlegen
+
+  1. Neues leeres Projekt auf gitlab.com anlegen, z.B. `t-ca-chain`
+  1. Datei `.gitlab-ci.yml` im Projekt anlegen (siehe Schritt 3 oder 4)
+
+### Schritt 2: CA-Datei bereitstellen (Variante A)
+
+Die CA-Datei kommt als CI/CD-Variable vom Typ **File**:
+
+  1. Settings > CI/CD > Variables > Add variable
+     * Type: **File**
+     * Key: `CA_BUNDLE`
+     * Value: die PEM-Datei, mehrere Zertifikate untereinander
+     * Haken bei "Protect variable" abwaehlen (sonst fehlt sie auf Branches wie `feature/*`)
+
+Eine Testdatei mit zwei Zertifikaten (Root und Intermediate von Let's Encrypt) holst du so:
+
+```
+curl -s https://letsencrypt.org/certs/isrgrootx1.pem > ca-bundle.crt
+curl -s https://letsencrypt.org/certs/2024/r11.pem >> ca-bundle.crt
+grep -c "BEGIN CERTIFICATE" ca-bundle.crt
+```
+
+Der Inhalt von `ca-bundle.crt` kommt in das Feld Value. Das Intermediate R11 laeuft am 12.03.2027 ab: ab dem 10.02.2027 meldet der Job dafuer die 30-Tage-Warnung (rot). Das ist gewollt und zeigt die Warnung.
+
+### Schritt 3: Pipeline (Variante A, File-Variable)
+
+```
+stages:
+  - pruefen
+
+ca-chain-pruefen:
+  stage: pruefen
+  image: alpine:3.20
+  variables:
+    WARN_TAGE: "30"
+  script:
+    - apk add --no-cache openssl
+    - test -s "$CA_BUNDLE" || { echo "CA-Datei leer"; exit 1; }
+    - grep -q "BEGIN CERTIFICATE" "$CA_BUNDLE" || { echo "Kein Zertifikat in der Datei"; exit 1; }
+    - mkdir -p /tmp/ca && cd /tmp/ca
+    - awk '/BEGIN CERT/{n++} n{print > ("c-" n ".pem")}' "$CA_BUNDLE"
+    - echo "Anzahl Zertifikate:" $(ls c-*.pem | wc -l)
+    - |
+      FEHLER=0
+      WARN_SEK=$((WARN_TAGE * 86400))
+      for f in c-*.pem; do
+        echo "=== $f"
+        openssl x509 -in "$f" -noout -subject -issuer -startdate -enddate
+        if ! openssl x509 -in "$f" -noout -checkend 0; then
+          echo "FEHLER: abgelaufen"; FEHLER=1
+        elif ! openssl x509 -in "$f" -noout -checkend "$WARN_SEK"; then
+          echo "WARNUNG: laeuft in weniger als $WARN_TAGE Tagen ab"; FEHLER=1
+        fi
+        if ! openssl verify -CAfile "$CA_BUNDLE" "$f"; then
+          echo "FEHLER: Chain nicht verifizierbar"; FEHLER=1
+        fi
+      done
+      exit $FEHLER
+```
+
+  * `awk` schreibt jedes Zertifikat in eine eigene Datei `c-1.pem`, `c-2.pem`, ...
+  * `-checkend 0` schlaegt fehl, wenn das Zertifikat schon abgelaufen ist
+  * `-checkend 2592000` schlaegt fehl, wenn es in weniger als 30 Tagen ablaeuft (30 * 86400 Sekunden)
+  * `openssl verify -CAfile` prueft die Signatur gegen alle Zertifikate der Datei
+  * Das Skript laeuft bis zum Ende und meldet alle Fehler, nicht nur den ersten
+
+### Schritt 4: CA-Datei aus OpenShift holen (Variante B)
+
+Statt der File-Variable liest ein eigener Job die CA-Datei aus der ConfigMap
+`user-ca-bundle` im Namespace `openshift-config`. Er braucht dafuer ein Token mit Leserecht.
+
+Variablen im Projekt:
+
+  * `OC_SERVER`: API-Adresse, z.B. `https://api.cluster.example.com:6443`
+  * `OC_TOKEN`: Token mit Leserecht auf die ConfigMap (Haken bei "Mask variable")
+  * `OC_CA`: Type **File**, die CA des Clusters fuer die API (damit `curl` ohne `-k` auskommt)
+
+```
+stages:
+  - holen
+  - pruefen
+
+ca-holen:
+  stage: holen
+  image: alpine:3.20
+  script:
+    - apk add --no-cache curl jq
+    - |
+      curl -sf --cacert "$OC_CA" -H "Authorization: Bearer $OC_TOKEN" \
+        "$OC_SERVER/api/v1/namespaces/openshift-config/configmaps/user-ca-bundle" \
+        | jq -r '.data["ca-bundle.crt"]' > ca-bundle.crt
+    - test -s ca-bundle.crt || { echo "CA-Datei leer"; exit 1; }
+    - grep -q "BEGIN CERTIFICATE" ca-bundle.crt || { echo "Kein Zertifikat in der Datei"; exit 1; }
+    - echo "Anzahl Zertifikate:" $(grep -c "BEGIN CERTIFICATE" ca-bundle.crt)
+  artifacts:
+    paths:
+      - ca-bundle.crt
+    expire_in: 1 hour
+
+ca-chain-pruefen:
+  stage: pruefen
+  image: alpine:3.20
+  needs: [ca-holen]
+  variables:
+    WARN_TAGE: "30"
+  script:
+    - apk add --no-cache openssl
+    - mkdir -p /tmp/ca
+    - awk '/BEGIN CERT/{n++} n{print > ("/tmp/ca/c-" n ".pem")}' ca-bundle.crt
+    - |
+      FEHLER=0
+      WARN_SEK=$((WARN_TAGE * 86400))
+      for f in /tmp/ca/c-*.pem; do
+        echo "=== $f"
+        openssl x509 -in "$f" -noout -subject -enddate
+        if ! openssl x509 -in "$f" -noout -checkend 0; then
+          echo "FEHLER: abgelaufen"; FEHLER=1
+        elif ! openssl x509 -in "$f" -noout -checkend "$WARN_SEK"; then
+          echo "WARNUNG: laeuft in weniger als $WARN_TAGE Tagen ab"; FEHLER=1
+        fi
+        if ! openssl verify -CAfile ca-bundle.crt "$f"; then
+          echo "FEHLER: Chain nicht verifizierbar"; FEHLER=1
+        fi
+      done
+      exit $FEHLER
+```
+
+  * `jq -r '.data["ca-bundle.crt"]'` liest den Wert korrekt, auch mit Zeilenumbruechen und Escapes. Eine Auswertung mit `sed` ist dagegen fragil
+  * `curl -f` bricht bei HTTP-Fehlern (401, 403, 404) ab. Der Runner fuehrt die Pipe mit `pipefail` aus, der Job scheitert dann mit `exit code 22` (getestet mit falschem Token)
+  * `--cacert "$OC_CA"` prueft das API-Zertifikat. Ein `-k` waere genau die Pruefung, die wir hier machen wollen, abgeschaltet
+  * Die zwei `test`/`grep`-Zeilen fangen den Rest ab: Antwort ohne Zertifikat, z.B. wenn die ConfigMap den Key nicht hat (`jq` liefert dann `null`)
+  * Das Token braucht nur `get` auf die ConfigMap `user-ca-bundle` in `openshift-config`
+  * Statt `user-ca-bundle` kann die ConfigMap auch `kube-root-ca.crt` (Key `ca.crt`) oder `default-ingress-cert` in `openshift-config-managed` (Key `ca-bundle.crt`) sein
+
+### Schritt 5: Ergebnis lesen
+
+Pipeline laufen lassen (Build > Pipelines). Erwartet im Log, je Zertifikat:
+
+  * `notAfter=...` und das Subject
+  * `Certificate will not expire` bzw. bei Ablauf `Certificate will expire`
+  * `c-1.pem: OK`, wenn das Zertifikat bis zu einem Anker in der Datei verkettet ist
+
+Bedeutung der Fehler:
+
+  * `unable to get local issuer certificate`: ein Zwischenzertifikat oder die Root fehlt in der Datei
+  * `certificate has expired`: das Zertifikat ist abgelaufen
+  * Job rot: mindestens ein Zertifikat ist abgelaufen, laeuft bald ab oder die Chain ist unvollstaendig
+
+### Schritt 6: Fehlerfall pruefen
+
+Ein Intermediate ohne Root: In der Variable `CA_BUNDLE` nur das zweite Zertifikat (`r11.pem`) eintragen.
+
+Erwartet:
+
+  * Der Job wird rot
+  * `openssl verify` meldet fuer das Intermediate `unable to get local issuer certificate`, weil die Root fehlt
+
+Danach beide Zertifikate wieder eintragen, der Job wird gruen.
+
+Ein abgelaufenes Zertifikat:
+
+```
+echo | openssl s_client -connect expired.badssl.com:443 -servername expired.badssl.com 2>/dev/null | openssl x509 > expired.pem
+```
+
+Den Inhalt von `expired.pem` an `CA_BUNDLE` anhaengen. Der Job wird rot mit `FEHLER: abgelaufen`.
+
+### Schritt 7: Regelmaessig pruefen
+
+  1. Build > Pipeline schedules > New schedule
+  1. Intervall z.B. `0 6 * * 1` (montags 06:00)
+  1. Bei rotem Job schickt GitLab die Standard-Pipeline-Mail
+
+### Hinweise fuer den Alltag
+
+  * Bei grossen System-Bundles (z.B. dem injizierten `trusted-ca-bundle` mit ueber 100 Zertifikaten) die Ausgabe auf die eigene CA einschraenken: Schleife nur ausfuehren, wenn `openssl x509 -noout -subject` zum Namen der eigenen CA passt
+  * Fehlt die Root in der Datei absichtlich, prueft `openssl verify -partial_chain -CAfile ca-bundle.crt c-1.pem` das oberste Glied als Anker
+  * Das Bundle im Pod selbst pruefen (ohne Pipeline): `kubectl exec <pod> -- cat /etc/ssl/certs/ca-certificates.crt > ca-bundle.crt`, danach dieselbe Schleife. Auf RHEL-Images liegt es unter `/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem`
+  * Java nutzt einen eigenen Truststore: `keytool -list -cacerts` zeigt die Zertifikate
+  * Auf OpenShift laufen Pods standardmaessig ohne Root. Die Jobs hier laufen auf dem Runner in einem eigenen Image und sind davon nicht betroffen. Laeuft der Runner selbst auf OpenShift, scheitert `apk add` evtl. Dann ein Image mit vorinstalliertem `openssl`, `curl` und `jq` nehmen
+  * Das Token `OC_TOKEN` und seine Rechte regelmaessig pruefen: ein abgelaufenes oder entzogenes Token scheitert mit `401` bzw. `403`
 
 ### GitLab Duo einrichten: Fix CI/CD Pipeline Flow
 
