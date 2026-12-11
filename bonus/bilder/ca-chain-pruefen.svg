@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="420" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">CA-Zertifikate und Chain pr&#252;fen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Die CA-Datei wird zerlegt, jedes Zertifikat auf Ablauf und Verkettung gepr&#252;ft. Das Serverzertifikat ist nicht n&#246;tig.</text>
+
+  <text x="125" y="104" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Quelle</text>
+  <text x="385" y="104" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage holen</text>
+  <text x="680" y="104" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage pr&#252;fen</text>
+
+  <rect x="40" y="120" width="170" height="70" rx="10" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="54" y="146" font-size="14" font-weight="bold" fill="#1f2430">File-Variable</text>
+  <text x="54" y="168" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">CA_BUNDLE</text>
+  <rect x="40" y="210" width="170" height="70" rx="10" fill="#f1f3f6" stroke="#9aa3b2" stroke-width="2"/>
+  <text x="54" y="236" font-size="14" font-weight="bold" fill="#1f2430">OpenShift</text>
+  <text x="54" y="258" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">ConfigMap user-ca-bundle</text>
+
+  <path d="M212,155 L530,155 L530,170 L568,170" fill="none" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <line x1="212" y1="245" x2="268" y2="245" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <rect x="270" y="210" width="230" height="70" rx="10" fill="#e8f0fb" stroke="#3b78d1" stroke-width="2"/>
+  <text x="284" y="234" font-size="14" font-weight="bold" fill="#1f4f99">ca-holen</text>
+  <text x="284" y="256" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">curl | jq -r .data[...]</text>
+  <path d="M500,245 L530,245 L530,190 L568,190" fill="none" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <rect x="570" y="120" width="350" height="160" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="586" y="146" font-size="14" font-weight="bold" fill="#14683a">ca-chain-pruefen</text>
+  <text x="586" y="172" font-size="12" fill="#1f2430">1. awk zerlegt die Datei: c-1.pem, c-2.pem, ...</text>
+  <text x="586" y="194" font-size="12" fill="#1f2430">2. openssl x509 -checkend 0 / 30 Tage</text>
+  <text x="586" y="216" font-size="12" fill="#1f2430">3. openssl verify -CAfile Bundle c-N.pem</text>
+  <text x="586" y="244" font-size="12" font-weight="bold" fill="#14683a">gr&#252;n: alle OK</text>
+  <text x="586" y="264" font-size="12" font-weight="bold" fill="#b3261e">rot: abgelaufen, bald ablaufend oder Glied fehlt</text>
+
+  <text x="40" y="330" font-size="13" font-weight="bold" fill="#1f2430">Fehlermeldungen</text>
+  <text x="40" y="352" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">unable to get local issuer certificate</text>
+  <text x="420" y="352" font-size="12" fill="#5b6475">Zwischenzertifikat oder Root fehlt in der Datei</text>
+  <text x="40" y="374" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">certificate has expired</text>
+  <text x="420" y="374" font-size="12" fill="#5b6475">Zertifikat ist abgelaufen</text>
+  <text x="40" y="396" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">exit code 22</text>
+  <text x="420" y="396" font-size="12" fill="#5b6475">Abruf der ConfigMap abgelehnt (Token, Rechte, Name)</text>
+</svg>

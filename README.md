@@ -36,6 +36,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
   1. GitLab CI und Docker
      * [Docker in der Pipeline: image, Kaniko, services, Container starten/stoppen, Environments](07-gitlab-ci-docker/01-docker-in-der-pipeline.md)
      * [Neue Version per SSH und Docker Compose auf einer VM ausrollen (optional)](07-gitlab-ci-docker/02-deploy-per-ssh.md)
+     * [Mit Kustomize auf den Kubernetes-Cluster ausrollen (dev und prod)](07-gitlab-ci-docker/03-kustomize-deploy.md)
      * Zusatz: [Express.js Image bauen (Kaniko)](07-gitlab-ci-docker/01-image-bauen-und-registry.md)
 
   1. GitLab CI und Jenkins
@@ -44,9 +45,11 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
 
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
+     * [Reports, Links und Meldungen im Merge Request](bonus/12-reports-und-meldungen-im-merge-request.md)
      * [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
      * [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)
      * [Zertifikat pruefen, bevor deployt wird](bonus/08-zertifikat-pruefen.md)
      * [Eigene CA fuer Node.js (Pod zu Pod), Zertifikat vor dem Rollout pruefen](bonus/09-ca-zertifikat-nodejs-pod-zu-pod.md)
+     * [CA-Zertifikate und Chain pruefen (auch aus OpenShift)](bonus/13-ca-chain-pruefen.md)
      * [GitLab Duo einrichten: Fix CI/CD Pipeline Flow](bonus/10-gitlab-duo-einrichten.md)
      * [SVN mit GitLab CI/CD integrieren](bonus/11-svn-mit-gitlab-ci-integrieren.md)

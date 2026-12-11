@@ -1,0 +1,7 @@
+resources:
+  - deployment.yml
+  - service.yml
+configMapGenerator:
+  - name: web-html
+    files:
+      - index.html
