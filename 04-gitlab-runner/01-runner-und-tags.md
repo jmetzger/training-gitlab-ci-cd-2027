@@ -106,6 +106,33 @@ Auf gitlab.com brauchen die Teilnehmer keinen eigenen Runner. Fuer die Demo gilt
   2. Auf einer Maschine mit Docker `gitlab-runner register` ausfuehren (URL `https://gitlab.com`, Token, Executor `docker`).
   3. Der Runner erscheint in der Liste. Jobs mit seinen Tags laufen jetzt dort.
 
+## Wie viele Jobs gleichzeitig? (concurrent)
+
+Ein Runner fuehrt standardmaessig nur **einen** Job zugleich aus (`concurrent = 1`). Weitere Jobs stehen auf `pending`, bis der Runner frei ist
+(nicht getestet, nach Doku). Die Einstellung steht in `/etc/gitlab-runner/config.toml` auf dem Runner-Host:
+
+```
+concurrent = 4
+
+[[runners]]
+  name = "mein-runner"
+  limit = 4
+  executor = "docker"
+```
+
+  * `concurrent` ist die globale Obergrenze fuer alle `[[runners]]`-Eintraege zusammen
+  * `limit` begrenzt nur diesen einen Eintrag (`0` = unbegrenzt, aber nie mehr als `concurrent`)
+  * Nach der Aenderung: `sudo gitlab-runner restart` (der Runner liest die Datei auch von selbst neu ein)
+  * Docker-Executor: jeder Job bekommt einen eigenen Container, parallele Jobs sind unkritisch, solange CPU und RAM reichen
+  * Shell-Executor: alle Jobs teilen sich das System, feste Pfade und Ports koennen kollidieren
+  * Beim Kubernetes-Runner steht der Wert in den Helm-Values (`concurrent: 4`), jeder Job ist ein eigener Pod
+
+**Den Wert sieht man nicht in der Weboberflaeche.** Unter **Settings** -> **CI/CD** -> **Runners** stehen Status, Version, Executor und Tags,
+und in der Job-Liste des Runners siehst du, wie viele Jobs gerade laufen. Das Limit selbst steht nur in der `config.toml` (oder den Helm-Values).
+
+Indirekt pruefen: Pipeline mit sechs Jobs in einer Stage (`sleep 60`). Die Zahl der Jobs auf `running` ist das wirksame Limit, der Rest steht auf `pending`.
+Die Shared Runner von gitlab.com skalieren selbst, dort bremsen eher Compute-Minuten.
+
 ## Zusammenfassung
 
 | Frage | Antwort |
@@ -113,7 +140,8 @@ Auf gitlab.com brauchen die Teilnehmer keinen eigenen Runner. Fuer die Demo gilt
 | Wer fuehrt Jobs aus? | Ein Runner, nicht GitLab selbst |
 | Welcher Runner nimmt den Job? | Einer, der alle `tags:` des Jobs hat |
 | Job ohne `tags:` | Laeuft auf einem Runner, der untagged Jobs annimmt |
-| Job auf `pending` | Kein passender Runner online, Tags pruefen |
+| Job auf `pending` | Kein passender Runner online, Tags pruefen, oder `concurrent` ausgeschoepft |
+| Jobs gleichzeitig | `concurrent` in der `config.toml` (Standard 1), nicht in der Weboberflaeche sichtbar |
 
 ## Aufraeumen
 
