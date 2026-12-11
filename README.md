@@ -31,6 +31,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
 
   1. GitLab CI Templates
      * [Templates: wiederverwenden und versionieren](06-templates/01-templates.md) (extends, include, Tags, inputs)
+     * [Monatlicher Rebuild von vielen Apps (Orchestrator, Template, Trigger)](06-templates/02-monatlicher-rebuild.md)
 
   1. GitLab CI und Docker
      * [Docker in der Pipeline: image, Kaniko, services, Container starten/stoppen, Environments](07-gitlab-ci-docker/01-docker-in-der-pipeline.md)

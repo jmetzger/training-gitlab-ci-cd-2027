@@ -1,0 +1,40 @@
+spec:
+  inputs:
+    app_name:
+    java_version:
+      default: "21"
+---
+stages:
+  - build
+  - image
+  - deploy
+
+build:
+  stage: build
+  image: alpine:3.20
+  script:
+    - echo "Baue $[[ inputs.app_name ]] mit Java $[[ inputs.java_version ]]"
+    - mkdir -p target
+    - echo "dummy-jar" > target/$[[ inputs.app_name ]].jar
+  artifacts:
+    paths:
+      - target/
+
+image-bauen:
+  stage: image
+  image: alpine:3.20
+  script:
+    - TAG="$(date +%F)-$CI_COMMIT_SHORT_SHA"
+    - echo "Rebuild = ${REBUILD:-false}"
+    - echo "docker build --pull --no-cache -t $CI_REGISTRY_IMAGE:$TAG ."
+    - ls target/
+    - echo "IMAGE_TAG=$TAG" > tag.env
+  artifacts:
+    reports:
+      dotenv: tag.env
+
+deploy:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - echo "Deploy $[[ inputs.app_name ]] mit Image $CI_REGISTRY_IMAGE:$IMAGE_TAG"

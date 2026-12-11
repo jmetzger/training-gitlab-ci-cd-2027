@@ -1,0 +1,5 @@
+# Test des Templates im Template-Projekt selbst
+include:
+  - local: templates/java-image.yml
+    inputs:
+      app_name: testapp

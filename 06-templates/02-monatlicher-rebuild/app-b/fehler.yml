@@ -1,0 +1,5 @@
+# Zusatz am Ende von app-b/.gitlab-ci.yml (Fehlerfall)
+build:
+  script:
+    - echo "Compile-Fehler in app-b"
+    - exit 1

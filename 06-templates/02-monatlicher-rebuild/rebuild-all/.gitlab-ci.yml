@@ -1,0 +1,29 @@
+stages:
+  - rebuild
+  - report
+
+rebuild:
+  stage: rebuild
+  parallel:
+    matrix:
+      - APP: [app-a, app-b, app-c]
+  trigger:
+    project: $CI_PROJECT_NAMESPACE/$APP
+    branch: main
+    strategy: depend
+  variables:
+    REBUILD: "true"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+report:
+  stage: report
+  image: alpine:3.20
+  script:
+    - echo "Rebuild-Lauf beendet, Details in $CI_PIPELINE_URL"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: always

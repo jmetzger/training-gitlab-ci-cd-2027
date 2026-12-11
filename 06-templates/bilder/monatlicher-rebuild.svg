@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Monatlicher Rebuild: ein Schedule, viele Apps</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Der Orchestrator stoesst die Pipelines der Apps an. Die Logik steckt im versionierten Template.</text>
+
+  <rect x="40" y="100" width="260" height="120" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="126" font-size="15" font-weight="bold" fill="#1f2430">rebuild-all (Orchestrator)</text>
+  <text x="56" y="152" font-size="13" fill="#1f2430">Schedule: 0 3 1 * *</text>
+  <text x="56" y="174" font-size="13" fill="#1f2430" font-family="Consolas, Menlo, monospace">trigger: project: $APP</text>
+  <text x="56" y="196" font-size="13" fill="#1f2430" font-family="Consolas, Menlo, monospace">strategy: depend</text>
+
+  <rect x="400" y="100" width="260" height="46" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="416" y="128" font-size="14" fill="#1f2430">app-a: build, image, deploy</text>
+  <rect x="400" y="166" width="260" height="46" rx="10" fill="#fdecea" stroke="#d64545" stroke-width="2"/>
+  <text x="416" y="194" font-size="14" fill="#1f2430">app-b: Fehler im Build</text>
+  <rect x="400" y="232" width="260" height="46" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="416" y="260" font-size="14" fill="#1f2430">app-c: build, image, deploy</text>
+
+  <line x1="300" y1="140" x2="398" y2="123" stroke="#3b6fd4" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <line x1="300" y1="160" x2="398" y2="189" stroke="#3b6fd4" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <line x1="300" y1="180" x2="398" y2="255" stroke="#3b6fd4" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <rect x="700" y="100" width="220" height="178" rx="12" fill="#f8f9fb" stroke="#d6dbe3" stroke-width="2"/>
+  <text x="716" y="126" font-size="15" font-weight="bold" fill="#1f2430">rebuild-templates</text>
+  <text x="716" y="152" font-size="13" fill="#1f2430" font-family="Consolas, Menlo, monospace">java-image.yml</text>
+  <rect x="716" y="168" width="110" height="28" rx="14" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="771" y="187" font-size="13" font-weight="bold" fill="#14683a" text-anchor="middle" font-family="Consolas, Menlo, monospace">ref: v1.0.0</text>
+  <text x="716" y="226" font-size="12.5" fill="#5b6475">Jede App bindet das</text>
+  <text x="716" y="244" font-size="12.5" fill="#5b6475">Template per include mit</text>
+  <text x="716" y="262" font-size="12.5" fill="#5b6475">festem Tag ein.</text>
+  <line x1="660" y1="123" x2="698" y2="150" stroke="#8a93a3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pfeil)"/>
+
+  <rect x="40" y="310" width="880" height="170" rx="12" fill="#f8f9fb" stroke="#d6dbe3" stroke-width="2"/>
+  <text x="58" y="336" font-size="15" font-weight="bold" fill="#1f2430">Merke</text>
+  <text x="58" y="366" font-size="14" fill="#1f2430">1  Ein Repo pro App: eigene Rechte, Tags und Pipeline. Ein Fehler bleibt bei der einen App.</text>
+  <text x="58" y="394" font-size="14" fill="#1f2430">2  Der Orchestrator gehoert dem Plattform-Team und kennt nur die Liste der Apps.</text>
+  <text x="58" y="422" font-size="14" fill="#1f2430">3  strategy: depend: Der Orchestrator-Job wird rot, wenn die App-Pipeline rot wird.</text>
+  <text x="58" y="450" font-size="14" fill="#1f2430">4  Die anderen Apps laufen trotzdem weiter. Der Report-Job laeuft mit when: always.</text>
+</svg>
