@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="400" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Eigene CA f&#252;r Node.js, Pod zu Pod</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Erst Zertifikat pr&#252;fen, dann CA und Secret anlegen, dann den Pod ausrollen.</text>
+
+  <text x="170" y="104" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage pretest</text>
+  <text x="480" y="104" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage config</text>
+  <text x="790" y="104" font-size="12" font-weight="bold" fill="#5b6475" text-anchor="middle">Stage deploy</text>
+
+  <rect x="40" y="114" width="260" height="110" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="54" y="140" font-size="14" font-weight="bold" fill="#14683a">zertifikat-pruefen</text>
+  <text x="54" y="162" font-size="12" fill="#1f2430">CA und Server-Zertifikat: Ablauf</text>
+  <text x="54" y="180" font-size="12" fill="#1f2430">Hostname in den SANs</text>
+  <text x="54" y="198" font-size="12" fill="#1f2430">Schl&#252;ssel passt, Kette durch CA gedeckt</text>
+
+  <line x1="302" y1="169" x2="348" y2="169" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <rect x="350" y="114" width="260" height="110" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="364" y="140" font-size="14" font-weight="bold" fill="#14683a">config-anlegen</text>
+  <text x="364" y="162" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">ConfigMap firmen-ca</text>
+  <text x="364" y="180" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">Secret backend-tls</text>
+  <text x="364" y="198" font-size="12" fill="#5b6475">CA &#246;ffentlich, Schl&#252;ssel geheim</text>
+
+  <line x1="612" y1="169" x2="658" y2="169" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <rect x="660" y="114" width="260" height="110" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="674" y="140" font-size="14" font-weight="bold" fill="#14683a">deploy</text>
+  <text x="674" y="162" font-size="12" fill="#1f2430">Backend-Pod mit Secret</text>
+  <text x="674" y="180" font-size="12" fill="#1f2430">Client-Pod mit ConfigMap</text>
+  <text x="674" y="198" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">NODE_EXTRA_CA_CERTS</text>
+
+  <rect x="40" y="260" width="880" height="110" rx="10" fill="#fff8e6" stroke="#e0a800" stroke-width="2"/>
+  <text x="56" y="286" font-size="14" font-weight="bold" fill="#1f2430">Merke</text>
+  <text x="56" y="308" font-size="13" fill="#1f2430">Der Client-Pod braucht nur die CA (ca.crt), nie Server-Zertifikat oder Schl&#252;ssel.</text>
+  <text x="56" y="328" font-size="13" fill="#1f2430">Die eigene CA wird nicht automatisch in den Pod geschrieben und steht im CI-Job nicht zur Verf&#252;gung.</text>
+  <text x="56" y="348" font-size="13" fill="#1f2430">Fehlt die ConfigMap beim Start, bleibt der Pod in ContainerCreating (FailedMount).</text>
+</svg>
