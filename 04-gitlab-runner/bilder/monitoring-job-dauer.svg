@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Wie lange laufen die Jobs? Drei Wege zu den Zahlen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Oberfl&#228;che (Analyze), API (curl) und Monitoring (Exporter, Prometheus, Grafana)</text>
+
+  <!-- GitLab -->
+  <rect x="40" y="110" width="250" height="380" rx="12" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="56" y="136" font-size="15" font-weight="bold" fill="#8a5300">GitLab (gitlab.com)</text>
+  <rect x="56" y="152" width="218" height="64" rx="8" fill="#ffffff" stroke="#d98a1c"/>
+  <text x="68" y="176" font-size="13" font-weight="bold" fill="#1f2430">Analyze</text>
+  <text x="68" y="196" font-size="12" fill="#1f2430">CI/CD analytics im Browser</text>
+  <rect x="56" y="230" width="218" height="104" rx="8" fill="#ffffff" stroke="#d98a1c"/>
+  <text x="68" y="254" font-size="13" font-weight="bold" fill="#1f2430">REST API v4</text>
+  <text x="68" y="276" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">/projects/:id/jobs</text>
+  <text x="68" y="296" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">/projects/:id/pipelines</text>
+  <text x="68" y="316" font-size="11.5" fill="#1f2430">duration, queued_duration</text>
+  <rect x="56" y="348" width="218" height="126" rx="8" fill="#ffffff" stroke="#d98a1c"/>
+  <text x="68" y="372" font-size="13" font-weight="bold" fill="#1f2430">Jobs und Pipelines</text>
+  <text x="68" y="394" font-size="12" fill="#1f2430">queued: wartet auf Runner</text>
+  <text x="68" y="414" font-size="12" fill="#1f2430">duration: l&#228;uft auf Runner</text>
+  <text x="68" y="440" font-size="12" fill="#5b6475">Token mit read_api</text>
+  <text x="68" y="460" font-size="12" fill="#5b6475">(Personal/Project Access Token)</text>
+
+  <!-- Zugriff -->
+  <rect x="340" y="110" width="170" height="64" rx="10" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="354" y="136" font-size="14" font-weight="bold" fill="#244fa0">Du</text>
+  <text x="354" y="156" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">curl + jq</text>
+  <line x1="340" y1="142" x2="292" y2="142" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <line x1="340" y1="160" x2="276" y2="262" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+
+  <!-- Exporter -->
+  <rect x="340" y="250" width="190" height="100" rx="10" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="354" y="274" font-size="14" font-weight="bold" fill="#14683a">gitlab-ci-pipelines-</text>
+  <text x="354" y="292" font-size="14" font-weight="bold" fill="#14683a">exporter</text>
+  <text x="354" y="314" font-size="11.5" fill="#1f2430">holt Daten per API</text>
+  <text x="354" y="332" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">:8080/metrics</text>
+  <line x1="340" y1="300" x2="276" y2="290" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+
+  <!-- Runner -->
+  <rect x="340" y="390" width="190" height="84" rx="10" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="2"/>
+  <text x="354" y="414" font-size="14" font-weight="bold" fill="#4a3490">GitLab Runner</text>
+  <text x="354" y="436" font-size="11.5" fill="#1f2430">listen_address in config.toml</text>
+  <text x="354" y="456" font-size="11.5" fill="#1f2430" font-family="Consolas, Menlo, monospace">:9252/metrics</text>
+
+  <!-- Prometheus -->
+  <rect x="590" y="290" width="150" height="110" rx="10" fill="#fdecea" stroke="#d6453d" stroke-width="2"/>
+  <text x="604" y="316" font-size="14" font-weight="bold" fill="#a12a23">Prometheus</text>
+  <text x="604" y="338" font-size="11.5" fill="#1f2430">holt alle 30 s ab</text>
+  <text x="604" y="358" font-size="11.5" fill="#1f2430">speichert Zeitreihen</text>
+  <text x="604" y="378" font-size="11.5" fill="#1f2430">pr&#252;ft Regeln</text>
+  <line x1="588" y1="330" x2="532" y2="310" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <line x1="588" y1="360" x2="532" y2="428" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+  <text x="552" y="345" font-size="11" fill="#5b6475">scrape</text>
+
+  <!-- Grafana -->
+  <rect x="790" y="230" width="140" height="90" rx="10" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="804" y="256" font-size="14" font-weight="bold" fill="#244fa0">Grafana</text>
+  <text x="804" y="278" font-size="11.5" fill="#1f2430">Diagramme,</text>
+  <text x="804" y="296" font-size="11.5" fill="#1f2430">Top-Jobs, Trends</text>
+  <line x1="742" y1="330" x2="788" y2="290" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+
+  <!-- Alertmanager -->
+  <rect x="790" y="370" width="140" height="90" rx="10" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="804" y="396" font-size="14" font-weight="bold" fill="#8a5300">Alertmanager</text>
+  <text x="804" y="418" font-size="11.5" fill="#1f2430">Mail, Slack,</text>
+  <text x="804" y="436" font-size="11.5" fill="#1f2430">Mattermost</text>
+  <line x1="742" y1="372" x2="788" y2="402" stroke="#4a5568" stroke-width="2.2" marker-end="url(#pfeil)"/>
+
+  <!-- Legende -->
+  <rect x="590" y="110" width="340" height="96" rx="10" fill="#f7f8fa" stroke="#9aa3b2"/>
+  <text x="604" y="134" font-size="13" font-weight="bold" fill="#5b6475">Wichtige Metriken</text>
+  <text x="604" y="156" font-size="11" fill="#1f2430" font-family="Consolas, Menlo, monospace">gitlab_ci_pipeline_job_duration_seconds</text>
+  <text x="604" y="174" font-size="11" fill="#1f2430" font-family="Consolas, Menlo, monospace">gitlab_ci_pipeline_job_queued_duration_seconds</text>
+  <text x="604" y="192" font-size="11" fill="#1f2430" font-family="Consolas, Menlo, monospace">gitlab_ci_pipeline_duration_seconds</text>
+
+  <text x="40" y="528" font-size="13" fill="#5b6475">Der Exporter fragt gitlab.com, der Runner liefert seine Metriken selbst. Prometheus sammelt beides ein.</text>
+</svg>
