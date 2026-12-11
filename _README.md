@@ -58,7 +58,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
 ### CI/CD und der Git Workflow (Theorie mit Grafiken)
 
 
-![CI/CD auf einen Blick](bilder/cicd-ueberblick.svg)
+![CI/CD auf einen Blick](01-cicd-grundlagen/bilder/cicd-ueberblick.svg)
 
 ### Die Begriffe im Vergleich
 
@@ -94,7 +94,7 @@ Dasselbe Image wandert durch alle Umgebungen. Es wird nie pro Umgebung neu gebau
 
 ### Der Git Workflow
 
-![Git Workflow mit Feature-Branch](bilder/git-workflow.svg)
+![Git Workflow mit Feature-Branch](01-cicd-grundlagen/bilder/git-workflow.svg)
 
   1. Von `main` einen **Feature-Branch** abzweigen
   2. Committen und pushen: bei jedem Push laeuft die Pipeline
@@ -139,7 +139,7 @@ und die Regel "Pipelines must succeed" (Settings > Merge requests).
   * Ein **Runner** fuehrt die Jobs aus. Auf gitlab.com stehen dafuer **Shared Runner** bereit,
     du musst nichts installieren
 
-![Vom Push zum Job-Log](bilder/01-vom-push-zum-job.svg)
+![Vom Push zum Job-Log](02-gitlab-ci-grundlagen/bilder/01-vom-push-zum-job.svg)
 
 ### Schritt 1: Projekt anlegen
 
@@ -184,7 +184,7 @@ hallo-job:
 
 So wird aus der Datei eine Pipeline:
 
-![Von der Datei zur Pipeline](bilder/02-von-der-datei-zur-pipeline.svg)
+![Von der Datei zur Pipeline](02-gitlab-ci-grundlagen/bilder/02-von-der-datei-zur-pipeline.svg)
 
 ### Schritt 3: Pipeline beobachten
 
@@ -193,7 +193,7 @@ So wird aus der Datei eine Pipeline:
   * Auf die Pipeline-Nummer klicken -> du siehst den Job `hallo-job` in der Stage `build`
   * Auf den Job klicken -> das **Job-Log** oeffnet sich
 
-![Das Job-Log lesen](bilder/03-job-log-lesen.svg)
+![Das Job-Log lesen](02-gitlab-ci-grundlagen/bilder/03-job-log-lesen.svg)
 
 Im Log siehst du (gekuerzt):
 
@@ -264,7 +264,7 @@ Nichts zu tun. Das Projekt `pipeline-training` benutzen wir in den folgenden Ueb
 ### Rundgang durch die GitLab Plattform
 
 
-![Die GitLab-Plattform im Ueberblick](bilder/04-plattform-bereiche.svg)
+![Die GitLab-Plattform im Ueberblick](02-gitlab-ci-grundlagen/bilder/04-plattform-bereiche.svg)
 
 ### Ziel
 
@@ -372,7 +372,7 @@ Nichts zu tun.
   * Jobs **innerhalb einer Stage** laufen **parallel**
   * Die naechste Stage startet erst, wenn **alle** Jobs der vorigen Stage erfolgreich waren
 
-![Aufbau einer Pipeline](bilder/01-stages-aufbau.svg)
+![Aufbau einer Pipeline](03-pipelines/bilder/01-stages-aufbau.svg)
 
 ### Schritt 1: Eine Pipeline mit drei Stages
 
@@ -449,7 +449,7 @@ deploy-job   skipped
   * `deploy-job` wurde **uebersprungen** (skipped), weil die Stage davor nicht fehlerfrei war
   * Das Job-Log von `test-lint` endet mit `ERROR: Job failed: exit code 1`
 
-![Ein Job schlaegt fehl](bilder/02-job-fehlgeschlagen.svg)
+![Ein Job schlaegt fehl](03-pipelines/bilder/02-job-fehlgeschlagen.svg)
 
 Ein Skript-Befehl, der mit einem Exit-Code ungleich 0 endet, laesst den Job fehlschlagen.
 
@@ -480,7 +480,7 @@ deploy-job   passed
   * Pipeline Status: **passed** (bei GitLab mit Warnhinweis)
   * `deploy-job` laeuft trotzdem
 
-![allow_failure](bilder/03-allow-failure.svg)
+![allow_failure](03-pipelines/bilder/03-allow-failure.svg)
 
 ### Zusammenfassung
 
@@ -521,7 +521,7 @@ Variablen kann man an drei Stellen setzen:
 | `variables:` im Job | nur diesen Job | Ueberschreiben fuer einen Job |
 | **Settings** -> **CI/CD** -> **Variables** | das ganze Projekt | Passwoerter, Tokens (nicht im Repository!) |
 
-![Woher kommen Variablen?](bilder/04-variablen-quellen.svg)
+![Woher kommen Variablen?](03-pipelines/bilder/04-variablen-quellen.svg)
 
 ### Schritt 1: Geheime Variable in den Einstellungen anlegen
 
@@ -608,7 +608,7 @@ $ echo "MY_SECRET Wert = $MY_SECRET"
 MY_SECRET Wert = geheim12345
 ```
 
-![Job-Variable schlaegt globale Variable](bilder/05-variable-ueberschreiben.svg)
+![Job-Variable schlaegt globale Variable](03-pipelines/bilder/05-variable-ueberschreiben.svg)
 
 Was lernen wir daraus?
 
@@ -623,7 +623,7 @@ Was lernen wir daraus?
   * Der Wert steht jetzt im Klartext im Log
   * Stelle `MY_SECRET` danach wieder auf **Masked**
 
-![Masked oder Visible](bilder/06-masked-oder-visible.svg)
+![Masked oder Visible](03-pipelines/bilder/06-masked-oder-visible.svg)
 
 Merke: Maskierung ist ein Schutz gegen versehentliches Ausgeben, **kein** Schutz gegen jemanden,
 der die Pipeline-Datei veraendern darf (er kann den Wert z.B. ueber Umwege ausgeben).
@@ -669,7 +669,7 @@ der die Pipeline-Datei veraendern darf (er kann den Wert z.B. ueber Umwege ausge
 
 `only:` und `except:` sind aeltere Schreibweisen und werden nicht mehr empfohlen. Wir nutzen `rules`.
 
-![Wie GitLab rules auswertet](bilder/07-rules-auswertung.svg)
+![Wie GitLab rules auswertet](03-pipelines/bilder/07-rules-auswertung.svg)
 
 ### Schritt 1: Pipeline-Datei
 
@@ -727,7 +727,7 @@ deploy-prod   manual     (wartet auf Klick)
   * Die Pipeline bleibt im Status **manual** (blockiert), bis jemand bei `deploy-prod` auf **Play** klickt
   * Klicke auf **Play**: der Produktiv-Deploy laeuft, die Pipeline wird **passed**
 
-![Dieselbe Datei, zwei Branches](bilder/08-main-gegen-feature-branch.svg)
+![Dieselbe Datei, zwei Branches](03-pipelines/bilder/08-main-gegen-feature-branch.svg)
 
 ### Schritt 3: Verhalten auf einem Feature-Branch
 
@@ -758,7 +758,7 @@ deploy-review   passed
 
 ### Stolperfalle: changes ohne compare_to
 
-![changes und compare_to](bilder/09-changes-und-compare-to.svg)
+![changes und compare_to](03-pipelines/bilder/09-changes-und-compare-to.svg)
 
 Lass einmal `compare_to: refs/heads/main` weg und lege einen **neuen** Branch an.
 Beim ersten Push auf einen neuen Branch hat GitLab keinen Vergleichsstand und wertet
@@ -800,7 +800,7 @@ und das Ergebnis stimmt.
   * Die Pipeline wird dadurch ein Graph (DAG) statt einer starren Abfolge von Stages
   * Die Stages bleiben in der Datei erhalten, sie bestimmen nur noch die Darstellung
 
-![Stages gegen needs](bilder/10-stages-gegen-needs.svg)
+![Stages gegen needs](03-pipelines/bilder/10-stages-gegen-needs.svg)
 
 ### Schritt 1: Pipeline mit einem langsamen und einem schnellen Zweig
 
@@ -863,7 +863,7 @@ test-langsam    start 11:09:23   ende 11:09:48
 deploy-job      start 11:09:50   ende 11:10:04
 ```
 
-![Zeitachse mit needs](bilder/11-needs-zeitachse.svg)
+![Zeitachse mit needs](03-pipelines/bilder/11-needs-zeitachse.svg)
 
   * `test-schnell` startet, sobald `build-schnell` fertig ist, und muss **nicht** auf `build-langsam` warten
   * Ohne `needs` haetten beide Test-Jobs erst nach `build-langsam` gestartet
@@ -919,7 +919,7 @@ sagt dem Job, was der Ausloeser war:
 | Per Trigger-Token | `trigger` |
 | Zeitplan | `schedule` |
 
-![Fuenf Wege, eine Pipeline zu starten](bilder/12-fuenf-wege-pipeline-starten.svg)
+![Fuenf Wege, eine Pipeline zu starten](03-pipelines/bilder/12-fuenf-wege-pipeline-starten.svg)
 
 ### Schritt 1: Pipeline-Datei
 
@@ -1062,7 +1062,7 @@ Die fuenf Felder des Cron-Ausdrucks sind: Minute, Stunde, Tag, Monat, Wochentag.
   * Wissen, wann man welchen nimmt
   * Die Falle bei `workflow: rules` im Merge Request kennen
 
-![Pipeline abschalten: vier Wege](bilder/13-pipeline-abschalten.svg)
+![Pipeline abschalten: vier Wege](03-pipelines/bilder/13-pipeline-abschalten.svg)
 
 ### Voraussetzung
 
@@ -1266,7 +1266,7 @@ skip_ci:
 
 ### Die Kurzfassung
 
-![YAML: | gegen >](bilder/14-yaml-literal-folded.svg)
+![YAML: | gegen >](03-pipelines/bilder/14-yaml-literal-folded.svg)
 
 | Zeichen | Name | Zeilenumbrueche | Merksatz |
 |---------|------|-----------------|----------|
@@ -1380,7 +1380,7 @@ Das ist praktisch, damit lange Befehle lesbar bleiben, ohne Backslash am Zeilene
 ### Runner, Executors und Tags (stuck Job)
 
 
-![GitLab Runner im Ueberblick](bilder/runner-ueberblick.svg)
+![GitLab Runner im Ueberblick](04-gitlab-runner/bilder/runner-ueberblick.svg)
 
 ### Ziel
 
@@ -1530,7 +1530,7 @@ Die Shared Runner von gitlab.com skalieren selbst, dort bremsen eher Compute-Min
 ### Kubernetes-Runner im Cluster installieren
 
 
-![Kubernetes-Runner](bilder/kubernetes-runner.svg)
+![Kubernetes-Runner](04-gitlab-runner/bilder/kubernetes-runner.svg)
 
 ### Ziel
 
@@ -1717,7 +1717,7 @@ Danach auf gitlab.com unter **Settings** -> **CI/CD** -> **Runners** den Runner 
 ### Job-Dauer und Wartezeit: Analyze, API, Exporter und Grafana
 
 
-![Job-Dauer und Monitoring im Ueberblick](bilder/monitoring-job-dauer.svg)
+![Job-Dauer und Monitoring im Ueberblick](04-gitlab-runner/bilder/monitoring-job-dauer.svg)
 
 ### Ziel
 
@@ -1729,7 +1729,7 @@ Danach auf gitlab.com unter **Settings** -> **CI/CD** -> **Runners** den Runner 
 
 ### Schritt 1: Analyze - CI/CD analytics (der schnelle Blick)
 
-![CI/CD analytics im Ueberblick](bilder/analyze-ci-cd-analytics.svg)
+![CI/CD analytics im Ueberblick](04-gitlab-runner/bilder/analyze-ci-cd-analytics.svg)
 
   * Projekt oeffnen, in der linken Seitenleiste **Analyze** -> **CI/CD analytics**
   * Fuer den Einstieg nimm ein Projekt mit Historie, zum Beispiel `pipeline-training` aus Block 2
@@ -1780,7 +1780,7 @@ Eine "langsame Pipeline" hat zwei verschiedene Ursachen:
 
 Ohne beide Zahlen weisst du nicht, welches von beiden dein Problem ist.
 
-![Warten und Laufen: zwei Zeiten pro Job](bilder/queued-vs-duration.svg)
+![Warten und Laufen: zwei Zeiten pro Job](04-gitlab-runner/bilder/queued-vs-duration.svg)
 
 ### Schritt 2: Testprojekt mit unterschiedlichen Jobs
 
@@ -1836,7 +1836,7 @@ Dafuer kommt jetzt die API.
 
 ### Schritt 4: Zahlen ueber die API
 
-![API-Abfrage in drei Schritten](bilder/api-ablauf.svg)
+![API-Abfrage in drei Schritten](04-gitlab-runner/bilder/api-ablauf.svg)
 
 #### Token anlegen
 
@@ -2047,7 +2047,7 @@ Einen laufenden Prometheus mit Alarm haben wir nicht aufgebaut.
 
 #### Grafana
 
-![Beispiel-Dashboard in Grafana](bilder/grafana-dashboard.svg)
+![Beispiel-Dashboard in Grafana](04-gitlab-runner/bilder/grafana-dashboard.svg)
 
   * Datenquelle: Prometheus
   * Diagramm "Langsamste Jobs": `topk(5, gitlab_ci_pipeline_job_duration_seconds)`
@@ -2097,7 +2097,7 @@ docker rm -f exporter
 ### Artefakte, Cache und Package Registry
 
 
-![Artefakt, Cache und Package Registry](bilder/artefakt-cache-registry.svg)
+![Artefakt, Cache und Package Registry](05-caches-artefakte/bilder/artefakt-cache-registry.svg)
 
 ### Ziel
 
@@ -2341,7 +2341,7 @@ bis man es loescht. Fuer "Release-Dateien", die dauerhaft abrufbar sein sollen, 
 ### Monatlicher Rebuild von vielen Apps (Orchestrator, Template, Trigger)
 
 
-![Monatlicher Rebuild: ein Schedule, viele Apps](bilder/monatlicher-rebuild.svg)
+![Monatlicher Rebuild: ein Schedule, viele Apps](06-templates/bilder/monatlicher-rebuild.svg)
 
 ### Ziel
 
@@ -2627,7 +2627,7 @@ Die Projekte koennen bleiben.
 ### Docker in der Pipeline: image, Kaniko, services, Container starten/stoppen, Environments
 
 
-![Docker in der Pipeline](bilder/docker-in-der-pipeline.svg)
+![Docker in der Pipeline](07-gitlab-ci-docker/bilder/docker-in-der-pipeline.svg)
 
 ### Ziel
 
@@ -2712,7 +2712,7 @@ Deploy > Container Registry: Repository loeschen (optional).
 ### Neue Version per SSH und Docker Compose auf einer VM ausrollen (optional)
 
 
-![Neue Version per SSH und Compose ausrollen](bilder/deploy-per-ssh.svg)
+![Neue Version per SSH und Compose ausrollen](07-gitlab-ci-docker/bilder/deploy-per-ssh.svg)
 
 ### Ziel
 
@@ -2819,7 +2819,7 @@ docker compose -p web-$USER down
 ### Jenkins und GitLab CI: Unterschiede, Jenkinsfile uebersetzen, Migration
 
 
-![Jenkins und GitLab CI im Vergleich](bilder/jenkins-gitlab-architektur.svg)
+![Jenkins und GitLab CI im Vergleich](08-gitlab-ci-jenkins/bilder/jenkins-gitlab-architektur.svg)
 
 ### Ziel
 
@@ -2848,7 +2848,7 @@ Zu den zwei Formen im Jenkinsfile: Laut Jenkins-Doku ist die **deklarative** For
 
 ### Hintergrund: Jenkinsfile und .gitlab-ci.yml
 
-![Jenkinsfile und .gitlab-ci.yml](bilder/jenkinsfile-zu-gitlab-ci.svg)
+![Jenkinsfile und .gitlab-ci.yml](08-gitlab-ci-jenkins/bilder/jenkinsfile-zu-gitlab-ci.svg)
 
 ### Schritt 1: Das Jenkinsfile lesen
 
@@ -2980,7 +2980,7 @@ Nichts zu tun.
 ### Uebung: Jenkins-Pipeline mit Perl-Skripten migrieren
 
 
-![Perl-Skripte nach GitLab CI umziehen](bilder/perl-pipeline-migrieren.svg)
+![Perl-Skripte nach GitLab CI umziehen](08-gitlab-ci-jenkins/bilder/perl-pipeline-migrieren.svg)
 
 ### Ziel
 
@@ -3281,7 +3281,7 @@ Das Testprojekt kann bleiben oder unter Settings > General > Advanced > Delete p
 ### Unit Tests im Merge Request (JUnit-Report)
 
 
-![Unit Tests im Merge Request](bilder/unit-tests-im-merge-request.svg)
+![Unit Tests im Merge Request](bonus/bilder/unit-tests-im-merge-request.svg)
 
 ### Hintergrund
 
@@ -3556,7 +3556,7 @@ Settings -> General -> Advanced -> Delete project
 ### FastAPI Image bauen
 
 
-![FastAPI-Image mit Kaniko bauen](bilder/fastapi-image-bauen.svg)
+![FastAPI-Image mit Kaniko bauen](bonus/bilder/fastapi-image-bauen.svg)
 
 ### Ziel
 
@@ -3651,7 +3651,7 @@ Tipp: Auf der gemeinsamen VM sehen alle Teilnehmer dieselben Container. Port und
 ### Image Scan mit Trivy
 
 
-![Image scannen, bevor es hochgeladen wird](bilder/image-scan-trivy.svg)
+![Image scannen, bevor es hochgeladen wird](bonus/bilder/image-scan-trivy.svg)
 
 ### Pre-Thoughts 
 
@@ -3740,7 +3740,7 @@ build image:
 ### Zertifikat pruefen, bevor deployt wird
 
 
-![Zertifikat pruefen, bevor deployt wird](bilder/zertifikat-pruefen.svg)
+![Zertifikat pruefen, bevor deployt wird](bonus/bilder/zertifikat-pruefen.svg)
 
 ### Hintergrund
 
@@ -3969,7 +3969,7 @@ kubectl -n $USER delete deploy/web svc/web cm/web-conf secret/web-tls
 ### Eigene CA fuer Node.js (Pod zu Pod), Zertifikat vor dem Rollout pruefen
 
 
-![CA-Zertifikat fuer Node.js, Pod zu Pod](bilder/ca-zertifikat-nodejs.svg)
+![CA-Zertifikat fuer Node.js, Pod zu Pod](bonus/bilder/ca-zertifikat-nodejs.svg)
 
 ### Hintergrund
 
@@ -4306,7 +4306,7 @@ kubectl -n $USER delete configmap/node-code configmap/firmen-ca configmap/firmen
 ### GitLab Duo einrichten: Fix CI/CD Pipeline Flow
 
 
-![GitLab Duo repariert eine kaputte Pipeline](bilder/duo-fix-pipeline.svg)
+![GitLab Duo repariert eine kaputte Pipeline](bonus/bilder/duo-fix-pipeline.svg)
 
 ### Hintergrund
 
@@ -4328,12 +4328,12 @@ Voraussetzungen:
 
 ### Schritt 2: Flow aktivieren
 
-![Duo-Flow in der Gruppe einschalten](bilder/duo-einstellung.svg)
+![Duo-Flow in der Gruppe einschalten](bonus/bilder/duo-einstellung.svg)
 
 Standardmaessig ist nur "Code Review" angehakt. Der Flow, den wir brauchen, ist aus.
 So sieht die Seite in der Oberflaeche aus:
 
-![Foundational flows: Fix CI/CD Pipeline ist standardmaessig nicht angehakt](bilder/duo-foundational-flows.png)
+![Foundational flows: Fix CI/CD Pipeline ist standardmaessig nicht angehakt](bonus/bilder/duo-foundational-flows.png)
 
   1. "Flow execution" muss eingeschaltet sein
   1. "Foundational flows" muss eingeschaltet sein
