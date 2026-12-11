@@ -46,3 +46,4 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [Zertifikat pruefen, bevor deployt wird](bonus/08-zertifikat-pruefen.md)
      * [Eigene CA fuer Node.js (Pod zu Pod), Zertifikat vor dem Rollout pruefen](bonus/09-ca-zertifikat-nodejs-pod-zu-pod.md)
      * [GitLab Duo einrichten: Fix CI/CD Pipeline Flow](bonus/10-gitlab-duo-einrichten.md)
+     * [SVN mit GitLab CI/CD integrieren](bonus/11-svn-mit-gitlab-ci-integrieren.md)
