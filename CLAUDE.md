@@ -91,5 +91,6 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
   - 03/06-pipeline-abschalten: 19.7-Release-Datum 17.12.2026 ist nur abgeleitet (dritter Donnerstag), am 17.12. pruefen. Policies, Server Hook nur nach Doku/Quellcode.
   - 04/02-kubernetes-runner: `kubectl logs deploy/gitlab-runner` nicht getestet; OpenShift nicht getestet.
   - bonus/08-zertifikat-pruefen: Aufraeum-Befehl fuer den nginx nicht getestet.
+  - 08/02-perl-pipeline-migrieren: Tab Tests nur per API bestaetigt, nicht in der Weboberflaeche angeklickt. Echte Perl-Tests mit `prove` und TAP::Formatter::JUnit stehen nicht auf der Seite und sind nicht getestet (moeglicher Zusatz).
   - Klickwege in der Weboberflaeche nur nach Doku (Operate > Environments, Settings > CI/CD > Runners, Variables-Typ File).
 - Guacamole-Zugaenge fuer 10./11.12. sind per Mail eingetroffen (2026-12-09); ob Desktop-Ordner/pCloud dafuer angelegt wurden, ist nicht festgehalten.
