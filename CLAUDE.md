@@ -111,3 +111,15 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
   - Klickwege in der Weboberflaeche nur nach Doku (Operate > Environments, Settings > CI/CD > Runners, Variables-Typ File).
 - Lokal auf dem Trainer-Rechner liegt seit 2026-12-11 ein API-Token fuer training.tn1 in ~/.cache/claude-tok/gl (nicht im Repo, Ablauf 2026-12-19; ob er nach dem Leeren der Accounts noch gilt, ist nicht geprueft). Kann geloescht bzw. in GitLab widerrufen werden.
 - Guacamole-Zugaenge fuer 10./11.12. sind per Mail eingetroffen (2026-12-09); ob Desktop-Ordner/pCloud dafuer angelegt wurden, ist nicht festgehalten.
+
+## PDF (README.pdf), Stand 2026-12-14
+- Anlass am 2026-12-11: die SVG-Grafiken fehlten im PDF. Ursache: die Action haengt alle Unterseiten in eine Datei im Repo-Root, die relativen Bildpfade (`bilder/x.svg`) liefen ins Leere. Behoben im Repo `jmetzger/github-md2pdf` (auf Entscheidung des Trainers), gilt damit fuer alle Repos, die diese Action nutzen.
+- Stand dort (master, Commit 0d924c9, am 2026-12-14 geprueft): `pdf-deployment.yml` nutzt fest `dockertrainereu/github-md2pdf:2.0.0` (Docker Hub, nicht GitHub Registry). Node 22, Puppeteer 26.1.0, md-to-pdf 5.2.5, `package-lock.json` mit `npm ci`.
+- Neu in 2.0.0: Fusszeile ab Seite 2, links "Seite X von N", rechts "powered by Jochen \"im Blaumann\"(TM)", Seite 1 ohne beides (in `app.js` per pdf-lib gestempelt).
+- Neue Image-Version: Git-Tag `vX.Y.Z` pushen (baut das Image), danach die Version in `pdf-deployment.yml` anheben. Zurueck geht es mit `1.2.1` (altes Chromium, ohne Fusszeile).
+- PDF neu erzeugen: `gh workflow run pdf-deployment.yml --repo jmetzger/github-md2pdf --field repository=training-gitlab-ci-cd-2027` (Repo-Name auf GitHub, nicht der lokale Ordnername). Die Action nimmt nur, was gepusht ist, und committet `README.pdf` selbst.
+- README.pdf zuletzt am 2026-12-11 mit 2.0.0 erzeugt (Commit 3d767c9, 118 Seiten); Grafiken, Umbruch und Fusszeile hat der Trainer vorab an einem Vergleichs-PDF im Browser abgenommen. Nicht jede der 118 Seiten ist einzeln geprueft.
+- Offen:
+  - Dependabot in `github-md2pdf`: 1 offener Alert (`glob`, moderate).
+  - Markenzeichen in der Fusszeile ist (TM). Der Trainer fragte nach dem "deutschen Markennamen-Symbol"; das Zeichen (R) nur, wenn die Marke eingetragen ist (nicht geklaert). Der Trainer hat die Version mit (TM) abgenommen.
+  - Der Skill `workshop-training` nennt die feste Image-Version und die Fusszeile noch nicht.
