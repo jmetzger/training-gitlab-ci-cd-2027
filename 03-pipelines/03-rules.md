@@ -88,7 +88,7 @@ deploy-prod   manual     (wartet auf Klick)
 ## Schritt 3: Verhalten auf einem Feature-Branch
 
   * **Code** -> **Branches** -> **New branch**, Name `feature-1`, Quelle `main`
-  * Auf dem Branch eine beliebige Datei aendern (z.B. in der `README.md` einen Satz ergaenzen) und committen
+  * Auf dem Branch eine beliebige Datei aendern (z.B. in der `README.md` einen Satz ergaenzen (nicht im docs - verzeichnis) und committen
 
 **Erwartet:**
 
