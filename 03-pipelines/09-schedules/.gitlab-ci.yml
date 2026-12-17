@@ -1,0 +1,31 @@
+stages:
+  - test
+  - wartung
+
+variables:
+  AUFGABE: "keine"
+
+build-job:
+  stage: test
+  script:
+    - echo "Normaler Build nach einem Push"
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+
+nachttest:
+  stage: test
+  script:
+    - echo "Schedule = $CI_PIPELINE_SCHEDULE_DESCRIPTION"
+    - echo "AUFGABE = $AUFGABE"
+    - echo "Lange Tests laufen jetzt"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $AUFGABE == "nachttest"
+
+aufraeumen:
+  stage: wartung
+  script:
+    - echo "Schedule = $CI_PIPELINE_SCHEDULE_DESCRIPTION"
+    - echo "AUFGABE = $AUFGABE"
+    - echo "Alte Dateien werden geloescht"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $AUFGABE == "aufraeumen"
