@@ -52,6 +52,8 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
      * [Reports, Links und Meldungen im Merge Request](bonus/12-reports-und-meldungen-im-merge-request.md)
+     * [Versteckte Features: Was wird wann in der Oberflaeche sichtbar?](bonus/14-versteckte-ui-features.md)
+     * [Issues in GitLab und Umstieg von Jira](bonus/15-issues-und-jira-umstieg.md)
      * [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
      * [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)
      * [Zertifikat pruefen, bevor deployt wird](bonus/08-zertifikat-pruefen.md)
