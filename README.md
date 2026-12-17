@@ -53,3 +53,6 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [CA-Zertifikate und Chain pruefen (auch aus OpenShift)](bonus/13-ca-chain-pruefen.md)
      * [GitLab Duo einrichten: Fix CI/CD Pipeline Flow](bonus/10-gitlab-duo-einrichten.md)
      * [SVN mit GitLab CI/CD integrieren](bonus/11-svn-mit-gitlab-ci-integrieren.md)
+
+  1. Documentation
+     * [Gitlab CI/CD Predefined Variables](https://docs.gitlab.com/ci/variables/predefined_variables/)
