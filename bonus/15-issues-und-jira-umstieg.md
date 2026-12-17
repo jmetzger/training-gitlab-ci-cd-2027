@@ -39,6 +39,35 @@ Wer die Historie braucht: jira2gitlab bzw. Jira2Lab, ein eigenes Skript ueber di
 
 Die Jira-Vergleiche sind eine Einschaetzung und nicht in jedem Punkt geprueft. Tarife koennen sich aendern.
 
+## Was fehlt Entwicklern und im Release Management?
+
+Fuer Entwickler fehlt wenig Kritisches, beim Release Management sind die Luecken deutlicher.
+
+### Release Management
+
+| Problem | Auswirkung | Behelf in GitLab |
+|---|---|---|
+| Kein "Fix Version" / "Affects Version" mit Mehrfachauswahl, ein Issue hat nur **einen** Milestone | Ein Bugfix, der in 2.4, 2.5 und 3.0 landet, ist schlecht abbildbar | Labels wie fix-2.4 (keine Scoped Labels mit ::, diese schliessen sich gegenseitig aus) oder je Version ein eigenes Issue |
+| Keine Release-Uebersicht wie in Jira (Fortschritt, Warnungen bei offenen MRs oder roten Builds) | Status muss zusammengesucht werden | Milestone-Seite, eigene Auswertung ueber die API |
+| Keine Freigabeschritte im Ticket-Workflow | "Von QA abgenommen" laesst sich nicht erzwingen | MR-Approvals und Deployment-Approvals (ab Premium) |
+| Release Notes entstehen nicht automatisch aus den Tickets | Handarbeit | Changelog-API aus Commit-Trailern |
+| Abhaengigkeiten ueber Teams und Projekte nur eingeschraenkt | Release-Planung wird unuebersichtlich | "Blocks"-Verknuepfungen und Roadmap (kostenpflichtige Tarife) |
+
+### Entwickler
+
+  * Status aendert sich nicht so frei automatisch (z.B. "MR offen -> In Review"). Ohne Zusatzskript wird das Issue beim Merge im Wesentlichen nur geschlossen (Closes #12)
+  * Suche schwaecher als JQL, besonders bei Abfragen ueber die Historie
+  * Unteraufgaben und Hierarchien weniger flexibel
+  * Vorteil: Issue, Branch, Merge Request, Pipeline und Deployment sind ohne Zusatzaufwand verbunden
+
+### Vor einem Umstieg pruefen
+
+  1. Werden mehrere Versionen parallel gepflegt?
+  2. Braucht es nachweisbare Freigaben, z.B. fuer Audits?
+  3. Gibt es Releases, die viele Projekte gleichzeitig betreffen?
+
+Bei Ja zu 1 oder 2: vorher an einem echten Release durchspielen.
+
 ## Einschaetzung
 
   * Entwicklerteams mit schlanken Ablaeufen: GitLab reicht meist gut (enge Verbindung zu Merge Requests und Pipelines)
@@ -52,3 +81,4 @@ Die Jira-Vergleiche sind eine Einschaetzung und nicht in jedem Punkt geprueft. T
   * https://docs.gitlab.com/user/work_items/custom_fields/
   * https://docs.gitlab.com/user/group/epics/
   * https://docs.gitlab.com/integration/jira/
+  * https://docs.gitlab.com/user/project/changelogs/
