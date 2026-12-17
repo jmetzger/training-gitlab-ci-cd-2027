@@ -25,6 +25,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [Runner, Executors und Tags (stuck Job)](04-gitlab-runner/01-runner-und-tags.md)
      * [Kubernetes-Runner im Cluster installieren](04-gitlab-runner/02-kubernetes-runner.md)
      * [Job-Dauer und Wartezeit: Analyze, API, Exporter und Grafana](04-gitlab-runner/03-job-dauer-und-monitoring.md)
+     * [Runner erst spaeter anlegen: Was passiert mit dem wartenden Job?](04-gitlab-runner/04-runner-erst-spaeter-anlegen.md)
 
   1. Caches und Artefakte
      * [Artefakte, Cache und Package Registry](05-caches-artefakte/01-artefakte-cache-registry.md)
