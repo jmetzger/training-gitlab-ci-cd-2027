@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" font-family="Arial, sans-serif">
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450" y="32" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2937">Umstieg von Jira nach GitLab (eingebauter Importer)</text>
+<rect x="30" y="60" width="220" height="330" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="2"/>
+<text x="140" y="90" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">Jira-Ticket</text>
+<rect x="45" y="110" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="140" y="129" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Titel</text>
+<rect x="45" y="144" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="140" y="163" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Beschreibung</text>
+<rect x="45" y="178" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="140" y="197" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Labels</text>
+<rect x="45" y="212" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="140" y="231" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Benutzer (Zuordnung)</text>
+<rect x="45" y="250" width="190" height="28" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="140" y="269" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Kommentare</text>
+<rect x="45" y="284" width="190" height="28" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="140" y="303" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Assignees</text>
+<rect x="45" y="318" width="190" height="28" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="140" y="337" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Anhaenge, Links</text>
+<rect x="45" y="352" width="190" height="28" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="140" y="371" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Sprints, Status, Epics</text>
+<rect x="650" y="60" width="220" height="330" rx="10" fill="#fff1e6" stroke="#ea580c" stroke-width="2"/>
+<text x="760" y="90" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">GitLab Issue</text>
+<rect x="665" y="110" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="760" y="129" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Titel</text>
+<rect x="665" y="144" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="760" y="163" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Beschreibung</text>
+<rect x="665" y="178" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="760" y="197" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Labels</text>
+<rect x="665" y="212" width="190" height="28" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="760" y="231" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Benutzer (Zuordnung)</text>
+<text x="760" y="285" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">Uebrige Felder:</text>
+<text x="760" y="305" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Text in der Beschreibung</text>
+<text x="760" y="345" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Formatierung kann</text>
+<text x="760" y="364" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">kaputtgehen</text>
+<line x1="262" y1="175" x2="628" y2="175" stroke="#16a34a" stroke-width="4" />
+<path d="M628 166 L646 175 L628 184 Z" fill="#16a34a"/>
+<text x="450" y="160" font-size="15" font-weight="bold" text-anchor="middle" fill="#16a34a">wird importiert</text>
+<line x1="262" y1="315" x2="430" y2="315" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 7"/>
+<path d="M440 300 L470 330 M470 300 L440 330" stroke="#dc2626" stroke-width="6"/>
+<text x="455" y="285" font-size="15" font-weight="bold" text-anchor="middle" fill="#dc2626">kommt nicht mit (bzw. nicht genannt)</text>
+<text x="455" y="355" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">Historie noetig: jira2gitlab, API-Skript, Services</text>
+<text x="30" y="425" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">Was passt?</text>
+<rect x="30" y="440" width="410" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="235" y="466" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">Entwicklerteam, schlanke Ablaeufe</text>
+<text x="235" y="488" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">GitLab Issues reichen meist</text>
+<rect x="460" y="440" width="410" height="62" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="665" y="466" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">Komplexe Workflows, Service Management</text>
+<text x="665" y="488" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Jira behalten + Jira-Integration</text>
+</svg>

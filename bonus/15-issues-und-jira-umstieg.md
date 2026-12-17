@@ -1,5 +1,7 @@
 # Issues in GitLab und Umstieg von Jira
 
+![Umstieg von Jira nach GitLab](bilder/issues-jira-umstieg.svg)
+
 ## Wie heissen die Tickets in GitLab?
 
   * Ein Ticket heisst **Issue**
