@@ -20,29 +20,7 @@ Auf gitlab.com ist es fest vorgegeben.
 | Google Cloud Storage | Google |
 | Azure Blob Storage | AzureRM |
 
-Beispiel fuer MinIO (selbst betriebenes GitLab, Linux-Paket):
-
-```
-# /etc/gitlab/gitlab.rb
-gitlab_rails['object_store']['enabled'] = true
-gitlab_rails['object_store']['connection'] = {
-  'provider' => 'AWS',
-  'region' => 'us-east-1',
-  'aws_access_key_id' => '<KEY>',
-  'aws_secret_access_key' => '<SECRET>',
-  'endpoint' => 'https://minio.example.com:9000',
-  'path_style' => true
-}
-gitlab_rails['object_store']['objects']['artifacts']['bucket'] = 'gitlab-artifacts'
-```
-
-```
-sudo gitlab-ctl reconfigure
-sudo gitlab-rake gitlab:artifacts:migrate
-```
-
-Die zentrale Konfiguration gilt auch fuer LFS, Uploads, Packages usw.
-Jeder Typ braucht einen eigenen Bucket oder muss deaktiviert werden.
+Die Konfiguration steht auf einer eigenen Seite: [Artefakt-Speicher am GitLab-Server konfigurieren](04-artefakt-speicher-konfigurieren.md)
 
 ## Warum geht Artifactory nicht als Backend?
 

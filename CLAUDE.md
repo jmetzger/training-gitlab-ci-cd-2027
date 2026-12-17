@@ -139,3 +139,6 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 
 ## Seite 05/03-gemeinsamer-cache-s3.md, Stand 2026-12-17
 - Nicht getestet: weder auf einem Runner noch gegen S3/MinIO (nur YAML lokal geparst, config.toml-Parameter mit der Runner-Doku abgeglichen). Log-Meldungen und Fehlertabelle aus Kenntnisstand. Gilt noch nicht als fertig.
+
+## Seite 05/04-artefakt-speicher-konfigurieren.md, Stand 2026-12-17
+- Nicht getestet: kein eigenes GitLab (Linux-Paket/Helm) vorhanden. Befehle und Schluessel mit der GitLab-Doku abgeglichen. Das gitlab.rb-Beispiel aus 05/02 ist hierher umgezogen.

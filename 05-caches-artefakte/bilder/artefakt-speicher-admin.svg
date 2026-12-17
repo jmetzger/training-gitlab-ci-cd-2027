@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="460" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Zwei Speicher, zwei Stellen zum Einstellen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Artifacts stellt man am GitLab-Server ein, den Cache am Runner.</text>
+
+  <rect x="40" y="210" width="190" height="90" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="135" y="250" font-size="17" font-weight="bold" fill="#14683a" text-anchor="middle">Runner</text>
+  <text x="135" y="276" font-size="13" fill="#14683a" text-anchor="middle">fuehrt den Job aus</text>
+
+  <rect x="360" y="105" width="230" height="100" rx="12" fill="#f8f9fb" stroke="#d6dbe3" stroke-width="2"/>
+  <text x="475" y="143" font-size="17" font-weight="bold" fill="#1f2430" text-anchor="middle">GitLab-Server</text>
+  <text x="475" y="170" font-size="13" fill="#5b6475" text-anchor="middle">gitlab.rb / Helm-Werte</text>
+  <text x="475" y="189" font-size="13" fill="#5b6475" text-anchor="middle">object_store</text>
+
+  <rect x="700" y="105" width="220" height="100" rx="12" fill="#eaf1fb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="810" y="148" font-size="17" font-weight="bold" fill="#1c4a80" text-anchor="middle">Bucket</text>
+  <text x="810" y="175" font-size="14" fill="#1c4a80" text-anchor="middle">gitlab-artifacts</text>
+
+  <rect x="700" y="315" width="220" height="100" rx="12" fill="#fff4e5" stroke="#c2570c" stroke-width="2"/>
+  <text x="810" y="358" font-size="17" font-weight="bold" fill="#8a4b00" text-anchor="middle">Bucket</text>
+  <text x="810" y="385" font-size="14" fill="#8a4b00" text-anchor="middle">runner-cache</text>
+
+  <line x1="232" y1="232" x2="356" y2="165" stroke="#2b6cb0" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <text x="248" y="175" font-size="14" font-weight="bold" fill="#1c4a80">artifacts</text>
+  <line x1="592" y1="155" x2="696" y2="155" stroke="#2b6cb0" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <line x1="232" y1="280" x2="696" y2="362" stroke="#c2570c" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <text x="420" y="345" font-size="14" font-weight="bold" fill="#8a4b00">cache (config.toml, [runners.cache])</text>
+
+  <text x="40" y="440" font-size="13" fill="#5b6475">Beide Buckets duerfen auf demselben S3 liegen, eingetragen wird der Speicher trotzdem zweimal.</text>
+</svg>
