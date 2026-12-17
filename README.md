@@ -29,6 +29,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
   1. Caches und Artefakte
      * [Artefakte, Cache und Package Registry](05-caches-artefakte/01-artefakte-cache-registry.md)
      * [Artefakt-Backends: Geht auch Artifactory?](05-caches-artefakte/02-artefakt-backends-und-artifactory.md)
+     * [Gemeinsamer Cache fuer alle Runner ueber S3](05-caches-artefakte/03-gemeinsamer-cache-s3.md)
 
   1. GitLab CI Templates
      * [Templates: wiederverwenden und versionieren](06-templates/01-templates.md) (extends, include, Tags, inputs)

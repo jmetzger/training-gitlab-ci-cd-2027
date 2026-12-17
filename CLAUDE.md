@@ -136,3 +136,6 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 
 ## Seite 05/02-artefakt-backends-und-artifactory.md, Stand 2026-12-17
 - Nicht getestet: beide Upload-Pipelines (keine Artifactory-Instanz, nur YAML lokal geparst), gitlab.rb-Beispiel. Dass Artifactory kein Backend ist, stuetzt sich auf die unterstuetzten Provider in der GitLab-Doku (per Websuche), nicht auf einen Versuch.
+
+## Seite 05/03-gemeinsamer-cache-s3.md, Stand 2026-12-17
+- Nicht getestet: weder auf einem Runner noch gegen S3/MinIO (nur YAML lokal geparst, config.toml-Parameter mit der Runner-Doku abgeglichen). Log-Meldungen und Fehlertabelle aus Kenntnisstand. Gilt noch nicht als fertig.
