@@ -133,3 +133,6 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
   - Dependabot in `github-md2pdf`: 1 offener Alert (`glob`, moderate).
   - Markenzeichen in der Fusszeile ist (TM). Der Trainer fragte nach dem "deutschen Markennamen-Symbol"; das Zeichen (R) nur, wenn die Marke eingetragen ist (nicht geklaert). Der Trainer hat die Version mit (TM) abgenommen.
   - Der Skill `workshop-training` nennt die feste Image-Version und die Fusszeile noch nicht.
+
+## Seite 05/02-artefakt-backends-und-artifactory.md, Stand 2026-12-17
+- Nicht getestet: beide Upload-Pipelines (keine Artifactory-Instanz, nur YAML lokal geparst), gitlab.rb-Beispiel. Dass Artifactory kein Backend ist, stuetzt sich auf die unterstuetzten Provider in der GitLab-Doku (per Websuche), nicht auf einen Versuch.
