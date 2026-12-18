@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" font-family="Arial, sans-serif">
 <rect width="900" height="540" fill="#ffffff"/>
 <text x="450" y="32" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2937">Release-Planung mit GitLab Issues: Free oder Premium?</text>
-<text x="540" y="78" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Free</text>
-<text x="765" y="78" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Premium / Ultimate</text>
+<text x="405" y="78" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Free</text>
+<text x="710" y="78" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Premium / Ultimate</text>
 <rect x="30" y="95" width="230" height="80" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="2"/>
 <text x="145" y="130" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">1. Mehrere Versionen</text>
 <text x="145" y="152" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">parallel pflegen</text>
