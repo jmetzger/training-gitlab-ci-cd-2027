@@ -55,6 +55,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
   1. Jira
      * [Issues in GitLab und Umstieg von Jira](bonus/15-issues-und-jira-umstieg.md)
      * [Pipeline aus Jira ausloesen (Jira Automation, Trigger-Token)](bonus/16-pipeline-aus-jira-ausloesen.md)
+     * [Jira-Trigger: Ticket-Text in mehreren Jobs mit GitLab Duo auswerten](bonus/18-jira-trigger-mit-gitlab-duo.md)
 
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
