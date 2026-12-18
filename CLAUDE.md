@@ -171,8 +171,9 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 - Nicht getestet: Klickwege in der Weboberflaeche (Projekt, Web-Editor, Job-Anzeige, Artefakt-Download per Klick), Darstellung der roten allow_failure-Jobs als Warnung, `2>&1 | tee`, Java-Console-Appender (nur Kenntnisstand), SVG nur als XML geprueft.
 
 ## Seite 07-gitlab-ci-docker/04-image-mit-buildah-und-scan.md, Stand 2026-12-18
-- Angelegt 2026-12-18 auf Wunsch des Trainers (nicht committet, in der README unter Block 7, SVG bilder/image-mit-buildah-und-scan.svg). Getestet per API auf gitlab.com in training.tn1/t-buildah-scan (public, bleibt als Demo): Buildah (quay.io/buildah/stable, vfs, chroot) baut und pusht auf dem Shared Runner; Component `gitlab.com/components/container-scanning/container-scanning@5.2.0` (GitLab-maintained, Trivy) scannt das Image, Report-Artefakt vorhanden; Gate-Job mit jq gruen bei nginx:alpine (19 Funde, 0 Critical), rot bei nginx:1.14-alpine auf Branch `alt` (5 Critical).
+- Angelegt 2026-12-18 auf Wunsch des Trainers (Commit 0b67ea1, in der README unter Block 7, SVG bilder/image-mit-buildah-und-scan.svg). Getestet per API auf gitlab.com in training.tn1/t-buildah-scan (public, bleibt als Demo): Buildah (quay.io/buildah/stable, vfs, chroot) baut und pusht auf dem Shared Runner; Component `gitlab.com/components/container-scanning/container-scanning@5.2.0` (GitLab-maintained, Trivy) scannt das Image, Report-Artefakt vorhanden; Gate-Job mit jq gruen bei nginx:alpine (19 Funde, 0 Critical), rot bei nginx:1.14-alpine auf Branch `alt` (5 Critical).
 - Befund: Die Component hat allow_failure: true und bricht nie ab, deshalb das Gate. Ob Buildah ohne vfs/chroot scheitert, wurde nicht getestet.
+- Offen: Jib (Maven-Plugin, ohne Dockerfile) als kurzer Java-Zusatz wurde angeregt, nicht entschieden. Branch `alt` und Projekt t-buildah-scan bleiben als Demo stehen.
 - Nicht getestet: Klickwege (Explore > CI/CD Catalog, Job artifacts > Browse), Security-Reiter/Vulnerability Report (Premium/Ultimate nur nach Kenntnisstand), Component aus dem Catalog von Dritten, Anzahl der Funde aendert sich taeglich.
 
 
