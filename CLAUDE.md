@@ -128,7 +128,7 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 - Neu in 2.0.0: Fusszeile ab Seite 2, links "Seite X von N", rechts "powered by Jochen \"im Blaumann\"(TM)", Seite 1 ohne beides (in `app.js` per pdf-lib gestempelt).
 - Neue Image-Version: Git-Tag `vX.Y.Z` pushen (baut das Image), danach die Version in `pdf-deployment.yml` anheben. Zurueck geht es mit `1.2.1` (altes Chromium, ohne Fusszeile).
 - PDF neu erzeugen: `gh workflow run pdf-deployment.yml --repo jmetzger/github-md2pdf --field repository=training-gitlab-ci-cd-2027` (Repo-Name auf GitHub, nicht der lokale Ordnername). Die Action nimmt nur, was gepusht ist, und committet `README.pdf` selbst.
-- README.pdf zuletzt am 2026-12-11 mit 2.0.0 erzeugt (Commit 3d767c9, 118 Seiten); Grafiken, Umbruch und Fusszeile hat der Trainer vorab an einem Vergleichs-PDF im Browser abgenommen. Nicht jede der 118 Seiten ist einzeln geprueft.
+- README.pdf zuletzt am 2026-12-18 mit 2.0.0 erzeugt (Commit 655a3fc, Workflow gruen, 3,3 MB; Seitenzahl und Inhalt nicht geprueft; der Stand davor: 2026-12-11, Commit 3d767c9, 118 Seiten); Grafiken, Umbruch und Fusszeile hat der Trainer vorab an einem Vergleichs-PDF im Browser abgenommen. Nicht jede der 118 Seiten ist einzeln geprueft.
 - Offen:
   - Dependabot in `github-md2pdf`: 1 offener Alert (`glob`, moderate).
   - Markenzeichen in der Fusszeile ist (TM). Der Trainer fragte nach dem "deutschen Markennamen-Symbol"; das Zeichen (R) nur, wenn die Marke eingetragen ist (nicht geklaert). Der Trainer hat die Version mit (TM) abgenommen.
