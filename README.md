@@ -63,6 +63,9 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [Duo einrichten: Fix CI/CD Pipeline Flow](bonus/10-gitlab-duo-einrichten.md)
      * [Duo aus der Pipeline aufrufen: Jira-Ticket-Text in mehreren Jobs](bonus/18-jira-trigger-mit-gitlab-duo.md)
 
+  1. Praxisprojekt
+     * [Komplette Java-Pipeline (Maven): Tests, Security-Scan, Docker-Image, Deployment per SSH](09-praxisprojekt-java/01-java-pipeline-mit-deployment.md)
+
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
      * [Reports, Links und Meldungen im Merge Request](bonus/12-reports-und-meldungen-im-merge-request.md)

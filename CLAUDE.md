@@ -155,11 +155,13 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 - Nicht getestet: Klickwege in der Weboberflaeche, tatsaechlicher Lauf zur Cron-Zeit, Take ownership. Limits (24 pro Tag, 10 Schedules) nur laut Doku.
 - Am 2026-12-18 war die lokale README.md leer (0 Bytes, nicht von dieser Session; Ursache unbekannt) und wurde mit `git restore` wiederhergestellt.
 
-## Seite 09-praxisprojekt-java/01-java-pipeline-mit-deployment.md, Stand 2026-12-17
+## Seite 09-praxisprojekt-java/01-java-pipeline-mit-deployment.md, Stand 2026-12-18
 - Getestet auf gitlab.com in training.tn1/t-java-pipeline (Variablen VM_USER=tln1) gegen die Bastion: alle Jobs gruen inkl. deploy-prod; Fehlerfaelle MwSt 1.16 (unit-test rot) und log4j-core 2.14.1 (image-scan rot, CVE-2021-44228) auf Branches ohne MR. Test-Container von tln1 danach entfernt, Projekt bleibt als Demo.
 - Befund: `trivy fs` fragt fuer die pom.xml Maven Central ab (429 auf gitlab.com-Runnern), deshalb `--offline-scan`.
 - Jumphost: `infra/jumphost-deploy-prepare.sh` legt je tlnN Schluessel `~/.ssh/deploy` und `~/deploy-info.txt` an (am 2026-12-17 auf client-sab ausgefuehrt). Ports: Test 8100+N, Prod 8200+N.
-- Nicht getestet: Web-IDE-Weg, MR-Widget, Rollback-Button, Schritt 6 (neue Version).
+- Committet in 6cda678 (gepusht). Der Agenda-Eintrag in der README (Block "Praxisprojekt" vor Bonus) fehlte, weil die README am 2026-12-18 per `git restore` zurueckgesetzt wurde; am 2026-12-18 wieder eingefuegt.
+- Nicht getestet: Web-IDE-Weg (Dateien anlegen wie ein Teilnehmer), MR-Widget, Rollback-Button, Schritt 6 (neue Version). Es gibt keine Screenshots der Uebung.
+- Offen: kompletter Browser-Durchlauf mit Screenshots (Ziel-Ordner 09-praxisprojekt-java/bilder/, neues Projekt, Testbenutzer tln2, keine Schluessel im Bild). Am 2026-12-18 scheiterte das, weil in dieser und in einer zweiten Claude-Sitzung (herdr-Tab `java-test`) keine Chrome-Tools verfuegbar waren, obwohl der Trainer im Browser eingeloggt war. Voraussetzung: Chrome-Erweiterung verbunden, Sitzung danach neu starten. Aussage im Tab `java-test`, tln2 sei als Testbenutzer erlaubt, ist dort nur im Eingabefeld gesehen worden, nicht bestaetigt.
 
 ## Seite 03/08-ausgaben-im-job-log.md, Stand 2026-12-18
 - Angelegt 2026-12-17 auf Wunsch des Trainers (Commit 63991e8, in der README unter Block 3, SVG bilder/15). Am 2026-12-18 wie ein Teilnehmer durchgespielt (Texte der Schritte 2 bis 6 woertlich uebernommen, per API in training.tn1/t-log-durchspielen, Projekt danach zum Loeschen vorgemerkt): Shared Runner, python:3.12-alpine. Alle Logs entsprechen Schritt 4 bis 6; Zeilen 1 und 2 (stdout/stderr) kommen teils vertauscht (steht jetzt im Text). Artefakt app.log per API abgerufen (Inhalt stimmt). Job mit `exit 1` im after_script: cat laeuft, Artefakt wird hochgeladen.
