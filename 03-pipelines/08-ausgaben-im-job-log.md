@@ -104,6 +104,33 @@ Beide Python-Jobs sind absichtlich rot (mit `allow_failure` als Warnung dargeste
 In der `.gitlab-ci.yml` diese beiden Jobs ergaenzen:
 
 ```
+default:
+  image: python:3.12-alpine
+
+direkt:
+  script:
+    - dos2unix hallo.sh
+    - sh hallo.sh
+# artifacts -> wird nach artifacts geschrieben 
+  artifacts:
+    when: always
+    paths:
+      - app.log
+
+
+python-gepuffert:
+  script:
+    - python puffer.py
+  allow_failure: true
+
+python-ungepuffert:
+  variables:
+    PYTHONUNBUFFERED: "1"
+  script:
+    - python puffer.py
+  allow_failure: true
+
+
 mit-tee:
   script:
     - 'echo "Build laeuft" | tee -a app.log'
@@ -111,16 +138,17 @@ mit-tee:
 
 logdatei-immer:
   script:
+    - dos2unix hallo.sh # falls falsche Zeilenende hier drin sind 
     - sh hallo.sh
     - exit 1
   after_script:
     - echo "--- Inhalt app.log ---"
     - cat app.log
-  artifacts:
-    when: always
-    paths:
-      - app.log
   allow_failure: true
+  needs: 
+    - direkt # wichtig, sonst kann es passieren, dass diese job vor dem anderen ausgeführt wird
+             # das wollen wir in der Übung nicht 
+
 ```
 
   * `tee -a` schreibt gleichzeitig ins Job-Log **und** in die Datei
