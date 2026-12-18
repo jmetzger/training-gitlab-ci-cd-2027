@@ -68,6 +68,23 @@ Fuer Entwickler fehlt wenig Kritisches, beim Release Management sind die Luecken
 
 Bei Ja zu 1 oder 2: vorher an einem echten Release durchspielen.
 
+## Empfehlung: Release-Planung mit GitLab Issues?
+
+**Voraussetzung: Subscription Premium oder Ultimate.** Im Free-Tarif wuerde ich GitLab Issues dafuer nur bei einer Version und einem Team empfehlen, sonst Jira behalten.
+
+![Release-Planung mit GitLab Issues: Free oder Premium](bilder/release-planung-entscheidung.svg)
+
+Mit Premium oder Ultimate gilt:
+
+  * **Mehrere Versionen parallel:** Ein Issue hat weiter nur einen Milestone. Ein Custom Field (Mehrfachauswahl, Premium) kann "Fix Versions" nachbilden. Vorher testen, ob Filter und Berichte reichen
+  * **Nachweisbare Freigaben:** MR-Approvals, Deployment-Approvals und geschuetzte Umgebungen (Premium), Audit Events (Ultimate)
+  * **Releases ueber viele Projekte:** Epics, Roadmap, Blocks-Verknuepfungen und Gruppen-Milestones (Premium), verschachtelte Epics nur in Ultimate
+  * **Release Notes:** Die Changelog-API arbeitet mit Commit-Trailern, nicht mit den Tickets. Vorher klaeren, wie die Notes entstehen sollen
+
+**Empfehlung:** Mit Premium ja. Ultimate ist dafuer nur fuer verschachtelte Epics und die Audit-Funktionen noetig.
+
+Die Einschaetzung beruht auf Kenntnisstand und ist nicht an einem echten Release geprueft.
+
 ## Einschaetzung
 
   * Entwicklerteams mit schlanken Ablaeufen: GitLab reicht meist gut (enge Verbindung zu Merge Requests und Pipelines)

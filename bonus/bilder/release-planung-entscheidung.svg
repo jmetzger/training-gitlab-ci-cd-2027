@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" font-family="Arial, sans-serif">
+<rect width="900" height="540" fill="#ffffff"/>
+<text x="450" y="32" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2937">Release-Planung mit GitLab Issues: Free oder Premium?</text>
+<text x="540" y="78" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Free</text>
+<text x="765" y="78" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Premium / Ultimate</text>
+<rect x="30" y="95" width="230" height="80" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="2"/>
+<text x="145" y="130" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">1. Mehrere Versionen</text>
+<text x="145" y="152" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">parallel pflegen</text>
+<rect x="280" y="95" width="250" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="405" y="130" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">Nur ein Milestone je Issue</text>
+<text x="405" y="152" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">Labels oder Kopien</text>
+<rect x="550" y="95" width="320" height="80" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="710" y="130" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">Custom Field (Mehrfachauswahl)</text>
+<text x="710" y="152" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">als Fix Versions, vorher testen</text>
+<rect x="30" y="195" width="230" height="80" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="2"/>
+<text x="145" y="230" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">2. Nachweisbare Freigaben</text>
+<text x="145" y="252" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">(Audit)</text>
+<rect x="280" y="195" width="250" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="405" y="230" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">Kein Freigabeschritt</text>
+<text x="405" y="252" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">kaum Nachweis</text>
+<rect x="550" y="195" width="320" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="710" y="230" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">MR- und Deployment-Approvals</text>
+<text x="710" y="252" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">Ultimate: Audit Events</text>
+<rect x="30" y="295" width="230" height="80" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="2"/>
+<text x="145" y="330" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">3. Releases ueber</text>
+<text x="145" y="352" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">viele Projekte</text>
+<rect x="280" y="295" width="250" height="80" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="405" y="330" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">Gruppen-Milestones</text>
+<text x="405" y="352" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">eigene API-Auswertung</text>
+<rect x="550" y="295" width="320" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="710" y="330" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">Epics, Roadmap, Blocks</text>
+<text x="710" y="352" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">verschachtelt nur Ultimate</text>
+<rect x="280" y="405" width="250" height="110" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="405" y="440" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">Nur bei einer Version</text>
+<text x="405" y="462" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">und einem Team,</text>
+<text x="405" y="482" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">sonst Jira behalten</text>
+<rect x="550" y="405" width="320" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="710" y="432" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">Empfehlung: ja</text>
+<text x="710" y="456" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2937">Vorher pruefen:</text>
+<text x="710" y="476" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">Fix-Versions-Feld und Release Notes</text>
+<text x="710" y="494" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">(Changelog-API nutzt Commits, nicht Tickets)</text>
+<text x="145" y="465" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Ergebnis</text>
+</svg>
