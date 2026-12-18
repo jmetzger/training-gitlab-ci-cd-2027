@@ -1,0 +1,154 @@
+stages:
+  - test
+  - build
+  - image
+  - scan
+  - deploy-test
+  - integration-test
+  - deploy-prod
+
+# Branch- und Merge-Request-Pipelines ohne Doppelung
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+variables:
+  IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  MAVEN_OPTS: -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository
+
+# Vorlage fuer alle Maven-Jobs
+.maven:
+  image: maven:3.9-eclipse-temurin-21
+  cache:
+    key:
+      files:
+        - pom.xml
+    paths:
+      - .m2/repository
+
+unit-test:
+  extends: .maven
+  stage: test
+  script:
+    - mvn -B -ntp test
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+
+build-jar:
+  extends: .maven
+  stage: build
+  script:
+    - mvn -B -ntp package -DskipTests
+  artifacts:
+    paths:
+      - target/app.jar
+    expire_in: 1 week
+
+build-image:
+  stage: image
+  image: docker:29
+  services:
+    - docker:29-dind
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$IMAGE" .
+    - docker push "$IMAGE"
+
+.trivy:
+  stage: scan
+  image:
+    name: aquasec/trivy:0.77.0
+    entrypoint: [""]
+  variables:
+    TRIVY_NO_PROGRESS: "true"
+    TRIVY_CACHE_DIR: $CI_PROJECT_DIR/.trivycache
+  cache:
+    key: trivy
+    paths:
+      - .trivycache
+
+# Passwoerter und Tokens im Quellcode
+secret-scan:
+  extends: .trivy
+  dependencies: []
+  script:
+    # --offline-scan: keine Anfragen an Maven Central (sonst 429 Too Many Requests)
+    - trivy fs --offline-scan --scanners secret --skip-dirs .trivycache --skip-dirs .m2 --exit-code 1 .
+
+# Verwundbare Bibliotheken (im JAR) und Betriebssystem-Pakete im Image
+image-scan:
+  extends: .trivy
+  variables:
+    TRIVY_USERNAME: $CI_REGISTRY_USER
+    TRIVY_PASSWORD: $CI_REGISTRY_PASSWORD
+  script:
+    - trivy image --scanners vuln --ignore-unfixed --severity HIGH --exit-code 0 "$IMAGE"
+    - trivy image --scanners vuln --ignore-unfixed --severity CRITICAL --exit-code 1 "$IMAGE"
+
+# Vorlage fuer das Ausrollen per SSH auf den Jumphost
+.deploy:
+  image: alpine:3.22
+  variables:
+    GIT_DEPTH: "1"
+  before_script:
+    - apk add --no-cache openssh-client
+    - chmod 600 "$SSH_PRIVATE_KEY"
+    - PORT=$((PORT_BASE + ${VM_USER#tln}))
+    - SSH="ssh -i $SSH_PRIVATE_KEY -o StrictHostKeyChecking=accept-new $VM_USER@$VM_HOST"
+  script:
+    - PROJECT="shop-$APP_ENV-$VM_USER"
+    - $SSH "mkdir -p app/$APP_ENV"
+    - $SSH "cat > app/$APP_ENV/docker-compose.yml" < docker-compose.yml
+    - echo "$CI_REGISTRY_PASSWORD" | $SSH "docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin"
+    - $SSH "cd app/$APP_ENV && IMAGE=$IMAGE PORT=$PORT APP_ENV=$APP_ENV APP_VERSION=$CI_COMMIT_SHORT_SHA docker compose -p $PROJECT up -d --pull always --wait --wait-timeout 120"
+    - $SSH "docker logout $CI_REGISTRY"
+    - echo "APP_URL=http://$VM_HOST:$PORT" > deploy.env
+  artifacts:
+    reports:
+      dotenv: deploy.env
+
+deploy-test:
+  extends: .deploy
+  stage: deploy-test
+  variables:
+    APP_ENV: test
+    PORT_BASE: "8100"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  resource_group: test
+  environment:
+    name: test
+    url: $APP_URL
+
+# Test gegen die wirklich laufende Anwendung
+integration-test:
+  stage: integration-test
+  image: alpine:3.22
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - echo "Teste $APP_URL"
+    - curl -fsS "$APP_URL/actuator/health" | jq -e '.status == "UP"'
+    - curl -fsS "$APP_URL/" | jq -e --arg v "$CI_COMMIT_SHORT_SHA" '.version == $v and .environment == "test"'
+    - curl -fsS "$APP_URL/price?net=100" | jq -e '.gross == 119'
+
+deploy-prod:
+  extends: .deploy
+  stage: deploy-prod
+  variables:
+    APP_ENV: prod
+    PORT_BASE: "8200"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+  resource_group: prod
+  environment:
+    name: production
+    url: $APP_URL

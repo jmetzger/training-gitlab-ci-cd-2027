@@ -143,8 +143,25 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 ## Seite 05/04-artefakt-speicher-konfigurieren.md, Stand 2026-12-17
 - Nicht getestet: kein eigenes GitLab (Linux-Paket/Helm) vorhanden. Befehle und Schluessel mit der GitLab-Doku abgeglichen. Das gitlab.rb-Beispiel aus 05/02 ist hierher umgezogen.
 
+## Vorbereitung Kurs 17./18.12., Stand 2026-12-16
+- Bastion `client-sab` neu angelegt (infra/client-docker.sh, IP 201.79.13.78, `client-sab.do.t3isp.de`); geprueft: cloud-init fertig, Docker, kubectl, helm, tln1/tln12, DNS. Kein DOKS-Cluster (Entscheidung des Trainers), Kubernetes-Runner also erst nach Neuaufbau. Nach dem Kurs abbauen: `destroy-client.sh sab`.
+- Yopad https://yopad.eu/p/gitlab-ci-cd neu befuellt; alter Stand als yopad-gitlab-ci-cd-2026-12-10_11.txt im pCloud-Ordner des ersten Kurses.
+- Praesentation in Drive: "2026-12-17 GitLab CI/CD - Präsentation" (Kopie der IT-Schulungen-Vorlage, Folien 1 und 2 angepasst).
+- Desktop-Verknuepfung auf den pCloud-Ordner angelegt, Script fuer den zweiten Rechner per Mail an den Trainer geschickt.
+
 ## Seite 03/09-schedules.md, Stand 2026-12-18
 - Angelegt 2026-12-17 auf Wunsch des Trainers (Commit 02b8789, in der README unter Block 3, SVG bilder/16). Per API getestet in training.tn1/t-schedule (Projekt danach zum Loeschen vorgemerkt): Regeln je Variable `AUFGABE`, CI_PIPELINE_SCHEDULE_DESCRIPTION im Job, Tippfehler in der Variable ergibt keine Pipeline (kein Fehler), bei `no_one_allowed` 403 beim Anlegen/Aendern von Schedule-Variablen (vorhandene liefen weiter), `*/5` ergibt next_run_at erst zur vollen Stunde (Free).
 - Befund, offen: ein per API neu angelegtes Projekt hatte `ci_pipeline_variables_minimum_override_role` = `developer`. Das widerspricht der Aussage in 03/05 ("Neue Projekte erlauben es nicht", am 10./11.12. beobachtet). Ursache unklar (GitLab-Default, Gruppe/Namespace oder API gegen Oberflaeche). Bei Gelegenheit ein Projekt ueber die Weboberflaeche anlegen und den Wert unter Settings > CI/CD > Variables ablesen, dann 03/05 und 03/09 ("Schritt 1") entsprechend umformulieren. Chrome-Verbindung war am 2026-12-18 nicht verfuegbar.
 - Nicht getestet: Klickwege in der Weboberflaeche, tatsaechlicher Lauf zur Cron-Zeit, Take ownership. Limits (24 pro Tag, 10 Schedules) nur laut Doku.
 - Am 2026-12-18 war die lokale README.md leer (0 Bytes, nicht von dieser Session; Ursache unbekannt) und wurde mit `git restore` wiederhergestellt.
+
+## Seite 09-praxisprojekt-java/01-java-pipeline-mit-deployment.md, Stand 2026-12-17
+- Getestet auf gitlab.com in training.tn1/t-java-pipeline (Variablen VM_USER=tln1) gegen die Bastion: alle Jobs gruen inkl. deploy-prod; Fehlerfaelle MwSt 1.16 (unit-test rot) und log4j-core 2.14.1 (image-scan rot, CVE-2021-44228) auf Branches ohne MR. Test-Container von tln1 danach entfernt, Projekt bleibt als Demo.
+- Befund: `trivy fs` fragt fuer die pom.xml Maven Central ab (429 auf gitlab.com-Runnern), deshalb `--offline-scan`.
+- Jumphost: `infra/jumphost-deploy-prepare.sh` legt je tlnN Schluessel `~/.ssh/deploy` und `~/deploy-info.txt` an (am 2026-12-17 auf client-sab ausgefuehrt). Ports: Test 8100+N, Prod 8200+N.
+- Nicht getestet: Web-IDE-Weg, MR-Widget, Rollback-Button, Schritt 6 (neue Version).
+
+## Seite 03/08-ausgaben-im-job-log.md, Stand 2026-12-18
+- Angelegt 2026-12-17 auf Wunsch des Trainers (Commit 63991e8, in der README unter Block 3, SVG bilder/15). Am 2026-12-18 wie ein Teilnehmer durchgespielt (Texte der Schritte 2 bis 6 woertlich uebernommen, per API in training.tn1/t-log-durchspielen, Projekt danach zum Loeschen vorgemerkt): Shared Runner, python:3.12-alpine. Alle Logs entsprechen Schritt 4 bis 6; Zeilen 1 und 2 (stdout/stderr) kommen teils vertauscht (steht jetzt im Text). Artefakt app.log per API abgerufen (Inhalt stimmt). Job mit `exit 1` im after_script: cat laeuft, Artefakt wird hochgeladen.
+- Befund und Korrektur: Die Seite sagte, in einem eigenen Skript genuege `set -o pipefail`. Falsch: ohne `-e` laeuft das Skript weiter und der Job bleibt gruen (getestet). Mit `set -eo pipefail` wird er rot. Text angepasst (lokal, noch nicht committet).
+- Nicht getestet: Klickwege in der Weboberflaeche (Projekt, Web-Editor, Job-Anzeige, Artefakt-Download per Klick), Darstellung der roten allow_failure-Jobs als Warnung, `2>&1 | tee`, Java-Console-Appender (nur Kenntnisstand), SVG nur als XML geprueft.

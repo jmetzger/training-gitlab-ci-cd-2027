@@ -68,3 +68,6 @@ fi
 # Token danach von der Maschine entfernen
 doctl auth remove --context default 2>/dev/null || true
 echo "DNS: ${HOSTNAME}.${DOMAIN} -> ${PUBLIC_IP}"
+
+# Fuer die Deploy-Uebungen (09-praxisprojekt-java) nach dem Hochfahren zusaetzlich ausfuehren:
+#   ssh root@client-<name>.do.t3isp.de 'bash -s -- client-<name>.do.t3isp.de' < infra/jumphost-deploy-prepare.sh

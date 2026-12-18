@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="330" viewBox="0 0 980 330" font-family="Arial, Helvetica, sans-serif">
+  <rect width="980" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+  </defs>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#222">Java-Pipeline: vom Commit bis zum Container auf dem Jumphost</text>
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <g fill="#e8f0fe" stroke="#3367d6">
+      <rect x="20" y="60" width="115" height="60" rx="8"/>
+      <rect x="160" y="60" width="115" height="60" rx="8"/>
+      <rect x="300" y="60" width="115" height="60" rx="8"/>
+      <rect x="440" y="60" width="115" height="60" rx="8"/>
+    </g>
+    <text x="77" y="86" font-weight="bold">unit-test</text><text x="77" y="106">mvn test</text>
+    <text x="217" y="86" font-weight="bold">build-jar</text><text x="217" y="106">mvn package</text>
+    <text x="357" y="86" font-weight="bold">build-image</text><text x="357" y="106">docker push</text>
+    <text x="497" y="86" font-weight="bold">scan</text><text x="497" y="106">Trivy (2 Jobs)</text>
+    <g fill="#e6f4ea" stroke="#188038">
+      <rect x="580" y="60" width="115" height="60" rx="8"/>
+      <rect x="720" y="60" width="115" height="60" rx="8"/>
+      <rect x="860" y="60" width="105" height="60" rx="8" stroke-dasharray="6 4"/>
+    </g>
+    <text x="637" y="86" font-weight="bold">deploy-test</text><text x="637" y="106">SSH + compose</text>
+    <text x="777" y="86" font-weight="bold">integration-test</text><text x="777" y="106">curl + jq</text>
+    <text x="912" y="86" font-weight="bold">deploy-prod</text><text x="912" y="106">manuell</text>
+  </g>
+  <g stroke="#444" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="135" y1="90" x2="158" y2="90"/><line x1="275" y1="90" x2="298" y2="90"/><line x1="415" y1="90" x2="438" y2="90"/>
+    <line x1="555" y1="90" x2="578" y2="90"/><line x1="695" y1="90" x2="718" y2="90"/><line x1="835" y1="90" x2="858" y2="90"/>
+  </g>
+  <rect x="300" y="170" width="255" height="55" rx="8" fill="#fef7e0" stroke="#e37400"/>
+  <text x="427" y="203" font-size="14" text-anchor="middle" fill="#222">GitLab Container Registry</text>
+  <rect x="580" y="170" width="385" height="140" rx="8" fill="#f1f3f4" stroke="#5f6368"/>
+  <text x="772" y="192" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">Jumphost (Benutzer tlnN)</text>
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <rect x="600" y="210" width="165" height="80" rx="6" fill="#ffffff" stroke="#188038"/>
+    <text x="682" y="240" font-weight="bold">shop-test-tlnN</text><text x="682" y="265">Port 8100 + N</text>
+    <rect x="780" y="210" width="165" height="80" rx="6" fill="#ffffff" stroke="#188038"/>
+    <text x="862" y="240" font-weight="bold">shop-prod-tlnN</text><text x="862" y="265">Port 8200 + N</text>
+  </g>
+  <g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <line x1="357" y1="120" x2="357" y2="168"/>
+    <line x1="497" y1="168" x2="497" y2="122"/>
+    <path d="M637 120 L637 208"/>
+    <path d="M912 120 L912 208"/>
+    <path d="M555 215 L598 235" stroke-dasharray="5 4"/>
+  </g>
+</svg>

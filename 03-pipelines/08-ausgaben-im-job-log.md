@@ -159,7 +159,8 @@ Soll auch stderr in die Datei: `./build.sh 2>&1 | tee build.log`
 
 **Achtung bei `tee`:** Ohne `pipefail` zaehlt nur der Exit-Code von `tee`, der Job bleibt gruen,
 obwohl das Skript fehlschlaegt. Der GitLab Runner schaltet `pipefail` in der Job-Shell ein.
-Ruft man die Pipe aber **innerhalb** eines eigenen Skripts auf, muss man dort selbst `set -o pipefail` setzen.
+Steht die Pipe aber **innerhalb** eines eigenen Skripts, schreibt man dort `set -eo pipefail` an den Anfang.
+Nur `set -o pipefail` reicht nicht: ohne `-e` laeuft das Skript weiter und der Job bleibt gruen.
 
 ## Schritt 6: Befehle im Skript mitschreiben
 
