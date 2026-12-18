@@ -173,3 +173,12 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 - Befund: Die Component hat allow_failure: true und bricht nie ab, deshalb das Gate. Ob Buildah ohne vfs/chroot scheitert, wurde nicht getestet.
 - Nicht getestet: Klickwege (Explore > CI/CD Catalog, Job artifacts > Browse), Security-Reiter/Vulnerability Report (Premium/Ultimate nur nach Kenntnisstand), Component aus dem Catalog von Dritten, Anzahl der Funde aendert sich taeglich.
 
+
+## Seite bonus/20-annotations-links-am-job.md, Stand 2026-12-18
+- Angelegt 2026-12-18 auf Wunsch des Trainers (nicht committet, in der README unter Bonus, keine SVG). Per API getestet in training.tn1/t-annotations (Projekt bleibt als Demo): Pipeline mit zwei Abschnitten gruen, Job-Artefakt file_type `annotations` (gl-annotations.json.gz) vorhanden. Fehlerfaelle: JSON-Liste statt Objekt (400 "Annotations files must be a JSON object") und kaputtes JSON (400 parse error) machen den Job rot.
+- Nicht getestet: wie und wo die Links auf der Job-Seite genau aussehen (Klickweg und Seitenleiste nur nach Doku, nicht angesehen), Mindestversion, Limits.
+
+## Seite bonus/12-reports-und-meldungen-im-merge-request.md, Durchlauf mit Screenshots, Stand 2026-12-18
+- Auf Wunsch des Trainers ("Uebung durchfuehren, mit Screenshots, ins Dokument einbauen") begonnen. Per API nach Text der Schritte 1 bis 3 in training.tn1/mr-reports-tn1 (Projekt-ID 90465414, privat, bleibt vorerst) durchgespielt: main gruen, Branch feature/fehler (DEMO_FEHLER 1) mit MR !1, Pipeline im MR rot wie beschrieben.
+- Screenshots fehlen noch: der Chrome-Tab war bei gitlab.com nicht angemeldet (Passwort traegt Claude nicht ein). Der Trainer muss sich als training.tn1 im Chrome-Tab anmelden; danach MR !1 aufnehmen (Screenshot-Tool mit save_to_disk), zuschneiden, unter bonus/bilder/ui-mr12-*.png ablegen und in die Seite einbinden.
+- Offen, noch nicht gesehen: Schritt 4 (Widgets), Schritt 5 (Kommentar-Job mit Project Access Token), Schritt 6 (To-Do mit Auto-merge). Beim Durchlauf pruefen, ob der feste Fingerprint `demo-regel-readme-1` im MR kein neues Finding ergibt (Abweichung zum Text, siehe Abschnitt oben); dann Schritt 4 anpassen.
