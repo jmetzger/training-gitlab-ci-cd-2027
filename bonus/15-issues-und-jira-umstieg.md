@@ -20,7 +20,14 @@ Nein, nicht mit dem eingebauten Importer.
   * Uebrige Felder landen als Text in der Beschreibung
   * Die Jira-Formatierung wird nicht nach Markdown umgewandelt und kann kaputtgehen
 
-Wer die Historie braucht: jira2gitlab bzw. Jira2Lab, ein eigenes Skript ueber die API oder die GitLab Professional Services.
+Wer die Historie braucht, hat diese Moeglichkeiten:
+
+  * **jira2gitlab:** Skript eines Drittanbieters (https://github.com/swingbit/jira2gitlab), nicht von GitLab und nicht von GitLab unterstuetzt
+  * **Jira2Lab:** Fork davon, gepflegt von den GitLab Professional Services (ob oeffentlich verfuegbar, ist nicht geprueft)
+  * ein eigenes Skript ueber die API
+  * die GitLab Professional Services (kostenpflichtig)
+
+Die Skripte sind nicht ausprobiert. Vor dem Einsatz an einem Testprojekt pruefen, welche Felder sie uebernehmen (Kommentare, Anhaenge, Zustaendige), und den Code ansehen: sie laufen mit Zugangsdaten zu Jira und GitLab.
 
 ## Was hat Jira, das GitLab nicht oder nur eingeschraenkt hat?
 
