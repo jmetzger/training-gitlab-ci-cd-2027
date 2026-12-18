@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="320" fill="#fff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<text x="450" y="36" font-size="20" font-weight="bold">Pipeline aus Jira ausloesen</text>
+<rect x="20" y="70" width="240" height="140" rx="10" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/>
+<text x="140" y="100" font-size="17" font-weight="bold" fill="#0052cc">Jira-Ticket</text>
+<text x="140" y="132" font-size="14">Status auf "Deploy"</text>
+<text x="140" y="156" font-size="14">oder Klick im Ticket</text>
+<text x="140" y="180" font-size="14">Key: ABC-123</text>
+<rect x="330" y="70" width="240" height="140" rx="10" fill="#f1eefb" stroke="#5e4db2" stroke-width="2"/>
+<text x="450" y="100" font-size="17" font-weight="bold" fill="#5e4db2">Jira Automation</text>
+<text x="450" y="132" font-size="14">Send web request</text>
+<text x="450" y="156" font-size="14">POST mit JSON</text>
+<text x="450" y="180" font-size="14">token, ref, inputs</text>
+<rect x="640" y="70" width="240" height="140" rx="10" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="760" y="100" font-size="17" font-weight="bold" fill="#c9520c">GitLab Pipeline</text>
+<text x="760" y="132" font-size="14">Trigger API prueft Token</text>
+<text x="760" y="156" font-size="14">Quelle: trigger</text>
+<text x="760" y="180" font-size="14">Job sieht JIRA_KEY</text>
+<path d="M260 140H326" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+<path d="M570 140H636" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+<path d="M760 210V265H140V214" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p)"/>
+<text x="450" y="292" font-size="14">optional: Ergebnis zurueck nach Jira (GitLab for Jira App oder Kommentar per REST API)</text>
+</svg>
