@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="380" fill="#fff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<text x="450" y="32" font-size="20" font-weight="bold">Wie startet ein Flow?</text>
+<g font-size="13">
+<rect x="20" y="60" width="250" height="40" rx="8" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/><text x="145" y="85">Issue dem Flow zuweisen</text>
+<rect x="20" y="108" width="250" height="40" rx="8" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/><text x="145" y="133">@duo-developer-&lt;namespace&gt; erwaehnen</text>
+<rect x="20" y="156" width="250" height="40" rx="8" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/><text x="145" y="181">Button "Implement"</text>
+<rect x="20" y="204" width="250" height="40" rx="8" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/><text x="145" y="229">Status eines Work Items aendern</text>
+<rect x="20" y="252" width="250" height="40" rx="8" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/><text x="145" y="277">Pipeline fehlgeschlagen / Scan fertig</text>
+<rect x="20" y="300" width="250" height="40" rx="8" fill="#f1eefb" stroke="#5e4db2" stroke-width="2"/><text x="145" y="325">Chat, Duo CLI, IDE-Tab "Flows"</text>
+</g>
+<path d="M270 80L340 170" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<path d="M270 128L340 175" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<path d="M270 176L340 180" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<path d="M270 224L340 190" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<path d="M270 272L340 200" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<path d="M270 320L340 210" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<rect x="340" y="140" width="190" height="90" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="435" y="172" font-size="16" font-weight="bold" fill="#2e7d32">Flow</text>
+<text x="435" y="194" font-size="13">laeuft im Hintergrund</text>
+<text x="435" y="212" font-size="13">auf einem Runner</text>
+<path d="M530 185L600 185" stroke="#444" stroke-width="2" fill="none" marker-end="url(#p)"/>
+<rect x="600" y="140" width="280" height="90" rx="10" fill="#fff8e1" stroke="#b7791f" stroke-width="2"/>
+<text x="740" y="172" font-size="16" font-weight="bold" fill="#b7791f">Ergebnis zum Pruefen</text>
+<text x="740" y="194" font-size="13">MR, Kommentar oder Vorschlag</text>
+<text x="740" y="212" font-size="13">Mensch entscheidet ueber Merge</text>
+<rect x="340" y="270" width="540" height="70" rx="10" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="610" y="298" font-size="14" font-weight="bold" fill="#c62828">Voraussetzung im Projekt</text>
+<text x="610" y="320" font-size="13">Flow execution an, Service-Account erlaubt (Push Rules), Runner vorhanden</text>
+</svg>

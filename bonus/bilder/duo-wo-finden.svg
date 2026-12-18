@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="430" fill="#fff"/>
+<text x="450" y="32" font-size="20" font-weight="bold">Wo finde ich was? (Menuepfade laut GitLab-Doku)</text>
+<rect x="20" y="55" width="270" height="170" rx="12" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="155" y="82" font-size="16" font-weight="bold" fill="#c9520c">1. Einschalten (Gruppe)</text>
+<g font-size="13">
+<text x="155" y="108">Rolle: Owner (Top-Level-Gruppe)</text>
+<text x="155" y="130">Settings &gt; GitLab Duo</text>
+<text x="155" y="150">&gt; Change configuration</text>
+<text x="155" y="172">Flow execution, Foundational flows</text>
+<text x="155" y="192">Foundational agents ankreuzen</text>
+<text x="155" y="212">Save changes</text>
+</g>
+<rect x="315" y="55" width="270" height="170" rx="12" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="450" y="82" font-size="16" font-weight="bold" fill="#c9520c">2. Einschalten (Projekt)</text>
+<g font-size="13">
+<text x="450" y="108">Rolle: Maintainer oder Owner</text>
+<text x="450" y="130">Settings &gt; General</text>
+<text x="450" y="150">Abschnitt "GitLab Duo" aufklappen</text>
+<text x="450" y="172">GitLab Duo, Flow execution,</text>
+<text x="450" y="192">Allow foundational flows</text>
+<text x="450" y="212">Save changes</text>
+</g>
+<rect x="610" y="55" width="270" height="170" rx="12" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/>
+<text x="745" y="82" font-size="16" font-weight="bold" fill="#0052cc">3. Agenten benutzen</text>
+<g font-size="13">
+<text x="745" y="108">Seitenleiste rechts: GitLab Duo</text>
+<text x="745" y="130">New GitLab Duo Chat (Stift)</text>
+<text x="745" y="152">Schalter "Agentic" an</text>
+<text x="745" y="174">Agent im Dropdown waehlen</text>
+<text x="745" y="196">(laut Doku, nicht getestet)</text>
+</g>
+<rect x="20" y="245" width="270" height="165" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="155" y="272" font-size="16" font-weight="bold" fill="#2e7d32">4. Laufende Flows ansehen</text>
+<g font-size="13">
+<text x="155" y="298">Projekt, linke Seitenleiste:</text>
+<text x="155" y="320">AI &gt; Sessions</text>
+<text x="155" y="346">IDE: Tab "Flows",</text>
+<text x="155" y="366">Abschnitt "Recent agent sessions"</text>
+<text x="155" y="392">Flow laeuft auf einem Runner</text>
+</g>
+<rect x="315" y="245" width="270" height="165" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="450" y="272" font-size="16" font-weight="bold" fill="#2e7d32">5. AI Catalog</text>
+<g font-size="13">
+<text x="450" y="298">Search or go to &gt; Explore</text>
+<text x="450" y="320">&gt; AI Catalog, Tab "Agents"</text>
+<text x="450" y="346">Actions &gt; Duplicate: Agent kopieren</text>
+<text x="450" y="366">(GitLab.com, Maintainer/Owner)</text>
+<text x="450" y="392">Hier entstehen auch eigene Flows</text>
+</g>
+<rect x="610" y="245" width="270" height="165" rx="12" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="745" y="272" font-size="16" font-weight="bold" fill="#c62828">Nicht sichtbar? Pruefen</text>
+<g font-size="13">
+<text x="745" y="298">Tarif mit Duo (Premium/Ultimate)</text>
+<text x="745" y="320">Flow in der Gruppe angehakt?</text>
+<text x="745" y="342">Im Projekt eingeschaltet?</text>
+<text x="745" y="364">Neue Agenten: ab 19.7 erst</text>
+<text x="745" y="384">von Hand einschalten</text>
+</g>
+</svg>

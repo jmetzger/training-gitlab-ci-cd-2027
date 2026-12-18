@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="400" fill="#fff"/>
+<text x="450" y="32" font-size="20" font-weight="bold">Agent oder Flow? Zwei Ebenen in der Duo Agent Platform</text>
+<rect x="20" y="55" width="425" height="325" rx="12" fill="#f1eefb" stroke="#5e4db2" stroke-width="2"/>
+<text x="232" y="84" font-size="17" font-weight="bold" fill="#5e4db2">Foundational Agents (8)</text>
+<text x="232" y="104" font-size="13">Fachwissen im Chat: du fragst, der Agent antwortet</text>
+<g font-size="13">
+<rect x="40" y="120" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="132" y="145">CI Expert</text>
+<rect x="240" y="120" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="332" y="145">Data Analyst</text>
+<rect x="40" y="170" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="132" y="195">Flow Creator</text>
+<rect x="240" y="170" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="332" y="195">Onboarding Agent</text>
+<rect x="40" y="220" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="132" y="245">Permissions Assistant</text>
+<rect x="240" y="220" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="332" y="245">Planner</text>
+<rect x="40" y="270" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="132" y="295">Security Analyst</text>
+<rect x="240" y="270" width="185" height="40" rx="8" fill="#fff" stroke="#5e4db2"/><text x="332" y="295">Support Assistant</text>
+</g>
+<text x="232" y="340" font-size="13">Ort: Duo Chat in GitLab, VS Code, JetBrains</text>
+<text x="232" y="360" font-size="13">Standard: eingeschaltet</text>
+<rect x="455" y="55" width="425" height="325" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="667" y="84" font-size="17" font-weight="bold" fill="#2e7d32">Foundational Flows (12)</text>
+<text x="667" y="104" font-size="13">Ablauf aus einem oder mehreren Agenten, laeuft selbst</text>
+<g font-size="13" text-anchor="start">
+<text x="475" y="132">Developer: Issue wird zum MR</text>
+<text x="475" y="154">Code Review: Feedback im MR</text>
+<text x="475" y="176">Fix CI/CD Pipeline: Job-Fehler beheben</text>
+<text x="475" y="198">Security Review: Logik-Luecken im MR</text>
+<text x="475" y="220">Recommend Reviewers, Generate Workplan</text>
+<text x="475" y="242">Software Development (IDE)</text>
+<text x="475" y="264">SAST / Secret False Positive Detection</text>
+<text x="475" y="286">Resolve SAST Vulnerability (nur Ultimate)</text>
+<text x="475" y="308">Breaking Change Resolution, Vulnerability Context</text>
+</g>
+<text x="667" y="340" font-size="13">Ort: Issue, MR, Pipeline, IDE, Duo CLI</text>
+<text x="667" y="360" font-size="13">Standard: Gruppe schaltet pro Flow ein</text>
+</svg>
