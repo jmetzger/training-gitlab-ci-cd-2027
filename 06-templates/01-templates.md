@@ -83,7 +83,7 @@ Job B:  Vorbereitung aus dem Template / Job B laeuft in prod
 
 ## Schritt 2: Template-Projekt anlegen
 
-  * Neues Projekt anlegen: **+** -> **New project/repository** -> **Create blank project**
+  * Neues Projekt anlegen: **+** -> **New project/repository** -> **Create blank project** (besser: Pipeline Editor verwenden)
 
 ```
 Project name:           ci-templates
