@@ -29,8 +29,13 @@ Eine Jira-Regel besteht aus **Ausloeser (Trigger)**, optionalen **Bedingungen** 
 
 ## Schritt 1: Trigger-Token in GitLab anlegen
 
-  * **Settings > CI/CD > Pipeline trigger tokens > Add new token** (Rolle: Maintainer oder Owner)
-  * Die **Project ID** notieren (Projektseite, Menue mit den drei Punkten)
+Ein **Pipeline trigger token** (so heisst er in GitLab) ist ein Schluessel, der nur eines kann: eine Pipeline in genau diesem Projekt starten. Damit kann ein fremdes System wie Jira eine Pipeline starten, ohne dass dort ein persoenlicher Zugang hinterlegt wird. Er ist etwas anderes als ein Personal oder Project Access Token (der funktioniert hier nicht) und als das Job-Token `CI_JOB_TOKEN` (gilt nur im laufenden Job).
+
+  * Im Projekt: **Settings > CI/CD**, Bereich **Pipeline trigger tokens**, dort **Add new token** (Rolle: Maintainer oder Owner)
+  * Beschreibung eintragen (z.B. "Jira"), speichern
+  * Den Token sofort kopieren: nur wer ihn angelegt hat, sieht ihn vollstaendig, andere sehen nur die ersten 4 Zeichen
+  * Die **Project ID** notieren (Projektseite, Menue mit den drei Punkten, **Copy project ID**)
+  * Der Token handelt mit den Rechten des Benutzers, der ihn angelegt hat. Nicht mehr benoetigte Token loeschen (**Revoke**)
 
 ## Schritt 2: .gitlab-ci.yml
 
@@ -80,18 +85,25 @@ jira-job:
 }
 ```
 
-## Schritt 4: Testen
+## Schritt 4: Mit curl testen
 
-Zuerst ohne Jira, dann sieht man sofort, auf welcher Seite der Fehler liegt:
+Zuerst ohne Jira, dann sieht man sofort, auf welcher Seite ein Fehler liegt. Den Token legt man in eine Variable, damit er nicht im Befehl steht:
 
 ```
+export TRIGGER_TOKEN=<TRIGGER_TOKEN>
+export PROJECT_ID=<PROJECT_ID>
+
 curl --request POST \
   --header "Content-Type: application/json" \
-  --data '{"token":"<TRIGGER_TOKEN>","ref":"main","inputs":{"jira_key":"TEST-1"}}' \
-  "https://gitlab.com/api/v4/projects/<PROJECT_ID>/trigger/pipeline"
+  --data '{"inputs":{"jira_key":"TEST-1","jira_summary":"Probelauf"}}' \
+  "https://gitlab.com/api/v4/projects/$PROJECT_ID/trigger/pipeline?token=$TRIGGER_TOKEN&ref=main"
 ```
 
-  * Danach in Jira ein Ticket verschieben
+  * `token` und `ref` (Branch oder Tag) stehen in der URL, die Inputs im JSON-Body
+  * Antwort bei Erfolg: JSON mit `id`, `status` (z.B. `created`) und `web_url` der neuen Pipeline
+  * Die `web_url` im Browser oeffnen: im Job-Log steht `Ticket: TEST-1`
+  * Die Jira-Regel schickt denselben Aufruf, nur steht dort der Token im Body (Schritt 3)
+  * Danach in Jira die Regel ausloesen
   * Ergebnis in Jira: **Audit log** der Regel
   * Ergebnis in GitLab: **Build > Pipelines**, die Pipeline ist als per Trigger gestartet markiert
 
