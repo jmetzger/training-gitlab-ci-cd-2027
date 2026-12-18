@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect x="0" y="0" width="960" height="400" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+<text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Matrix im Ueberblick: ohne und mit</text>
+<text x="40" y="70" font-size="15" fill="#5b6475">Dasselbe Ergebnis, aber nur ein Job-Eintrag zu pflegen</text>
+<rect x="40" y="100" width="410" height="260" rx="10" fill="#fdf1f0" stroke="#c0392b" stroke-width="2"/>
+<text x="60" y="130" font-size="17" font-weight="bold" fill="#1f2430">Ohne Matrix: 4 Jobs kopiert</text>
+<rect x="60" y="148" width="370" height="40" rx="6" fill="#ffffff" stroke="#c0392b"/>
+<text x="76" y="173" font-size="14" font-family="monospace" fill="#1f2430">test-312-alpine: python:3.12-alpine</text>
+<rect x="60" y="198" width="370" height="40" rx="6" fill="#ffffff" stroke="#c0392b"/>
+<text x="76" y="223" font-size="14" font-family="monospace" fill="#1f2430">test-312-slim: python:3.12-slim</text>
+<rect x="60" y="248" width="370" height="40" rx="6" fill="#ffffff" stroke="#c0392b"/>
+<text x="76" y="273" font-size="14" font-family="monospace" fill="#1f2430">test-313-alpine: python:3.13-alpine</text>
+<rect x="60" y="298" width="370" height="40" rx="6" fill="#ffffff" stroke="#c0392b"/>
+<text x="76" y="323" font-size="14" font-family="monospace" fill="#1f2430">test-313-slim: python:3.13-slim</text>
+<rect x="510" y="100" width="410" height="260" rx="10" fill="#e6f4ea" stroke="#2f8f4e" stroke-width="2"/>
+<text x="530" y="130" font-size="17" font-weight="bold" fill="#1f2430">Mit Matrix: 1 Eintrag, 2 x 2 Jobs</text>
+<text x="530" y="152" font-size="13" fill="#5b6475">VERSION x VARIANTE = Kreuzprodukt</text>
+<text x="690" y="184" font-size="14" font-weight="bold" fill="#1f2430" text-anchor="middle">alpine</text>
+<text x="820" y="184" font-size="14" font-weight="bold" fill="#1f2430" text-anchor="middle">slim</text>
+<text x="600" y="234" font-size="14" font-weight="bold" fill="#1f2430" text-anchor="middle">3.12</text>
+<rect x="635" y="198" width="110" height="56" rx="8" fill="#ffffff" stroke="#2f8f4e" stroke-width="2"/>
+<text x="690" y="222" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">Job</text>
+<text x="690" y="241" font-size="12" fill="#5b6475" text-anchor="middle">[3.12, alpine]</text>
+<rect x="765" y="198" width="110" height="56" rx="8" fill="#ffffff" stroke="#2f8f4e" stroke-width="2"/>
+<text x="820" y="222" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">Job</text>
+<text x="820" y="241" font-size="12" fill="#5b6475" text-anchor="middle">[3.12, slim]</text>
+<text x="600" y="304" font-size="14" font-weight="bold" fill="#1f2430" text-anchor="middle">3.13</text>
+<rect x="635" y="268" width="110" height="56" rx="8" fill="#ffffff" stroke="#2f8f4e" stroke-width="2"/>
+<text x="690" y="292" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">Job</text>
+<text x="690" y="311" font-size="12" fill="#5b6475" text-anchor="middle">[3.13, alpine]</text>
+<rect x="765" y="268" width="110" height="56" rx="8" fill="#ffffff" stroke="#2f8f4e" stroke-width="2"/>
+<text x="820" y="292" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">Job</text>
+<text x="820" y="311" font-size="12" fill="#5b6475" text-anchor="middle">[3.13, slim]</text>
+<text x="530" y="346" font-size="13" fill="#5b6475">Neuer Wert in der Liste = ein Job mehr, ohne Kopieren</text>
+<line x1="450" y1="230" x2="505" y2="230" stroke="#4a5568" stroke-width="2" marker-end="url(#pfeil)"/>
+</svg>

@@ -1,5 +1,7 @@
 # Matrix: Einen Job mit mehreren Werten automatisch vervielfachen
 
+![Matrix im Ueberblick: ohne und mit](bilder/18-matrix-ueberblick.svg)
+
 ## Ziel
 
   * Mit `parallel: matrix:` aus **einem** Job-Eintrag viele Jobs erzeugen
