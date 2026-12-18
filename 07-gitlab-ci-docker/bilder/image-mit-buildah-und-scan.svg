@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="420" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">Image mit Buildah bauen und scannen</text>
+  <text x="40" y="70" font-size="15" fill="#5b6475">Drei Jobs: bauen, scannen (Component aus dem Catalog), pr&#252;fen (Gate)</text>
+
+  <rect x="40" y="100" width="260" height="170" rx="12" fill="#e6f4ea" stroke="#2da160" stroke-width="2"/>
+  <text x="170" y="126" font-size="15" font-weight="bold" fill="#14683a" text-anchor="middle">1. build-image</text>
+  <text x="56" y="152" font-size="12" fill="#1f2430">Image: quay.io/buildah/stable</text>
+  <text x="56" y="174" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">buildah build</text>
+  <text x="56" y="194" font-size="12" fill="#1f2430" font-family="Consolas, Menlo, monospace">buildah push</text>
+  <text x="56" y="224" font-size="12" fill="#5b6475">kein Docker-Daemon, kein root</text>
+  <text x="56" y="244" font-size="12" fill="#5b6475">Tag = Commit-Hash</text>
+
+  <rect x="350" y="100" width="260" height="170" rx="12" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="2"/>
+  <text x="480" y="126" font-size="15" font-weight="bold" fill="#4a3490" text-anchor="middle">2. container_scanning</text>
+  <text x="366" y="152" font-size="12" fill="#1f2430">kommt aus dem CI/CD Catalog:</text>
+  <text x="366" y="174" font-size="11" fill="#1f2430" font-family="Consolas, Menlo, monospace">include: component:</text>
+  <text x="366" y="192" font-size="11" fill="#1f2430" font-family="Consolas, Menlo, monospace">  .../container-scanning@5.2.0</text>
+  <text x="366" y="224" font-size="12" fill="#5b6475">holt das Image aus der Registry</text>
+  <text x="366" y="244" font-size="12" fill="#5b6475">Report: gl-container-scanning-report.json</text>
+
+  <rect x="660" y="100" width="260" height="170" rx="12" fill="#fff3e0" stroke="#e08a00" stroke-width="2"/>
+  <text x="790" y="126" font-size="15" font-weight="bold" fill="#8a5200" text-anchor="middle">3. scan-gate</text>
+  <text x="676" y="152" font-size="12" fill="#1f2430">liest den Report mit jq</text>
+  <text x="676" y="174" font-size="12" fill="#1f2430">Critical-Funde &gt; 0</text>
+  <text x="676" y="194" font-size="12" fill="#1f2430">&#8594; Job rot, Pipeline rot</text>
+  <text x="676" y="224" font-size="12" fill="#5b6475">Die Component selbst bleibt immer</text>
+  <text x="676" y="244" font-size="12" fill="#5b6475">gr&#252;n (allow_failure: true)</text>
+
+  <line x1="302" y1="185" x2="348" y2="185" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <line x1="612" y1="185" x2="658" y2="185" stroke="#4a5568" stroke-width="2.4" marker-end="url(#pfeil)"/>
+
+  <path d="M170,318 a90,9 0 0 1 180,0 v40 a90,9 0 0 1 -180,0 z" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="2"/>
+  <ellipse cx="260" cy="318" rx="90" ry="9" fill="#f3f0fc" stroke="#6b4fbb" stroke-width="2"/>
+  <text x="260" y="346" font-size="13" font-weight="bold" fill="#4a3490" text-anchor="middle">Container Registry</text>
+  <line x1="170" y1="272" x2="230" y2="306" stroke="#6b4fbb" stroke-width="2.4" marker-end="url(#pfeil)"/>
+  <line x1="330" y1="318" x2="398" y2="274" stroke="#6b4fbb" stroke-width="2.4" marker-end="url(#pfeil)" stroke-dasharray="6 4"/>
+  <text x="380" y="372" font-size="12" fill="#4a3490" font-weight="bold">push (1), pull zum Scannen (2)</text>
+</svg>
