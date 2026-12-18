@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect x="0" y="0" width="960" height="360" rx="14" fill="#ffffff" stroke="#d6dbe3"/>
+<text x="40" y="46" font-size="24" font-weight="bold" fill="#1f2430">parallel: matrix: ein Eintrag, viele Jobs</text>
+<text x="40" y="70" font-size="15" fill="#5b6475">Aus einer Liste von Werten erzeugt GitLab je Wert einen Job</text>
+<rect x="40" y="110" width="300" height="190" rx="10" fill="#f3f6fb" stroke="#4a6fa5" stroke-width="2"/>
+<text x="60" y="140" font-size="16" font-weight="bold" fill="#1f2430">.gitlab-ci.yml</text>
+<text x="60" y="172" font-size="14" font-family="monospace" xml:space="preserve" fill="#1f2430">test-python:</text>
+<text x="60" y="196" font-size="14" font-family="monospace" xml:space="preserve" fill="#1f2430">  parallel:</text>
+<text x="60" y="220" font-size="14" font-family="monospace" xml:space="preserve" fill="#1f2430">    matrix:</text>
+<text x="60" y="244" font-size="14" font-family="monospace" xml:space="preserve" fill="#1f2430">      - VERSION:</text>
+<text x="60" y="268" font-size="14" font-family="monospace" xml:space="preserve" fill="#1f2430">        ["3.11","3.12","3.13"]</text>
+<line x1="340" y1="205" x2="560" y2="126" stroke="#4a5568" stroke-width="2" marker-end="url(#pfeil)"/>
+<rect x="565" y="100" width="260" height="52" rx="8" fill="#e6f4ea" stroke="#2f8f4e" stroke-width="2"/>
+<text x="585" y="124" font-size="15" font-weight="bold" fill="#1f2430">test-python: [3.11]</text>
+<text x="585" y="143" font-size="13" fill="#5b6475">VERSION = 3.11</text>
+<line x1="340" y1="205" x2="560" y2="198" stroke="#4a5568" stroke-width="2" marker-end="url(#pfeil)"/>
+<rect x="565" y="172" width="260" height="52" rx="8" fill="#e6f4ea" stroke="#2f8f4e" stroke-width="2"/>
+<text x="585" y="196" font-size="15" font-weight="bold" fill="#1f2430">test-python: [3.12]</text>
+<text x="585" y="215" font-size="13" fill="#5b6475">VERSION = 3.12</text>
+<line x1="340" y1="205" x2="560" y2="270" stroke="#4a5568" stroke-width="2" marker-end="url(#pfeil)"/>
+<rect x="565" y="244" width="260" height="52" rx="8" fill="#e6f4ea" stroke="#2f8f4e" stroke-width="2"/>
+<text x="585" y="268" font-size="15" font-weight="bold" fill="#1f2430">test-python: [3.13]</text>
+<text x="585" y="287" font-size="13" fill="#5b6475">VERSION = 3.13</text>
+<text x="565" y="338" font-size="14" fill="#5b6475">laufen parallel, je Job ein Container</text>
+</svg>

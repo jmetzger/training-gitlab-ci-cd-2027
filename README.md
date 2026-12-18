@@ -22,6 +22,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
      * [YAML: Mehrzeilige Texte mit | und >](03-pipelines/07-yaml-mehrzeilig.md)
      * [Ausgaben aus Skripten im Job-Log sehen](03-pipelines/08-ausgaben-im-job-log.md)
      * [Pipeline Schedules: Pipelines zeitgesteuert starten](03-pipelines/09-schedules.md)
+     * [Matrix: Einen Job mit mehreren Werten vervielfachen](03-pipelines/10-matrix.md)
 
   1. GitLab Runner
      * [Runner, Executors und Tags (stuck Job)](04-gitlab-runner/01-runner-und-tags.md)
