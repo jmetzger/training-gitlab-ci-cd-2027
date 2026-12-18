@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="420" fill="#fff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<text x="450" y="32" font-size="20" font-weight="bold">Fehlersuche: Auf welcher Seite liegt der Fehler?</text>
+
+<rect x="300" y="55" width="300" height="56" rx="10" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="450" y="80" font-size="15" font-weight="bold">curl-Aufruf von Hand</text>
+<text x="450" y="99" font-size="14">startet er eine Pipeline?</text>
+
+<path d="M360 111L170 160" stroke="#444" stroke-width="2" marker-end="url(#p)" fill="none"/>
+<path d="M540 111L730 160" stroke="#444" stroke-width="2" marker-end="url(#p)" fill="none"/>
+<text x="240" y="126" font-size="14" font-weight="bold" fill="#c62828">nein</text>
+<text x="660" y="126" font-size="14" font-weight="bold" fill="#2e7d32">ja</text>
+
+<rect x="20" y="164" width="300" height="40" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="170" y="189" font-size="15" font-weight="bold" fill="#c62828">Fehler liegt auf der GitLab-Seite</text>
+
+<rect x="580" y="164" width="300" height="40" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="730" y="189" font-size="15" font-weight="bold" fill="#2e7d32">GitLab ist in Ordnung</text>
+
+<text x="170" y="236" font-size="14" font-weight="bold">Antwort pruefen</text>
+<rect x="20" y="248" width="300" height="46" rx="6" fill="#fff" stroke="#c62828"/>
+<text x="170" y="268" font-size="13" font-weight="bold">404 Not Found</text>
+<text x="170" y="285" font-size="13">Project ID oder Token falsch</text>
+<rect x="20" y="300" width="300" height="46" rx="6" fill="#fff" stroke="#c62828"/>
+<text x="170" y="320" font-size="13" font-weight="bold">400, keine Jobs / unbekannter Input</text>
+<text x="170" y="337" font-size="13">rules oder Input-Name passt nicht</text>
+<rect x="20" y="352" width="300" height="46" rx="6" fill="#fff" stroke="#c62828"/>
+<text x="170" y="372" font-size="13" font-weight="bold">Insufficient permissions ...</text>
+<text x="170" y="389" font-size="13">variables statt inputs geschickt</text>
+
+<text x="730" y="236" font-size="14" font-weight="bold">Dann liegt es an Jira</text>
+<rect x="580" y="248" width="300" height="46" rx="6" fill="#fff" stroke="#2e7d32"/>
+<text x="730" y="268" font-size="13" font-weight="bold">Audit log der Regel ansehen</text>
+<text x="730" y="285" font-size="13">lief sie? Antwort von GitLab?</text>
+<rect x="580" y="300" width="300" height="46" rx="6" fill="#fff" stroke="#2e7d32"/>
+<text x="730" y="320" font-size="13" font-weight="bold">Body, URL und Token vergleichen</text>
+<text x="730" y="337" font-size="13">mit dem curl-Aufruf</text>
+<rect x="580" y="352" width="300" height="46" rx="6" fill="#fff" stroke="#2e7d32"/>
+<text x="730" y="372" font-size="13" font-weight="bold">Bedingung der Regel pruefen</text>
+<text x="730" y="389" font-size="13">trifft sie auf das Ticket zu?</text>
+</svg>

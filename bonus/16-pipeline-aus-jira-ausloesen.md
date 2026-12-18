@@ -10,6 +10,8 @@
 
 ## Welche Ausloeser gibt es in Jira?
 
+![Aufbau einer Jira-Regel](bilder/jira-ausloeser.svg)
+
 Eine Jira-Regel besteht aus **Ausloeser (Trigger)**, optionalen **Bedingungen** und **Aktionen**. "Send web request" ist die Aktion, die GitLab aufruft. Wann die Regel laeuft, legt der Ausloeser fest:
 
 | Ausloeser | Wann die Regel laeuft | Typischer Einsatz |
@@ -28,6 +30,8 @@ Eine Jira-Regel besteht aus **Ausloeser (Trigger)**, optionalen **Bedingungen** 
   * Die Namen der Ausloeser stammen aus dem Kenntnisstand, nicht aus der Atlassian-Doku, und koennen je nach Jira-Version abweichen
 
 ## Schritt 1: Trigger-Token in GitLab anlegen
+
+![Trigger-Token in GitLab anlegen](bilder/trigger-token-anlegen.svg)
 
 Ein **Pipeline trigger token** (so heisst er in GitLab) ist ein Schluessel, der nur eines kann: eine Pipeline in genau diesem Projekt starten. Damit kann ein fremdes System wie Jira eine Pipeline starten, ohne dass dort ein persoenlicher Zugang hinterlegt wird. Er ist etwas anderes als ein Personal oder Project Access Token (der funktioniert hier nicht) und als das Job-Token `CI_JOB_TOKEN` (gilt nur im laufenden Job).
 
@@ -62,6 +66,8 @@ jira-job:
   * Der Job laeuft durch die `rules` nur, wenn die Pipeline per Token gestartet wurde
 
 ## Schritt 3: Regel in Jira anlegen
+
+![Wie kommt die Ticket-Nummer in den Job?](bilder/jira-datenfluss.svg)
 
   * **Projekteinstellungen > Automation**, neue Regel (in neueren Oberflaechen: Flow)
   * Ausloeser: siehe Tabelle oben, z.B. **Manually triggered** oder **Work item transitioned**
@@ -108,6 +114,8 @@ curl --request POST \
   * Ergebnis in GitLab: **Build > Pipelines**, die Pipeline ist als per Trigger gestartet markiert
 
 ## Typische Fehler
+
+![Fehlersuche](bilder/jira-fehlersuche.svg)
 
 | Meldung | Ursache |
 |---|---|

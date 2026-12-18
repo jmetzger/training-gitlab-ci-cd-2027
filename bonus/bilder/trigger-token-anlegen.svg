@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="380" fill="#fff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<text x="450" y="32" font-size="20" font-weight="bold">Trigger-Token in GitLab anlegen (schematisch)</text>
+
+<rect x="20" y="55" width="260" height="300" rx="10" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="150" y="82" font-size="16" font-weight="bold" fill="#c9520c">Dein Projekt</text>
+<rect x="36" y="98" width="228" height="30" rx="5" fill="#fff" stroke="#c9520c"/>
+<text x="50" y="118" font-size="14" text-anchor="start">Plan</text>
+<rect x="36" y="134" width="228" height="30" rx="5" fill="#fff" stroke="#c9520c"/>
+<text x="50" y="154" font-size="14" text-anchor="start">Build</text>
+<rect x="36" y="170" width="228" height="30" rx="5" fill="#fff" stroke="#c9520c"/>
+<text x="50" y="190" font-size="14" text-anchor="start">Operate</text>
+<rect x="36" y="206" width="228" height="34" rx="5" fill="#fbd9c0" stroke="#c9520c" stroke-width="2"/>
+<text x="50" y="228" font-size="14" font-weight="bold" text-anchor="start">Settings</text>
+<rect x="56" y="246" width="208" height="28" rx="5" fill="#fff" stroke="#c9520c"/>
+<text x="70" y="265" font-size="13" text-anchor="start">General (Project ID)</text>
+<rect x="56" y="280" width="208" height="30" rx="5" fill="#fbd9c0" stroke="#c9520c" stroke-width="2"/>
+<text x="70" y="300" font-size="13" font-weight="bold" text-anchor="start">CI/CD</text>
+<text x="150" y="340" font-size="12" fill="#666">Menue-Namen schematisch</text>
+
+<path d="M284 295H336" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+
+<rect x="340" y="55" width="540" height="300" rx="10" fill="#fff" stroke="#c9520c" stroke-width="2"/>
+<text x="610" y="82" font-size="16" font-weight="bold" fill="#c9520c">Settings &gt; CI/CD</text>
+<rect x="356" y="98" width="508" height="30" rx="5" fill="#f4f4f4" stroke="#bbb"/>
+<text x="370" y="118" font-size="14" text-anchor="start" fill="#666">Runners, Variables, ...</text>
+<rect x="356" y="138" width="508" height="140" rx="6" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="372" y="162" font-size="15" font-weight="bold" text-anchor="start" fill="#c9520c">Pipeline trigger tokens</text>
+<rect x="716" y="146" width="136" height="30" rx="5" fill="#c9520c"/>
+<text x="784" y="166" font-size="13" fill="#fff" font-weight="bold">Add new token</text>
+<rect x="372" y="190" width="476" height="34" rx="5" fill="#fff" stroke="#c9520c"/>
+<text x="386" y="212" font-size="13" text-anchor="start">Beschreibung:  Jira</text>
+<rect x="372" y="232" width="476" height="34" rx="5" fill="#fff" stroke="#c9520c" stroke-dasharray="5 3"/>
+<text x="386" y="254" font-size="13" text-anchor="start">Token:  glptt-xxxxxxxx...   (sofort kopieren)</text>
+<rect x="356" y="290" width="508" height="52" rx="6" fill="#fff8e1" stroke="#e0a800"/>
+<text x="610" y="312" font-size="13">Nur der Ersteller sieht den ganzen Token,</text>
+<text x="610" y="330" font-size="13">andere sehen nur die ersten 4 Zeichen</text>
+</svg>

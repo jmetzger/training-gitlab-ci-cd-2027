@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Arial, sans-serif" text-anchor="middle" fill="#222">
+<rect width="900" height="360" fill="#fff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<text x="450" y="32" font-size="20" font-weight="bold">Wie kommt die Ticket-Nummer in den Job?</text>
+
+<rect x="20" y="60" width="200" height="130" rx="10" fill="#eaf1fd" stroke="#0052cc" stroke-width="2"/>
+<text x="120" y="86" font-size="16" font-weight="bold" fill="#0052cc">1. Jira-Ticket</text>
+<text x="120" y="120" font-size="14">Key: ABC-123</text>
+<text x="120" y="144" font-size="14">Titel: Login-Fehler</text>
+<text x="120" y="172" font-size="12" fill="#666">Smart values</text>
+
+<rect x="250" y="60" width="200" height="130" rx="10" fill="#f1eefb" stroke="#5e4db2" stroke-width="2"/>
+<text x="350" y="86" font-size="16" font-weight="bold" fill="#5e4db2">2. Body in Jira</text>
+<text x="350" y="116" font-size="12" font-family="monospace">"jira_key":</text>
+<text x="350" y="134" font-size="12" font-family="monospace">"{{issue.key}}"</text>
+<text x="350" y="158" font-size="12" font-family="monospace">"jira_summary":</text>
+<text x="350" y="176" font-size="12" font-family="monospace">"{{issue.summary.jsonEncode}}"</text>
+
+<rect x="480" y="60" width="200" height="130" rx="10" fill="#fdf0e7" stroke="#c9520c" stroke-width="2"/>
+<text x="580" y="86" font-size="16" font-weight="bold" fill="#c9520c">3. spec:inputs</text>
+<text x="580" y="116" font-size="12" font-family="monospace">jira_key:</text>
+<text x="580" y="134" font-size="12" font-family="monospace">  default: "kein-ticket"</text>
+<text x="580" y="162" font-size="12" fill="#666">Name im Body = Name</text>
+<text x="580" y="178" font-size="12" fill="#666">in spec:inputs</text>
+
+<rect x="710" y="60" width="170" height="130" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="795" y="86" font-size="16" font-weight="bold" fill="#2e7d32">4. Job</text>
+<text x="795" y="116" font-size="12" font-family="monospace">JIRA_KEY=</text>
+<text x="795" y="134" font-size="12" font-family="monospace">"$[[ inputs.jira_key ]]"</text>
+
+<path d="M220 125H246" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+<path d="M450 125H476" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+<path d="M680 125H706" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+
+<rect x="20" y="230" width="860" height="100" rx="10" fill="#1e1e1e"/>
+<text x="40" y="258" font-size="13" fill="#9e9e9e" text-anchor="start" font-family="monospace">Job-Log in GitLab</text>
+<text x="40" y="286" font-size="15" fill="#a5d6a7" text-anchor="start" font-family="monospace">$ echo "Ticket: $JIRA_KEY"</text>
+<text x="40" y="312" font-size="15" fill="#ffffff" text-anchor="start" font-family="monospace">Ticket: ABC-123</text>
+<path d="M795 190V226" stroke="#444" stroke-width="2" marker-end="url(#p)"/>
+</svg>
