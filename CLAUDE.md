@@ -179,7 +179,7 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 
 
 ## Seite bonus/20-annotations-links-am-job.md, Stand 2026-12-18
-- Angelegt 2026-12-18 auf Wunsch des Trainers (nicht committet, in der README unter Bonus, keine SVG). Per API getestet in training.tn1/t-annotations (Projekt bleibt als Demo): Pipeline mit zwei Abschnitten gruen, Job-Artefakt file_type `annotations` (gl-annotations.json.gz) vorhanden. Fehlerfaelle: JSON-Liste statt Objekt (400 "Annotations files must be a JSON object") und kaputtes JSON (400 parse error) machen den Job rot.
+- Angelegt 2026-12-18 auf Wunsch des Trainers (Commit siehe git log, in der README unter Bonus, keine SVG). Per API getestet in training.tn1/t-annotations (Projekt bleibt als Demo): Pipeline mit zwei Abschnitten gruen, Job-Artefakt file_type `annotations` (gl-annotations.json.gz) vorhanden. Fehlerfaelle: JSON-Liste statt Objekt (400 "Annotations files must be a JSON object") und kaputtes JSON (400 parse error) machen den Job rot.
 - Nicht getestet: wie und wo die Links auf der Job-Seite genau aussehen (Klickweg und Seitenleiste nur nach Doku, nicht angesehen), Mindestversion, Limits.
 
 ## Seite bonus/12-reports-und-meldungen-im-merge-request.md, Durchlauf mit Screenshots, Stand 2026-12-18

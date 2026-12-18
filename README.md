@@ -69,6 +69,7 @@ Die Schulung dauert 2 Tage: Kern sind Block 2, 3, 5, 6 und 7. Block 1, 4 und 8 s
   1. Bonus (nicht im Kern, bei Zeit)
      * [Unit Tests im Merge Request (JUnit-Report)](bonus/05-unit-tests-im-merge-request.md)
      * [Reports, Links und Meldungen im Merge Request](bonus/12-reports-und-meldungen-im-merge-request.md)
+     * [Annotations: Links am Job anzeigen](bonus/20-annotations-links-am-job.md)
      * [Versteckte Features: Was wird wann in der Oberflaeche sichtbar?](bonus/14-versteckte-ui-features.md)
      * [FastAPI Image bauen](bonus/07-fastapi-image-bauen.md)
      * [Image Scan mit Trivy](bonus/07-image-scan-trivy.md)
