@@ -128,7 +128,7 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 - Neu in 2.0.0: Fusszeile ab Seite 2, links "Seite X von N", rechts "powered by Jochen \"im Blaumann\"(TM)", Seite 1 ohne beides (in `app.js` per pdf-lib gestempelt).
 - Neue Image-Version: Git-Tag `vX.Y.Z` pushen (baut das Image), danach die Version in `pdf-deployment.yml` anheben. Zurueck geht es mit `1.2.1` (altes Chromium, ohne Fusszeile).
 - PDF neu erzeugen: `gh workflow run pdf-deployment.yml --repo jmetzger/github-md2pdf --field repository=training-gitlab-ci-cd-2027` (Repo-Name auf GitHub, nicht der lokale Ordnername). Die Action nimmt nur, was gepusht ist, und committet `README.pdf` selbst.
-- README.pdf zuletzt am 2026-12-18 mit 2.0.0 erzeugt (Commit 655a3fc, Workflow gruen, 3,3 MB; Seitenzahl und Inhalt nicht geprueft; der Stand davor: 2026-12-11, Commit 3d767c9, 118 Seiten); Grafiken, Umbruch und Fusszeile hat der Trainer vorab an einem Vergleichs-PDF im Browser abgenommen. Nicht jede der 118 Seiten ist einzeln geprueft.
+- README.pdf zuletzt am 2026-12-18 mit 2.0.0 erzeugt (zweiter Lauf nach dem Commit der Buildah-Seite, Commit 90d6c5e, Workflow gruen; davor 655a3fc, 3,3 MB; Seitenzahl und Inhalt nicht geprueft; der Stand davor: 2026-12-11, Commit 3d767c9, 118 Seiten); Grafiken, Umbruch und Fusszeile hat der Trainer vorab an einem Vergleichs-PDF im Browser abgenommen. Nicht jede der 118 Seiten ist einzeln geprueft.
 - Offen:
   - Dependabot in `github-md2pdf`: 1 offener Alert (`glob`, moderate).
   - Markenzeichen in der Fusszeile ist (TM). Der Trainer fragte nach dem "deutschen Markennamen-Symbol"; das Zeichen (R) nur, wenn die Marke eingetragen ist (nicht geklaert). Der Trainer hat die Version mit (TM) abgenommen.
@@ -173,6 +173,7 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 ## Seite 07-gitlab-ci-docker/04-image-mit-buildah-und-scan.md, Stand 2026-12-18
 - Angelegt 2026-12-18 auf Wunsch des Trainers (Commit 0b67ea1, in der README unter Block 7, SVG bilder/image-mit-buildah-und-scan.svg). Getestet per API auf gitlab.com in training.tn1/t-buildah-scan (public, bleibt als Demo): Buildah (quay.io/buildah/stable, vfs, chroot) baut und pusht auf dem Shared Runner; Component `gitlab.com/components/container-scanning/container-scanning@5.2.0` (GitLab-maintained, Trivy) scannt das Image, Report-Artefakt vorhanden; Gate-Job mit jq gruen bei nginx:alpine (19 Funde, 0 Critical), rot bei nginx:1.14-alpine auf Branch `alt` (5 Critical).
 - Befund: Die Component hat allow_failure: true und bricht nie ab, deshalb das Gate. Ob Buildah ohne vfs/chroot scheitert, wurde nicht getestet.
+- Erklaerung im Chat (2026-12-18): Gate-Job = Job, der per `exit 1` die Pipeline stoppt; die zwei jq-Zeilen zaehlen die Funde je Schweregrad und die Critical-Funde (Schwelle im Filter aenderbar). Klickwege, Security-Reiter und SVG/PDF der Seite weiter nicht angesehen.
 - Offen: Jib (Maven-Plugin, ohne Dockerfile) als kurzer Java-Zusatz wurde angeregt, nicht entschieden. Branch `alt` und Projekt t-buildah-scan bleiben als Demo stehen.
 - Nicht getestet: Klickwege (Explore > CI/CD Catalog, Job artifacts > Browse), Security-Reiter/Vulnerability Report (Premium/Ultimate nur nach Kenntnisstand), Component aus dem Catalog von Dritten, Anzahl der Funde aendert sich taeglich.
 
