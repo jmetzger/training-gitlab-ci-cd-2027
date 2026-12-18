@@ -142,3 +142,9 @@ README.md mit Agenda anlegen, Uebungsordner pro Themenblock (01-..., 02-...) vor
 
 ## Seite 05/04-artefakt-speicher-konfigurieren.md, Stand 2026-12-17
 - Nicht getestet: kein eigenes GitLab (Linux-Paket/Helm) vorhanden. Befehle und Schluessel mit der GitLab-Doku abgeglichen. Das gitlab.rb-Beispiel aus 05/02 ist hierher umgezogen.
+
+## Seite 03/09-schedules.md, Stand 2026-12-18
+- Angelegt 2026-12-17 auf Wunsch des Trainers (Commit 02b8789, in der README unter Block 3, SVG bilder/16). Per API getestet in training.tn1/t-schedule (Projekt danach zum Loeschen vorgemerkt): Regeln je Variable `AUFGABE`, CI_PIPELINE_SCHEDULE_DESCRIPTION im Job, Tippfehler in der Variable ergibt keine Pipeline (kein Fehler), bei `no_one_allowed` 403 beim Anlegen/Aendern von Schedule-Variablen (vorhandene liefen weiter), `*/5` ergibt next_run_at erst zur vollen Stunde (Free).
+- Befund, offen: ein per API neu angelegtes Projekt hatte `ci_pipeline_variables_minimum_override_role` = `developer`. Das widerspricht der Aussage in 03/05 ("Neue Projekte erlauben es nicht", am 10./11.12. beobachtet). Ursache unklar (GitLab-Default, Gruppe/Namespace oder API gegen Oberflaeche). Bei Gelegenheit ein Projekt ueber die Weboberflaeche anlegen und den Wert unter Settings > CI/CD > Variables ablesen, dann 03/05 und 03/09 ("Schritt 1") entsprechend umformulieren. Chrome-Verbindung war am 2026-12-18 nicht verfuegbar.
+- Nicht getestet: Klickwege in der Weboberflaeche, tatsaechlicher Lauf zur Cron-Zeit, Take ownership. Limits (24 pro Tag, 10 Schedules) nur laut Doku.
+- Am 2026-12-18 war die lokale README.md leer (0 Bytes, nicht von dieser Session; Ursache unbekannt) und wurde mit `git restore` wiederhergestellt.
